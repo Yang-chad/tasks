@@ -59,12 +59,12 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </head>
 <body>
 <div class="header"><h1>未完成后端开发任务明细</h1>
-<p>统计日期: 2026-11-30 | 总计: 181 个未完成任务 | 涉及 13 人 | 类型: 后端(控制)(181)</p></div>
+<p>统计日期: 2026-11-30 | 总计: 263 个未完成任务 | 涉及 13 人 | 类型: 后端(控制)(263)</p></div>
 <div class="back-link"><a href="index.html">← 返回报告中心</a></div>
 <div class="cards">
-<div class="card card-total"><div class="num">181</div><div class="label">任务总数</div></div>
-<div class="card card-wait"><div class="num">152</div><div class="label">待处理</div></div>
-<div class="card card-doing"><div class="num">29</div><div class="label">进行中</div></div>
+<div class="card card-total"><div class="num">263</div><div class="label">任务总数</div></div>
+<div class="card card-wait"><div class="num">226</div><div class="label">待处理</div></div>
+<div class="card card-doing"><div class="num">37</div><div class="label">进行中</div></div>
 <div class="card card-overdue"><div class="num">0</div><div class="label">延期</div></div>
 <div class="card card-people"><div class="num">13</div><div class="label">负责人</div></div>
 </div>
@@ -77,15 +77,232 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 <h3 style="margin-bottom:10px;">按负责人明细（点击展开）</h3>
     <details open>
         <summary style="background:#667eea15; border-left:4px solid #667eea;">
+            <span class="assignee-name">徐琦</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共38个</span>
+                <span class="stat-badge stat-wait">待处理34</span>
+                <span class="stat-badge stat-doing">进行中4</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估191h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余190h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>357087</td><td title="【后端】oms对接--网批-OMS】B-OMS退款单更新">【后端】oms对接--网批-OMS】B-OMS退款单更新</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>357086</td><td title="【后端】oms对接--【网批-OMS】创建采销退款单">【后端】oms对接--【网批-OMS】创建采销退款单</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>357085</td><td title="【后端】管理测销司--主动发起审批控制（转单的可以发起）未开单部分">【后端】管理测销司--主动发起审批控制（转单的可以发起）未开单部分</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>357084</td><td title="【后端】管理测退款单关联的 销司订单行 自动生成销司退款单，系统自动发起审批申请--审批驳回">【后端】管理测退款单关联的 销司订单行 自动生成销司退款单，系统自动发起审批申请--审批驳回</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358417</td><td title="【后端】fms订单正向冻结快照--订单逆向单数量提供给超">【后端】fms订单正向冻结快照--订单逆向单数量提供给超</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>358416</td><td title="【后端】经销商退款成功后--订单解绑释放退款fms">【后端】经销商退款成功后--订单解绑释放退款fms</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>358313</td><td title="【后端】管理测小单退款单审批最后节点审批通过后 总部履约数量&gt;0的 小单行 需要调用 营销一体化小单退款更新(确认退款)">【后端】管理测小单退款单审批最后节点审批通过后 总部履约数量>0的 小单行 需要调用 营销一体化小单退款更新(确认退款)</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358312</td><td title="【后端】管理测大单退款单审批销司履约数量  再退 总部履约数量  最终审核通过后 推送 营销一体化">【后端】管理测大单退款单审批销司履约数量  再退 总部履约数量  最终审核通过后 推送 营销一体化</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358311</td><td title="【后端】用户侧要退款的 总部履约数量&gt;0的 小单行  调用营销一体化 小单退款申请 接口  接口返回 不允许退款">【后端】用户侧要退款的 总部履约数量>0的 小单行  调用营销一体化 小单退款申请 接口  接口返回 不允许退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>12</td><td>0</td><td>12</td></tr>
+<tr><td>363480</td><td title="【后端】管理侧--尾款工程一层订单申请定金单退款单审批通过结算单维度退款">【后端】管理侧--尾款工程一层订单申请定金单退款单审批通过结算单维度退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363479</td><td title="【后端】管理侧--工程一层订单申请定金单退款单审批-结算单维度退款">【后端】管理侧--工程一层订单申请定金单退款单审批-结算单维度退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363478</td><td title="【后端】管理侧--尾款工程一层订单申请定金单退款单详情">【后端】管理侧--尾款工程一层订单申请定金单退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363477</td><td title="【后端】用户侧--尾款一层工程订单申请退款单--申请退款有返利，有信用">【后端】用户侧--尾款一层工程订单申请退款单--申请退款有返利，有信用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363476</td><td title="【后端】用户侧--尾款一层工程订单申请退款单--申请退款有返利，无信用">【后端】用户侧--尾款一层工程订单申请退款单--申请退款有返利，无信用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363475</td><td title="【后端】用户侧--尾款一层工程订单申请退款单--申请退款无返利，无信用">【后端】用户侧--尾款一层工程订单申请退款单--申请退款无返利，无信用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363474</td><td title="【后端】管理侧--工程一层订单申请定金单退款单详情">【后端】管理侧--工程一层订单申请定金单退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363473</td><td title="【后端】用户侧--工程一层订单申请定金单退款单详情">【后端】用户侧--工程一层订单申请定金单退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363472</td><td title="【后端】用户侧--工程一层订单申请定金单退款">【后端】用户侧--工程一层订单申请定金单退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363446</td><td title="【后端】管理侧--工程大单专款专用退款单审批通过退款结算单金额">【后端】管理侧--工程大单专款专用退款单审批通过退款结算单金额</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363445</td><td title="【后端】管理侧--工程小单专款专用退款单详情">【后端】管理侧--工程小单专款专用退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363444</td><td title="【后端】用户侧--工程小单专款专用退款单详情（返利和无返利）">【后端】用户侧--工程小单专款专用退款单详情（返利和无返利）</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363443</td><td title="【后端】用户侧--工程小单专款专用申请退款（无返利）">【后端】用户侧--工程小单专款专用申请退款（无返利）</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363442</td><td title="【后端】用户侧--工程小单专款专用退款单详情">【后端】用户侧--工程小单专款专用退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363441</td><td title="【后端】用户侧--工程小单专款专用申请退款（带返利）">【后端】用户侧--工程小单专款专用申请退款（带返利）</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363440</td><td title="【后端】管理侧--工程大单专款专用退款单审批通过退款结算单金额">【后端】管理侧--工程大单专款专用退款单审批通过退款结算单金额</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363439</td><td title="【后端】管理侧--工程大单专款专用退款单详情">【后端】管理侧--工程大单专款专用退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363438</td><td title="【后端】用户侧--工程大单专款专用退款单详情">【后端】用户侧--工程大单专款专用退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>3</td></tr>
+<tr><td>363437</td><td title="【后端】用户侧--工程大单专款专用申请退款">【后端】用户侧--工程大单专款专用申请退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363402</td><td title="【后端】管理侧--零售一层订单申请售后单审批通过--退款专款专用">【后端】管理侧--零售一层订单申请售后单审批通过--退款专款专用</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363401</td><td title="【后端】管理侧--零售一层订单申请售后单详情专款专用">【后端】管理侧--零售一层订单申请售后单详情专款专用</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363400</td><td title="【后端】用户侧--零售一层订单申请售后单详情专款专用">【后端】用户侧--零售一层订单申请售后单详情专款专用</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363399</td><td title="【后端】用户侧--零售一层订单申请售后单展示">【后端】用户侧--零售一层订单申请售后单展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363393</td><td title="【后端】管理测零售小单售后单详情专款专用审批通过退款或者补差运费">【后端】管理测零售小单售后单详情专款专用审批通过退款或者补差运费</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363392</td><td title="【后端】管理测零售大单售后单详情专款专用审批通过退款">【后端】管理测零售大单售后单详情专款专用审批通过退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363391</td><td title="【后端】管理测零售小单售后单详情专款专用展示">【后端】管理测零售小单售后单详情专款专用展示</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363390</td><td title="【后端】管理测零售大单售后单详情专款专用展示">【后端】管理测零售大单售后单详情专款专用展示</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>363389</td><td title="【后端】用户侧零售两层订单-小单售后申请页面">【后端】用户侧零售两层订单-小单售后申请页面</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363388</td><td title="【后端】用户侧零售两层订单-大单售后申请页面">【后端】用户侧零售两层订单-大单售后申请页面</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#f093fb15; border-left:4px solid #f093fb;">
+            <span class="assignee-name">阳超</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共31个</span>
+                <span class="stat-badge stat-wait">待处理30</span>
+                <span class="stat-badge stat-doing">进行中1</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估156h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余156h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>358931</td><td title="【后端】来源详情--来源行的履约类型为「网批转总部履约」时，在「来源单据行信息」标题旁的配送方式标签后展示「网批转总部履约">【后端】来源详情--来源行的履约类型为「网批转总部履约」时，在「来源单据行信息」标题旁的配送方式标签后展示「网批转总部履约</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363458</td><td title="【后端】对接外部oms--商用多层级订单支持直发工地--对接oms">【后端】对接外部oms--商用多层级订单支持直发工地--对接oms</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358391</td><td title="【后端】营销一体化对接-【一体化-网批】发货单推送网批 API">【后端】营销一体化对接-【一体化-网批】发货单推送网批 API</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358390</td><td title="【后端】营销一体化对接-营销一体化-网批】销司订单接单推送">【后端】营销一体化对接-营销一体化-网批】销司订单接单推送</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358388</td><td title="【后端】营销一体化对接-【网批-营销一体化】是否允许转单查询此接口要改造 或 启用新接口    网批 提供SKU编码，营销一体化返回  商品类型： 标准商品、非标商品、月计划、二类(标准) 、二类(非标)">【后端】营销一体化对接-【网批-营销一体化】是否允许转单查询此接口要改造 或 启用新接口    网批 提供SKU编码，营销一体化返回  商品类型： 标准商品、非标商品、月计划、二类(标准) 、二类(非标)</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358263</td><td title="【后端】两层小单中间层冻结采购单--放行">【后端】两层小单中间层冻结采购单--放行</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>12</td><td>0</td><td>12</td></tr>
+<tr><td>358262</td><td title="【后端】商用多层级销司一层订单、两层大单接单或改总部履约成功后生成中间层冻结采购单">【后端】商用多层级销司一层订单、两层大单接单或改总部履约成功后生成中间层冻结采购单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>358261</td><td title="【后端】管理测-商用经销商订单接单--商用零售一层单接单">【后端】管理测-商用经销商订单接单--商用零售一层单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358260</td><td title="【后端】管理测-商用经销商订--商用工程一层单接单">【后端】管理测-商用经销商订--商用工程一层单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358259</td><td title="【后端】管理测-商用经销商订单接单--商用零售小单接单">【后端】管理测-商用经销商订单接单--商用零售小单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358258</td><td title="【后端】管理测-商用经销商订--商用工程小单接单">【后端】管理测-商用经销商订--商用工程小单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358257</td><td title="【后端】管理测-商用经销商订单接单--商用零售大单接单">【后端】管理测-商用经销商订单接单--商用零售大单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358256</td><td title="【后端】管理测-商用经销商订--商用工程大单接单">【后端】管理测-商用经销商订--商用工程大单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363491</td><td title="【后端】工程两层层单订单列表待支付--查询订单行返回专款专用id数据">【后端】工程两层层单订单列表待支付--查询订单行返回专款专用id数据</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363490</td><td title="【后端】工程一层单订单列表待支付--查询订单行返回专款专用id数据">【后端】工程一层单订单列表待支付--查询订单行返回专款专用id数据</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363489</td><td title="【后端】零售两层层单订单列表待支付--查询订单行返回专款专用id数据">【后端】零售两层层单订单列表待支付--查询订单行返回专款专用id数据</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363488</td><td title="【后端】零售一层单订单列表待支付--查询订单行返回专款专用id数据">【后端】零售一层单订单列表待支付--查询订单行返回专款专用id数据</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363312</td><td title="【后端】管理侧-工程一层订单详情--专款专用">【后端】管理侧-工程一层订单详情--专款专用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363311</td><td title="【后端】用户侧-工程一层订单详情--专款专用">【后端】用户侧-工程一层订单详情--专款专用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363307</td><td title="【后端】管理侧-工程大单小单订单详情专款专用展示">【后端】管理侧-工程大单小单订单详情专款专用展示</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363306</td><td title="【后端】用户侧-工程大单小单订单详情专款专用展示">【后端】用户侧-工程大单小单订单详情专款专用展示</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363271</td><td title="【后端】管理侧订单详情--一零售一层订单专款专用订单详情">【后端】管理侧订单详情--一零售一层订单专款专用订单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363270</td><td title="【后端】用户侧订单详情--一零售一层订单专款专用订单详情">【后端】用户侧订单详情--一零售一层订单专款专用订单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>363256</td><td title="【后端】管理侧零售大单下单页（返利组合套餐）专款专用版订单兴趣">【后端】管理侧零售大单下单页（返利组合套餐）专款专用版订单兴趣</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363255</td><td title="【后端】用户侧零售大单下单页（返利组合套餐）专款专用版订单兴趣">【后端】用户侧零售大单下单页（返利组合套餐）专款专用版订单兴趣</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363254</td><td title="【后端】管理侧 零售大单下单页（普通、活动返利）专款专用版订单详情">【后端】管理侧 零售大单下单页（普通、活动返利）专款专用版订单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363253</td><td title="【后端】用户侧 零售大单下单页（普通、活动返利）专款专用版订单详情">【后端】用户侧 零售大单下单页（普通、活动返利）专款专用版订单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363252</td><td title="【后端】管理侧零售大单下单页（组合套餐）专款专用版订单详情">【后端】管理侧零售大单下单页（组合套餐）专款专用版订单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363251</td><td title="【后端】用户侧零售大单下单页（组合套餐）专款专用版订单详情">【后端】用户侧零售大单下单页（组合套餐）专款专用版订单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363250</td><td title="【后端】管理侧零售大单下单页（普通、活动商品）专款专用版订单详情">【后端】管理侧零售大单下单页（普通、活动商品）专款专用版订单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>363249</td><td title="【后端】用户侧零售大单下单页（普通、活动商品）专款专用版订单详情">【后端】用户侧零售大单下单页（普通、活动商品）专款专用版订单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#4facfe15; border-left:4px solid #4facfe;">
+            <span class="assignee-name">谢婉扬</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共25个</span>
+                <span class="stat-badge stat-wait">待处理25</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估186h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余186h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>358703</td><td title="销司区域变动同步给经销商的经营区域">销司区域变动同步给经销商的经营区域</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358418</td><td title="【后端】生成订单逆向计算数据的时候动态写入逆向退款数量">【后端】生成订单逆向计算数据的时候动态写入逆向退款数量</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>358413</td><td title="【后端】补偿接口--释放解绑释放数数量计算，单价数量计算-中间层订单快照写入，时间流水快照">【后端】补偿接口--释放解绑释放数数量计算，单价数量计算-中间层订单快照写入，时间流水快照</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358412</td><td title="【后端】中间层订单解冻-状态流转">【后端】中间层订单解冻-状态流转</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>358398</td><td title="【后端】中间层订单生成--待释放，fms释放数量-释放金额关联">【后端】中间层订单生成--待释放，fms释放数量-释放金额关联</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>12</td><td>0</td><td>12</td></tr>
+<tr><td>358397</td><td title="【后端】fms-对接生成中间层订单释放">【后端】fms-对接生成中间层订单释放</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>358396</td><td title="【后端】fms对接-订单冻结退款">【后端】fms对接-订单冻结退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>358395</td><td title="【后端】fms对接-订单冻结扣款">【后端】fms对接-订单冻结扣款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>358389</td><td title="【后端】营销一体化对接-营销一体化-网批】网批订单行查询">【后端】营销一体化对接-营销一体化-网批】网批订单行查询</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>12</td><td>0</td><td>12</td></tr>
+<tr><td>358298</td><td title="【后端】管理测在「待确认」页勾选同一或不同经销商订单的采购单，可逐行修改冻结单价，再点击取消">【后端】管理测在「待确认」页勾选同一或不同经销商订单的采购单，可逐行修改冻结单价，再点击取消</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358297</td><td title="【后端】管理测在「待确认」页勾选同一或不同经销商订单的采购单，可逐行修改冻结单价，再点击「确认价格」。  冻结单价支持 0 元。确认后采购单进入「待冻结」">【后端】管理测在「待确认」页勾选同一或不同经销商订单的采购单，可逐行修改冻结单价，再点击「确认价格」。  冻结单价支持 0 元。确认后采购单进入「待冻结」</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363494</td><td title="【后端】专款专用结算单位工程二层订单多退少补订单计算--访问接口">【后端】专款专用结算单位工程二层订单多退少补订单计算--访问接口</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>363493</td><td title="【后端】专款专用结算单位工程一层订单多退少补订单计算--访问接口">【后端】专款专用结算单位工程一层订单多退少补订单计算--访问接口</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>363309</td><td title="【后端】用户侧-工程一层订单下单专款专用">【后端】用户侧-工程一层订单下单专款专用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363289</td><td title="【后端】用户侧-工程单两层小单零售返利-保存大单结算细账户信息">【后端】用户侧-工程单两层小单零售返利-保存大单结算细账户信息</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363288</td><td title="【后端】用户侧-工程单两层大单零售返利-保存批价单结算细账户信息">【后端】用户侧-工程单两层大单零售返利-保存批价单结算细账户信息</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363277</td><td title="【后端】用户侧--用户侧两层订单小单-下单保存大单的结算单id和名称信息">【后端】用户侧--用户侧两层订单小单-下单保存大单的结算单id和名称信息</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363265</td><td title="【后端】用户侧零售一层订单组合返利结算页面-提交订单">【后端】用户侧零售一层订单组合返利结算页面-提交订单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363264</td><td title="【后端】用户侧零售一层订单普通返利结算页面-提交订单">【后端】用户侧零售一层订单普通返利结算页面-提交订单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363263</td><td title="【后端】用户侧零售一层订单组合套餐结算页面-提交订单">【后端】用户侧零售一层订单组合套餐结算页面-提交订单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363262</td><td title="【后端】用户侧零售一层订单普通订单结算-提交">【后端】用户侧零售一层订单普通订单结算-提交</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363242</td><td title="【后端】用户侧零售大单下单页（返利组合套餐）专款专用版--结算页面-提交订单">【后端】用户侧零售大单下单页（返利组合套餐）专款专用版--结算页面-提交订单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363241</td><td title="【后端】用户侧零售大单下单页（普通、活动返利）专款专用版-结算页面提交订单">【后端】用户侧零售大单下单页（普通、活动返利）专款专用版-结算页面提交订单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363240</td><td title="【后端】用户侧 零售大单下单页（组合套餐）专款专用版-结算页面，提交订单">【后端】用户侧 零售大单下单页（组合套餐）专款专用版-结算页面，提交订单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363239</td><td title="【后端】用户侧零售大单下单页（普通、活动商品）专款专用版 -结算页面--提交订单">【后端】用户侧零售大单下单页（普通、活动商品）专款专用版 -结算页面--提交订单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#43e97b15; border-left:4px solid #43e97b;">
+            <span class="assignee-name">孙元通</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共23个</span>
+                <span class="stat-badge stat-wait">待处理20</span>
+                <span class="stat-badge stat-doing">进行中3</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估138h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余138h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>358400</td><td title="【后端】冻结采购单fms，网批系统，技术方案设计，脚本设计">【后端】冻结采购单fms，网批系统，技术方案设计，脚本设计</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358399</td><td title="【后端】中间层订单生成--逻辑技术方案-订单状态脚本设计">【后端】中间层订单生成--逻辑技术方案-订单状态脚本设计</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>358255</td><td title="【后端】天津多模式订单二三期接单功能技术方案设计">【后端】天津多模式订单二三期接单功能技术方案设计</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363310</td><td title="【后端】用户侧-工程一层订单下单专款专用发起支付，支付成功更新">【后端】用户侧-工程一层订单下单专款专用发起支付，支付成功更新</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363293</td><td title="【后端】用户侧-工程两层订单小单下单定金支付-支付成功订单信息更新">【后端】用户侧-工程两层订单小单下单定金支付-支付成功订单信息更新</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363292</td><td title="【后端】用户侧-工程两层订单小单下单定金支付-发起支付">【后端】用户侧-工程两层订单小单下单定金支付-发起支付</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363291</td><td title="【后端】用户侧-工程两层订单大单下单定金支付-支付成功订单信息更新">【后端】用户侧-工程两层订单大单下单定金支付-支付成功订单信息更新</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363290</td><td title="【后端】用户侧-工程两层订单大单下单定金支付-发起支付">【后端】用户侧-工程两层订单大单下单定金支付-发起支付</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363279</td><td title="【后端】用户侧--用户侧两层订单小单-下单支付工程订单信息更新">【后端】用户侧--用户侧两层订单小单-下单支付工程订单信息更新</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>363278</td><td title="【后端】用户侧--用户侧两层订单小单-下单支付发起">【后端】用户侧--用户侧两层订单小单-下单支付发起</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>363269</td><td title="【后端】用户侧零售一层订单发起支付未开通信用支付成功更新">【后端】用户侧零售一层订单发起支付未开通信用支付成功更新</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363268</td><td title="【后端】用户侧零售一层订单发起支付开通信用支付成功更新">【后端】用户侧零售一层订单发起支付开通信用支付成功更新</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363267</td><td title="【后端】用户侧零售一层订单发起支付开通信用">【后端】用户侧零售一层订单发起支付开通信用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363266</td><td title="【后端】用户侧零售一层订单发起支付未开通信用">【后端】用户侧零售一层订单发起支付未开通信用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363248</td><td title="【后端】用户侧零售大单开通信用支付成功后--支付分摊信用，支付金额更新--支付流水">【后端】用户侧零售大单开通信用支付成功后--支付分摊信用，支付金额更新--支付流水</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>363247</td><td title="【后端】用户侧零售大单未开通信用支付成功后--支付分摊信用，支付金额更新--支付流水">【后端】用户侧零售大单未开通信用支付成功后--支付分摊信用，支付金额更新--支付流水</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>363246</td><td title="【后端】用户侧 零售大单下单页（返利组合套餐）专款专用版发起支付">【后端】用户侧 零售大单下单页（返利组合套餐）专款专用版发起支付</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363245</td><td title="【后端】用户侧零售大单下单页（普通、活动返利）专款专用版-发起支付">【后端】用户侧零售大单下单页（普通、活动返利）专款专用版-发起支付</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363244</td><td title="【后端】用户侧售大单下单页（组合套餐）专款专用版-发起支付">【后端】用户侧售大单下单页（组合套餐）专款专用版-发起支付</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363243</td><td title="【后端】用户侧用户侧零售大单下单页（普通、活动商品）专款专用版--发起支付">【后端】用户侧用户侧零售大单下单页（普通、活动商品）专款专用版--发起支付</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>363158</td><td title="【后端】转款专用--经销商资管理--登录-上下文渲染">【后端】转款专用--经销商资管理--登录-上下文渲染</td><td><span class="badge-wait">待处理</span></td><td>1-紧急</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>362352</td><td title="【后端】经销商账户-通用账户模式金额统计兼容">【后端】经销商账户-通用账户模式金额统计兼容</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>362351</td><td title="【后端】经销商账户-核算单位账户订单运费等计算-提供接口">【后端】经销商账户-核算单位账户订单运费等计算-提供接口</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#f5576c15; border-left:4px solid #f5576c;">
             <span class="assignee-name">蒋志军</span>
             <span class="assignee-stats">
-                <span class="stat-badge">共21个</span>
-                <span class="stat-badge stat-wait">待处理13</span>
+                <span class="stat-badge">共22个</span>
+                <span class="stat-badge stat-wait">待处理14</span>
                 <span class="stat-badge stat-doing">进行中8</span>
                 <span class="stat-badge stat-overdue">延期0</span>
-                <span class="stat-badge stat-h">预估232h</span>
+                <span class="stat-badge stat-h">预估240h</span>
                 <span class="stat-badge stat-h">消耗0h</span>
-                <span class="stat-badge stat-h">剩余232h</span>
+                <span class="stat-badge stat-h">剩余240h</span>
             </span>
         </summary>
 <div class="table-wrapper">
@@ -104,6 +321,7 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 <tr><td>360656</td><td title="【后端】账户资金调拨-调拨申请-返利">【后端】账户资金调拨-调拨申请-返利</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
 <tr><td>360655</td><td title="【后端】账户资金调拨-调拨申请-货款">【后端】账户资金调拨-调拨申请-货款</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
 <tr><td>360654</td><td title="【后端】账户资金调拨-调拨申请-分账">【后端】账户资金调拨-调拨申请-分账</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363414</td><td title="【后端】货款账户可用余额、货款账户冻结金额、返利账户可用余额、返利账户冻结金额、额度账户余额、工程保证金总额、市场保证金总额、信用账户可用额额、可用贷款余额、可用解押余额算法重铸">【后端】货款账户可用余额、货款账户冻结金额、返利账户可用余额、返利账户冻结金额、额度账户余额、工程保证金总额、市场保证金总额、信用账户可用额额、可用贷款余额、可用解押余额算法重铸</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
 <tr><td>361698</td><td title="【后端】财务模块提供资金账户功能查看和状态同步能力">【后端】财务模块提供资金账户功能查看和状态同步能力</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
 <tr><td>361680</td><td title="【后端】管理侧-存量商家账户补开与执行进度跟踪、开通新账号、停用启用同步">【后端】管理侧-存量商家账户补开与执行进度跟踪、开通新账号、停用启用同步</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
 <tr><td>361679</td><td title="【后端】管理侧-开户数量统计、商家账户级联停用、关联方案查询和存量账户补开">【后端】管理侧-开户数量统计、商家账户级联停用、关联方案查询和存量账户补开</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
@@ -122,7 +340,7 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </div>
 </details>
     <details>
-        <summary style="background:#f093fb15; border-left:4px solid #f093fb;">
+        <summary style="background:#ffa72615; border-left:4px solid #ffa726;">
             <span class="assignee-name">卢鑫</span>
             <span class="assignee-stats">
                 <span class="stat-badge">共20个</span>
@@ -167,7 +385,50 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </div>
 </details>
     <details>
-        <summary style="background:#4facfe15; border-left:4px solid #4facfe;">
+        <summary style="background:#26c6da15; border-left:4px solid #26c6da;">
+            <span class="assignee-name">梁家槐</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共18个</span>
+                <span class="stat-badge stat-wait">待处理18</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估128h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余128h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>356790</td><td title="【后端】商用工程省内跨区-商家业务线及经营区域-工程单校验-提供接口">【后端】商用工程省内跨区-商家业务线及经营区域-工程单校验-提供接口</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-02</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>356789</td><td title="【后端】商用工程省内跨区-商家业务线经营区域-提供接口&amp;对接前端">【后端】商用工程省内跨区-商家业务线经营区域-提供接口&对接前端</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-02</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>356788</td><td title="【后端】商用工程省内跨区-商家业务线-提供接口&amp;对接前端">【后端】商用工程省内跨区-商家业务线-提供接口&对接前端</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-02</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>358705</td><td title="【后端】经营区域方案设计和任务拆解">【后端】经营区域方案设计和任务拆解</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>12</td><td>0</td><td>12</td></tr>
+<tr><td>363413</td><td title="【后端】新增专款专用模式经销商资金账户展示和导出（动态列）改造">【后端】新增专款专用模式经销商资金账户展示和导出（动态列）改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363412</td><td title="【后端】市场保证金设置-账务路由状态机与列表导出动态列的前后端">【后端】市场保证金设置-账务路由状态机与列表导出动态列的前后端</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363411</td><td title="【后端】市场保证金设置-动态列导入模板生成引擎与导入链路的表头指纹校验">【后端】市场保证金设置-动态列导入模板生成引擎与导入链路的表头指纹校验</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363410</td><td title="【后端】市场保证金设置-核算单位开户态判定引擎与千行级批量校验的复杂度收敛">【后端】市场保证金设置-核算单位开户态判定引擎与千行级批量校验的复杂度收敛</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363409</td><td title="【后端】市场保证金设置-销司归属域与专款专用开关的提交校验编排">【后端】市场保证金设置-销司归属域与专款专用开关的提交校验编排</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363408</td><td title="【后端】市场保证金设置-账户双模式数据模型落地与跨库字段契约治理">【后端】市场保证金设置-账户双模式数据模型落地与跨库字段契约治理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363407</td><td title="【后端】核算单位返利账户能力接入与全链路联调：提交前开户资格批量校验、审核后充值与扣减接口替换、失败重试与幂等回归">【后端】核算单位返利账户能力接入与全链路联调：提交前开户资格批量校验、审核后充值与扣减接口替换、失败重试与幂等回归</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363406</td><td title="【后端】返利填报审核通过与手工发放双入口按填报模式路由改造：核算单位分支失败回写子表、主表状态一致性、充值与扣减入参扩展">【后端】返利填报审核通过与手工发放双入口按填报模式路由改造：核算单位分支失败回写子表、主表状态一致性、充值与扣减入参扩展</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363405</td><td title="【后端】返利填报列表与详情配套改造：核算单位名称批量反查与降级、核算单位精确筛选、销售公司筛选由 created_org_id 改走 org_id 及名称来源切换">【后端】返利填报列表与详情配套改造：核算单位名称批量反查与降级、核算单位精确筛选、销售公司筛选由 created_org_id 改走 org_id 及名称来源切换</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363404</td><td title="【后端】返利填报提交校验重构：销售公司合法性与销司账号越权拦截、填报模式与核算单位三向互斥、经销商归属所选销司批量校验（含不合规全量文案）">【后端】返利填报提交校验重构：销售公司合法性与销司账号越权拦截、填报模式与核算单位三向互斥、经销商归属所选销司批量校验（含不合规全量文案）</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>363403</td><td title="【后端】返利填报单据头新增销售公司/填报模式/核算单位三字段：主表 DDL 与历史数据回填脚本、PO/DTO/Mapper 全链路映射、详情与列表出参改造">【后端】返利填报单据头新增销售公司/填报模式/核算单位三字段：主表 DDL 与历史数据回填脚本、PO/DTO/Mapper 全链路映射、详情与列表出参改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>362062</td><td title="【后端】账户资金调拨商家名称&amp;网批账号-提供查询接口">【后端】账户资金调拨商家名称&网批账号-提供查询接口</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>360686</td><td title="【后端】返利填报单据-对接核算单位资金变动(出入账)">【后端】返利填报单据-对接核算单位资金变动(出入账)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>360685</td><td title="【后端】市场保证金单据-对接核算单位资金变动(出入账)">【后端】市场保证金单据-对接核算单位资金变动(出入账)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#ab47bc15; border-left:4px solid #ab47bc;">
             <span class="assignee-name">梁嘉健</span>
             <span class="assignee-stats">
                 <span class="stat-badge">共16个</span>
@@ -208,7 +469,7 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </div>
 </details>
     <details>
-        <summary style="background:#43e97b15; border-left:4px solid #43e97b;">
+        <summary style="background:#ef535015; border-left:4px solid #ef5350;">
             <span class="assignee-name">郑忠</span>
             <span class="assignee-stats">
                 <span class="stat-badge">共16个</span>
@@ -249,48 +510,7 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </div>
 </details>
     <details>
-        <summary style="background:#f5576c15; border-left:4px solid #f5576c;">
-            <span class="assignee-name">阳超</span>
-            <span class="assignee-stats">
-                <span class="stat-badge">共16个</span>
-                <span class="stat-badge stat-wait">待处理11</span>
-                <span class="stat-badge stat-doing">进行中5</span>
-                <span class="stat-badge stat-overdue">延期0</span>
-                <span class="stat-badge stat-h">预估122h</span>
-                <span class="stat-badge stat-h">消耗0h</span>
-                <span class="stat-badge stat-h">剩余122h</span>
-            </span>
-        </summary>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr>
-<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>358931</td><td title="【后端】来源详情--来源行的履约类型为「网批转总部履约」时，在「来源单据行信息」标题旁的配送方式标签后展示「网批转总部履约">【后端】来源详情--来源行的履约类型为「网批转总部履约」时，在「来源单据行信息」标题旁的配送方式标签后展示「网批转总部履约</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>2</td><td>0</td><td>2</td></tr>
-<tr><td>358930</td><td title="【后端】 处理状态为「处理异常」，原因    为「资金未完成冻结」 如果关联订单未冻结过">【后端】 处理状态为「处理异常」，原因    为「资金未完成冻结」 如果关联订单未冻结过</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>358394</td><td title="【后端】OMS API  配送销司仓（小库）  OMS 执行 A→B 货权转移  使用 A 货权发至小库。  扣款后发起转权，等待 OMS 转权完成。">【后端】OMS API  配送销司仓（小库）  OMS 执行 A→B 货权转移  使用 A 货权发至小库。  扣款后发起转权，等待 OMS 转权完成。</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>358393</td><td title="【后端】OMS API 对接货权节点自动完成  使用 A 货权直发工地。  无需调用 OMS 执行 A→B 货权转移。">【后端】OMS API 对接货权节点自动完成  使用 A 货权直发工地。  无需调用 OMS 执行 A→B 货权转移。</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>358392</td><td title="【后端】营销一体化对接-【一体化-网批】原始发货单多退少补">【后端】营销一体化对接-【一体化-网批】原始发货单多退少补</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358391</td><td title="【后端】营销一体化对接-【一体化-网批】发货单推送网批 API">【后端】营销一体化对接-【一体化-网批】发货单推送网批 API</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358390</td><td title="【后端】营销一体化对接-营销一体化-网批】销司订单接单推送">【后端】营销一体化对接-营销一体化-网批】销司订单接单推送</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358388</td><td title="【后端】营销一体化对接-【网批-营销一体化】是否允许转单查询此接口要改造 或 启用新接口    网批 提供SKU编码，营销一体化返回  商品类型： 标准商品、非标商品、月计划、二类(标准) 、二类(非标)">【后端】营销一体化对接-【网批-营销一体化】是否允许转单查询此接口要改造 或 启用新接口    网批 提供SKU编码，营销一体化返回  商品类型： 标准商品、非标商品、月计划、二类(标准) 、二类(非标)</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358263</td><td title="【后端】两层小单中间层冻结采购单--放行">【后端】两层小单中间层冻结采购单--放行</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>12</td><td>0</td><td>12</td></tr>
-<tr><td>358262</td><td title="【后端】商用多层级销司一层订单、两层大单接单或改总部履约成功后生成中间层冻结采购单">【后端】商用多层级销司一层订单、两层大单接单或改总部履约成功后生成中间层冻结采购单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>16</td><td>0</td><td>16</td></tr>
-<tr><td>358261</td><td title="【后端】管理测-商用经销商订单接单--商用零售一层单接单">【后端】管理测-商用经销商订单接单--商用零售一层单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358260</td><td title="【后端】管理测-商用经销商订--商用工程一层单接单">【后端】管理测-商用经销商订--商用工程一层单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358259</td><td title="【后端】管理测-商用经销商订单接单--商用零售小单接单">【后端】管理测-商用经销商订单接单--商用零售小单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358258</td><td title="【后端】管理测-商用经销商订--商用工程小单接单">【后端】管理测-商用经销商订--商用工程小单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358257</td><td title="【后端】管理测-商用经销商订单接单--商用零售大单接单">【后端】管理测-商用经销商订单接单--商用零售大单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358256</td><td title="【后端】管理测-商用经销商订--商用工程大单接单">【后端】管理测-商用经销商订--商用工程大单接单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-</tbody>
-</table>
-</div>
-</details>
-    <details>
-        <summary style="background:#ffa72615; border-left:4px solid #ffa726;">
+        <summary style="background:#66bb6a15; border-left:4px solid #66bb6a;">
             <span class="assignee-name">冯澈</span>
             <span class="assignee-stats">
                 <span class="stat-badge">共15个</span>
@@ -330,47 +550,7 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </div>
 </details>
     <details>
-        <summary style="background:#26c6da15; border-left:4px solid #26c6da;">
-            <span class="assignee-name">徐琦</span>
-            <span class="assignee-stats">
-                <span class="stat-badge">共15个</span>
-                <span class="stat-badge stat-wait">待处理10</span>
-                <span class="stat-badge stat-doing">进行中5</span>
-                <span class="stat-badge stat-overdue">延期0</span>
-                <span class="stat-badge stat-h">预估116h</span>
-                <span class="stat-badge stat-h">消耗0h</span>
-                <span class="stat-badge stat-h">剩余116h</span>
-            </span>
-        </summary>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr>
-<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>357082</td><td title="【后端】退款单关联的 销司订单行（转单到总部的销司订单行）生成销司货权转移单">【后端】退款单关联的 销司订单行（转单到总部的销司订单行）生成销司货权转移单</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>357081</td><td title="【后端】退款单关联的 销司订单行 自动生成销司退款单，系统自动发起审批申请">【后端】退款单关联的 销司订单行 自动生成销司退款单，系统自动发起审批申请</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>357080</td><td title="【后端】判断--销司退款单关联的 销司订单行  总部额度&gt;0 或  销司额度＞0或   关联的工程单信息中使用【总部特批】&gt;0或  关联的工程单信息中使用销司货款补贴＞0">【后端】判断--销司退款单关联的 销司订单行  总部额度>0 或  销司额度＞0或   关联的工程单信息中使用【总部特批】>0或  关联的工程单信息中使用销司货款补贴＞0</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>357079</td><td title="【后端】查询OMS退款单 是否已经退款，如确认已经退款才执行此逻辑，确认OMS退款单是否完全推送 是否已经退款，如确认已经退款才执行此逻辑">【后端】查询OMS退款单 是否已经退款，如确认已经退款才执行此逻辑，确认OMS退款单是否完全推送 是否已经退款，如确认已经退款才执行此逻辑</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>357078</td><td title="【后端】关联销司订单退款--经销商退款关闭判单是否有转单销司订单">【后端】关联销司订单退款--经销商退款关闭判单是否有转单销司订单</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>357087</td><td title="【后端】oms对接--网批-OMS】B-OMS退款单更新">【后端】oms对接--网批-OMS】B-OMS退款单更新</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>357086</td><td title="【后端】oms对接--【网批-OMS】创建采销退款单">【后端】oms对接--【网批-OMS】创建采销退款单</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>357085</td><td title="【后端】管理测销司--主动发起审批控制（转单的可以发起）未开单部分">【后端】管理测销司--主动发起审批控制（转单的可以发起）未开单部分</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>357084</td><td title="【后端】管理测退款单关联的 销司订单行 自动生成销司退款单，系统自动发起审批申请--审批驳回">【后端】管理测退款单关联的 销司订单行 自动生成销司退款单，系统自动发起审批申请--审批驳回</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>357083</td><td title="【后端】管理测退款单关联的 销司订单行 自动生成销司退款单，系统自动发起审批申请--审批通过">【后端】管理测退款单关联的 销司订单行 自动生成销司退款单，系统自动发起审批申请--审批通过</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.89.0（1130/feature_26.11.v3）【2026】</td><td>2026-12-01</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358417</td><td title="【后端】fms订单正向冻结快照--订单逆向单数量提供给超">【后端】fms订单正向冻结快照--订单逆向单数量提供给超</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>358416</td><td title="【后端】经销商退款成功后--订单解绑释放退款fms">【后端】经销商退款成功后--订单解绑释放退款fms</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>16</td><td>0</td><td>16</td></tr>
-<tr><td>358313</td><td title="【后端】管理测小单退款单审批最后节点审批通过后 总部履约数量&gt;0的 小单行 需要调用 营销一体化小单退款更新(确认退款)">【后端】管理测小单退款单审批最后节点审批通过后 总部履约数量>0的 小单行 需要调用 营销一体化小单退款更新(确认退款)</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358312</td><td title="【后端】管理测大单退款单审批销司履约数量  再退 总部履约数量  最终审核通过后 推送 营销一体化">【后端】管理测大单退款单审批销司履约数量  再退 总部履约数量  最终审核通过后 推送 营销一体化</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358311</td><td title="【后端】用户侧要退款的 总部履约数量&gt;0的 小单行  调用营销一体化 小单退款申请 接口  接口返回 不允许退款">【后端】用户侧要退款的 总部履约数量>0的 小单行  调用营销一体化 小单退款申请 接口  接口返回 不允许退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>12</td><td>0</td><td>12</td></tr>
-</tbody>
-</table>
-</div>
-</details>
-    <details>
-        <summary style="background:#ab47bc15; border-left:4px solid #ab47bc;">
+        <summary style="background:#ff704315; border-left:4px solid #ff7043;">
             <span class="assignee-name">许峻嘉</span>
             <span class="assignee-stats">
                 <span class="stat-badge">共14个</span>
@@ -409,12 +589,12 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </div>
 </details>
     <details>
-        <summary style="background:#ef535015; border-left:4px solid #ef5350;">
+        <summary style="background:#5c6bc015; border-left:4px solid #5c6bc0;">
             <span class="assignee-name">李龙键</span>
             <span class="assignee-stats">
                 <span class="stat-badge">共13个</span>
-                <span class="stat-badge stat-wait">待处理13</span>
-                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-wait">待处理0</span>
+                <span class="stat-badge stat-doing">进行中13</span>
                 <span class="stat-badge stat-overdue">延期0</span>
                 <span class="stat-badge stat-h">预估80h</span>
                 <span class="stat-badge stat-h">消耗0h</span>
@@ -429,25 +609,25 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </tr>
 </thead>
 <tbody>
-<tr><td>362700</td><td title="【后端】账户资金调拨-标准返利账户冻结&amp;扣减及流水">【后端】账户资金调拨-标准返利账户冻结&扣减及流水</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>16</td><td>0</td><td>16</td></tr>
-<tr><td>362525</td><td title="【后端】货款充值（FMS信用账户溢出）增加核算单位信息及对接核算单位入账">【后端】货款充值（FMS信用账户溢出）增加核算单位信息及对接核算单位入账</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>16</td><td>0</td><td>16</td></tr>
-<tr><td>360555</td><td title="【后端】经销商信用账户-对接核算单位资金变动(出入账)">【后端】经销商信用账户-对接核算单位资金变动(出入账)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>360554</td><td title="【后端】经销商信用账户审核-查看-增加核算单位">【后端】经销商信用账户审核-查看-增加核算单位</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
-<tr><td>360553</td><td title="【后端】经销商信用账户审核-审核-增加核算单位">【后端】经销商信用账户审核-审核-增加核算单位</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>360552</td><td title="【后端】经销商信用账户审核-列表-增加核算单位">【后端】经销商信用账户审核-列表-增加核算单位</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
-<tr><td>360551</td><td title="【后端】经销商信用账户额度设置-查看-增加核算单位">【后端】经销商信用账户额度设置-查看-增加核算单位</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>360550</td><td title="【后端】经销商信用账户额度设置-新建-增加核算单位">【后端】经销商信用账户额度设置-新建-增加核算单位</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>360549</td><td title="【后端】经销商信用账户额度设置-列表-增加核算单位">【后端】经销商信用账户额度设置-列表-增加核算单位</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>360541</td><td title="【后端】代客充值-对接核算单位资金变动(出入账)">【后端】代客充值-对接核算单位资金变动(出入账)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>360540</td><td title="【后端】代客充值审核-增加核算单位">【后端】代客充值审核-增加核算单位</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>360539</td><td title="【后端】代码充值申请页-增加核算单位">【后端】代码充值申请页-增加核算单位</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>360538</td><td title="【后端】代码充值申请-列表-增加核算单位">【后端】代码充值申请-列表-增加核算单位</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>362700</td><td title="【后端】账户资金调拨-标准返利账户冻结&amp;扣减及流水">【后端】账户资金调拨-标准返利账户冻结&扣减及流水</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>362525</td><td title="【后端】货款充值（FMS信用账户溢出）增加核算单位信息及对接核算单位入账">【后端】货款充值（FMS信用账户溢出）增加核算单位信息及对接核算单位入账</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>360555</td><td title="【后端】经销商信用账户-对接核算单位资金变动(出入账)">【后端】经销商信用账户-对接核算单位资金变动(出入账)</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>360554</td><td title="【后端】经销商信用账户审核-查看-增加核算单位">【后端】经销商信用账户审核-查看-增加核算单位</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>360553</td><td title="【后端】经销商信用账户审核-审核-增加核算单位">【后端】经销商信用账户审核-审核-增加核算单位</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>360552</td><td title="【后端】经销商信用账户审核-列表-增加核算单位">【后端】经销商信用账户审核-列表-增加核算单位</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>360551</td><td title="【后端】经销商信用账户额度设置-查看-增加核算单位">【后端】经销商信用账户额度设置-查看-增加核算单位</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>360550</td><td title="【后端】经销商信用账户额度设置-新建-增加核算单位">【后端】经销商信用账户额度设置-新建-增加核算单位</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>360549</td><td title="【后端】经销商信用账户额度设置-列表-增加核算单位">【后端】经销商信用账户额度设置-列表-增加核算单位</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>360541</td><td title="【后端】代客充值-对接核算单位资金变动(出入账)">【后端】代客充值-对接核算单位资金变动(出入账)</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>360540</td><td title="【后端】代客充值审核-增加核算单位">【后端】代客充值审核-增加核算单位</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>360539</td><td title="【后端】代码充值申请页-增加核算单位">【后端】代码充值申请页-增加核算单位</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>360538</td><td title="【后端】代码充值申请-列表-增加核算单位">【后端】代码充值申请-列表-增加核算单位</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
 </tbody>
 </table>
 </div>
 </details>
     <details>
-        <summary style="background:#66bb6a15; border-left:4px solid #66bb6a;">
+        <summary style="background:#29b6f615; border-left:4px solid #29b6f6;">
             <span class="assignee-name">何嘉宝</span>
             <span class="assignee-stats">
                 <span class="stat-badge">共12个</span>
@@ -483,110 +663,12 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </table>
 </div>
 </details>
-    <details>
-        <summary style="background:#ff704315; border-left:4px solid #ff7043;">
-            <span class="assignee-name">谢婉扬</span>
-            <span class="assignee-stats">
-                <span class="stat-badge">共11个</span>
-                <span class="stat-badge stat-wait">待处理11</span>
-                <span class="stat-badge stat-doing">进行中0</span>
-                <span class="stat-badge stat-overdue">延期0</span>
-                <span class="stat-badge stat-h">预估114h</span>
-                <span class="stat-badge stat-h">消耗0h</span>
-                <span class="stat-badge stat-h">剩余114h</span>
-            </span>
-        </summary>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr>
-<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>358703</td><td title="销司区域变动同步给经销商的经营区域">销司区域变动同步给经销商的经营区域</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358418</td><td title="【后端】生成订单逆向计算数据的时候动态写入逆向退款数量">【后端】生成订单逆向计算数据的时候动态写入逆向退款数量</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>6</td><td>0</td><td>6</td></tr>
-<tr><td>358413</td><td title="【后端】补偿接口--释放解绑释放数数量计算，单价数量计算-中间层订单快照写入，时间流水快照">【后端】补偿接口--释放解绑释放数数量计算，单价数量计算-中间层订单快照写入，时间流水快照</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358412</td><td title="【后端】中间层订单解冻-状态流转">【后端】中间层订单解冻-状态流转</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>358398</td><td title="【后端】中间层订单生成--待释放，fms释放数量-释放金额关联">【后端】中间层订单生成--待释放，fms释放数量-释放金额关联</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>12</td><td>0</td><td>12</td></tr>
-<tr><td>358397</td><td title="【后端】fms-对接生成中间层订单释放">【后端】fms-对接生成中间层订单释放</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>16</td><td>0</td><td>16</td></tr>
-<tr><td>358396</td><td title="【后端】fms对接-订单冻结退款">【后端】fms对接-订单冻结退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>16</td><td>0</td><td>16</td></tr>
-<tr><td>358395</td><td title="【后端】fms对接-订单冻结扣款">【后端】fms对接-订单冻结扣款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>16</td><td>0</td><td>16</td></tr>
-<tr><td>358389</td><td title="【后端】营销一体化对接-营销一体化-网批】网批订单行查询">【后端】营销一体化对接-营销一体化-网批】网批订单行查询</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>12</td><td>0</td><td>12</td></tr>
-<tr><td>358298</td><td title="【后端】管理测在「待确认」页勾选同一或不同经销商订单的采购单，可逐行修改冻结单价，再点击取消">【后端】管理测在「待确认」页勾选同一或不同经销商订单的采购单，可逐行修改冻结单价，再点击取消</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358297</td><td title="【后端】管理测在「待确认」页勾选同一或不同经销商订单的采购单，可逐行修改冻结单价，再点击「确认价格」。  冻结单价支持 0 元。确认后采购单进入「待冻结」">【后端】管理测在「待确认」页勾选同一或不同经销商订单的采购单，可逐行修改冻结单价，再点击「确认价格」。  冻结单价支持 0 元。确认后采购单进入「待冻结」</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-</tbody>
-</table>
-</div>
-</details>
-    <details>
-        <summary style="background:#5c6bc015; border-left:4px solid #5c6bc0;">
-            <span class="assignee-name">梁家槐</span>
-            <span class="assignee-stats">
-                <span class="stat-badge">共7个</span>
-                <span class="stat-badge stat-wait">待处理7</span>
-                <span class="stat-badge stat-doing">进行中0</span>
-                <span class="stat-badge stat-overdue">延期0</span>
-                <span class="stat-badge stat-h">预估40h</span>
-                <span class="stat-badge stat-h">消耗0h</span>
-                <span class="stat-badge stat-h">剩余40h</span>
-            </span>
-        </summary>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr>
-<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>356790</td><td title="【后端】商用工程省内跨区-商家业务线及经营区域-工程单校验-提供接口">【后端】商用工程省内跨区-商家业务线及经营区域-工程单校验-提供接口</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-02</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>356789</td><td title="【后端】商用工程省内跨区-商家业务线经营区域-提供接口&amp;对接前端">【后端】商用工程省内跨区-商家业务线经营区域-提供接口&对接前端</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-02</td><td></td><td>6</td><td>0</td><td>6</td></tr>
-<tr><td>356788</td><td title="【后端】商用工程省内跨区-商家业务线-提供接口&amp;对接前端">【后端】商用工程省内跨区-商家业务线-提供接口&对接前端</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-02</td><td></td><td>6</td><td>0</td><td>6</td></tr>
-<tr><td>358705</td><td title="【后端】经营区域方案设计和任务拆解">【后端】经营区域方案设计和任务拆解</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>12</td><td>0</td><td>12</td></tr>
-<tr><td>362062</td><td title="【后端】账户资金调拨商家名称&amp;网批账号-提供查询接口">【后端】账户资金调拨商家名称&网批账号-提供查询接口</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>360686</td><td title="【后端】返利填报单据-对接核算单位资金变动(出入账)">【后端】返利填报单据-对接核算单位资金变动(出入账)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>360685</td><td title="【后端】市场保证金单据-对接核算单位资金变动(出入账)">【后端】市场保证金单据-对接核算单位资金变动(出入账)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
-</tbody>
-</table>
-</div>
-</details>
-    <details>
-        <summary style="background:#29b6f615; border-left:4px solid #29b6f6;">
-            <span class="assignee-name">孙元通</span>
-            <span class="assignee-stats">
-                <span class="stat-badge">共5个</span>
-                <span class="stat-badge stat-wait">待处理2</span>
-                <span class="stat-badge stat-doing">进行中3</span>
-                <span class="stat-badge stat-overdue">延期0</span>
-                <span class="stat-badge stat-h">预估42h</span>
-                <span class="stat-badge stat-h">消耗0h</span>
-                <span class="stat-badge stat-h">剩余42h</span>
-            </span>
-        </summary>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr>
-<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>358400</td><td title="【后端】冻结采购单fms，网批系统，技术方案设计，脚本设计">【后端】冻结采购单fms，网批系统，技术方案设计，脚本设计</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358399</td><td title="【后端】中间层订单生成--逻辑技术方案-订单状态脚本设计">【后端】中间层订单生成--逻辑技术方案-订单状态脚本设计</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>358255</td><td title="【后端】天津多模式订单二三期接单功能技术方案设计">【后端】天津多模式订单二三期接单功能技术方案设计</td><td><span class="badge-doing">进行中</span></td><td>2-高</td><td>后端(控制)</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td></td><td>8</td><td>0</td><td>8</td></tr>
-<tr><td>362352</td><td title="【后端】经销商账户-通用账户模式金额统计兼容">【后端】经销商账户-通用账户模式金额统计兼容</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>6</td><td>0</td><td>6</td></tr>
-<tr><td>362351</td><td title="【后端】经销商账户-核算单位账户订单运费等计算-提供接口">【后端】经销商账户-核算单位账户订单运费等计算-提供接口</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>后端(控制)</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>12</td><td>0</td><td>12</td></tr>
-</tbody>
-</table>
-</div>
-</details>
 </div>
 <div class="footer">禅道项目管理系统 · 自动生成于 2026-11-30</div>
 <script>
-new Chart(document.getElementById('barChart'),{type:'bar',data:{labels:["\u848b\u5fd7\u519b", "\u5362\u946b", "\u6881\u5609\u5065", "\u90d1\u5fe0", "\u9633\u8d85", "\u51af\u6f88", "\u5f90\u7426", "\u8bb8\u5cfb\u5609", "\u674e\u9f99\u952e", "\u4f55\u5609\u5b9d", "\u8c22\u5a49\u626c", "\u6881\u5bb6\u69d0", "\u5b59\u5143\u901a"],datasets:[{label:'未完成任务数',data:[21, 20, 16, 16, 16, 15, 15, 14, 13, 12, 11, 7, 5],backgroundColor:["#667eea", "#f093fb", "#4facfe", "#43e97b", "#f5576c", "#ffa726", "#26c6da", "#ab47bc", "#ef5350", "#66bb6a", "#ff7043", "#5c6bc0", "#29b6f6"],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
-new Chart(document.getElementById('statusPie'),{type:'pie',data:{labels:["\u5f85\u5904\u7406", "\u8fdb\u884c\u4e2d"],datasets:[{data:[152, 29],backgroundColor:["#f5576c", "#43e97b"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
-new Chart(document.getElementById('priPie'),{type:'pie',data:{labels:["2-\u9ad8", "3-\u4e2d"],datasets:[{data:[44, 137],backgroundColor:["#ffa726", "#4facfe"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+new Chart(document.getElementById('barChart'),{type:'bar',data:{labels:["\u5f90\u7426", "\u9633\u8d85", "\u8c22\u5a49\u626c", "\u5b59\u5143\u901a", "\u848b\u5fd7\u519b", "\u5362\u946b", "\u6881\u5bb6\u69d0", "\u6881\u5609\u5065", "\u90d1\u5fe0", "\u51af\u6f88", "\u8bb8\u5cfb\u5609", "\u674e\u9f99\u952e", "\u4f55\u5609\u5b9d"],datasets:[{label:'未完成任务数',data:[38, 31, 25, 23, 22, 20, 18, 16, 16, 15, 14, 13, 12],backgroundColor:["#667eea", "#f093fb", "#4facfe", "#43e97b", "#f5576c", "#ffa726", "#26c6da", "#ab47bc", "#ef5350", "#66bb6a", "#ff7043", "#5c6bc0", "#29b6f6"],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+new Chart(document.getElementById('statusPie'),{type:'pie',data:{labels:["\u5f85\u5904\u7406", "\u8fdb\u884c\u4e2d"],datasets:[{data:[226, 37],backgroundColor:["#f5576c", "#43e97b"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+new Chart(document.getElementById('priPie'),{type:'pie',data:{labels:["1-\u7d27\u6025", "2-\u9ad8", "3-\u4e2d"],datasets:[{data:[1, 105, 157],backgroundColor:["#f5576c", "#ffa726", "#4facfe"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
 </script>
 </body>
 </html>
