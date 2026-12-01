@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>错配任务扫描对比清单 2026-12-01</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif; background: #f0f2f5; padding: 24px; color: #1f2329; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; border-radius: 14px; padding: 26px 30px; margin-bottom: 20px; }
+  header h1 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  header .meta { font-size: 13px; opacity: .94; line-height: 1.7; }
+  .summary { display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+  .card { background: #fff; border-radius: 12px; padding: 16px 22px; flex: 1; min-width: 150px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .card .k { font-size: 12px; color: #86909c; }
+  .card .v { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .card.good .v { color: #10b981; }
+  .card.info .v { color: #3b82f6; }
+  .panel { background: #fff; border-radius: 12px; padding: 20px 24px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 18px; }
+  .panel h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: #1f2329; }
+  .chip { display: inline-block; background: #f2f3f5; border-radius: 20px; padding: 4px 12px; margin-right: 8px; font-size: 13px; color: #4e5969; }
+  .chip b { color: #1f2329; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #fafafa; color: #4e5969; font-weight: 600; text-align: left; padding: 11px 10px; border-bottom: 1px solid #eee; white-space: nowrap; }
+  td { padding: 11px 10px; border-bottom: 1px solid #f2f3f5; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .num { font-variant-numeric: tabular-nums; color: #4e5969; white-space: nowrap; }
+  .name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .role { background: #fce7f3; color: #db2777; padding: 2px 10px; border-radius: 20px; font-size: 12px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; font-family: monospace; }
+  .badge.before { background: #fef0f0; color: #ef4444; }
+  .badge.after { background: #e8f0ff; color: #3b82f6; }
+  .arrow { color: #c9cdd4; font-size: 18px; text-align: center; }
+  .ok { color: #10b981; font-weight: 700; }
+  .empty { text-align: center; color: #10b981; font-weight: 600; padding: 26px 10px !important; font-size: 14px; }
+  .check-item { display: flex; gap: 10px; padding: 7px 0; font-size: 13px; color: #4e5969; border-bottom: 1px dashed #f2f3f5; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item .t { color: #10b981; font-weight: 700; }
+  footer { text-align: center; color: #86909c; font-size: 12px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>错配任务扫描与类型更新对比清单</h1>
+    <div class="meta">
+      扫描板块：员工负载（团队工时负载分析_202612）· 扫描日期：2026-12-01<br>
+      修复规则：成员主角色明确（排除"其他"），名下 done/active 任务的 type 归类 ≠ 主角色即判为错配；剔除【总任务】；UI设计归"其他"不计。<br>
+      修复方式（本次未触发）：禅道 RESTful PUT /tasks/{id} 仅传 {"type": 目标}，逐条 GET 快照 → 校验 → 提交 → 复核，仅改 type、不动其他字段。
+    </div>
+  </header>
+
+  <div class="summary">
+    <div class="card info"><div class="k">扫描成员</div><div class="v">46</div></div>
+    <div class="card good"><div class="k">扫描错配</div><div class="v">0</div></div>
+    <div class="card good"><div class="k">已修复</div><div class="v">0</div></div>
+    <div class="card"><div class="k">数据改动</div><div class="v">0</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>成员角色分布</h2>
+    <div><span class="chip">产品 <b>4</b></span><span class="chip">后端 <b>13</b></span><span class="chip">前端 <b>8</b></span><span class="chip">移动端 <b>6</b></span><span class="chip">测试 <b>12</b></span><span class="chip">其他 <b>3</b></span></div>
+  </div>
+
+  <div class="panel">
+    <h2>错配任务明细（本次为空）</h2>
+    <table>
+      <thead><tr><th>任务ID</th><th>负责人</th><th>角色</th><th>任务名称</th><th>修复前类型</th><th></th><th>建议类型</th><th>状态</th></tr></thead>
+      <tbody><tr><td colspan="8" class="empty">本次扫描未发现任何错配任务，无需修复，未改动任何数据。</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>交叉验证</h2>
+    <div class="check-item"><span class="t">✓</span>开发角色（产品/后端/前端/移动端/测试）名下归类「其他」的任务数为 0，无 UI 设计（ad1_UI_des）误判风险。</div>
+    <div class="check-item"><span class="t">✓</span>「其他」角色成员（田日新 / 林爱冰 / 钟爽）名下任务均归类「其他」，属正常。</div>
+    <div class="check-item"><span class="t">✓</span>扫描全量 46 名成员、done + active 任务，错配 0 条，未对任何任务执行修改。</div>
+  </div>
+
+  <div class="panel">
+    <h2>近期修复任务持久化复核（防止回退）</h2>
+    <table>
+      <thead><tr><th>任务ID</th><th>当前类型</th><th>状态</th><th>校验</th></tr></thead>
+      <tbody><tr><td class="num">361232</td><td><span class="badge after">a_dev2_front</span></td>
+    <td class="num">wait</td><td class="ok">✓ 未回退</td></tr><tr><td class="num">361233</td><td><span class="badge after">a_dev2_front</span></td>
+    <td class="num">wait</td><td class="ok">✓ 未回退</td></tr><tr><td class="num">361234</td><td><span class="badge after">a_dev2_front</span></td>
+    <td class="num">wait</td><td class="ok">✓ 未回退</td></tr><tr><td class="num">361237</td><td><span class="badge after">a_dev2_front</span></td>
+    <td class="num">done</td><td class="ok">✓ 未回退</td></tr></tbody>
+    </table>
+  </div>
+
+  <footer>本次扫描未发现错配任务，故未执行任何 type 更新，禅道数据零改动。对比清单仅记录扫描结论与历史修复持久化状态。</footer>
+</div>
+</body>
+</html>
