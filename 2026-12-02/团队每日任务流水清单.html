@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>团队每日完成任务流水清单 — 2026-12-01~2026-12-02</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Microsoft YaHei","微软雅黑",PingFang SC,sans-serif; background:#f0f2f5; color:#333; font-size:14px; padding:20px; }
+.container { max-width:1400px; margin:0 auto; }
+
+/* 头部 */
+.header { background:linear-gradient(135deg,#0f0c29,#302b63,#24243e); color:white; padding:32px 40px; border-radius:14px; margin-bottom:24px; }
+.header h1 { font-size:26px; font-weight:700; }
+.header .sub { margin-top:6px; font-size:13px; color:#8892b0; }
+
+/* 摘要卡片 */
+.summary { display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+.scard { background:white; border-radius:12px; padding:18px 22px; box-shadow:0 2px 8px rgba(0,0,0,.08); flex:1; min-width:130px; text-align:center; }
+.scard .num { font-size:34px; font-weight:800; }
+.scard .label { font-size:13px; color:#999; margin-top:4px; }
+
+/* 视图切换 */
+.view-tabs { display:flex;gap:4px;margin-bottom:20px; }
+.view-tab { padding:10px 22px;border:none;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;background:#fff;color:#94a3b8;transition:all .25s;box-shadow:0 1px 3px rgba(0,0,0,.06);font-family:inherit; }
+.view-tab:hover { color:#475569;background:rgba(99,102,241,.06); }
+.view-tab.active { color:#fff;font-weight:600;background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 4px 12px rgba(99,102,241,.3); }
+
+/* 胶囊角色标签（跟员工负载一致） */
+.tab-bar { display:flex;gap:0;margin-bottom:20px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:6px 8px;box-shadow:0 2px 12px rgba(0,0,0,0.06); }
+.tab-btn { background:transparent;border:none;padding:10px 20px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;font-family:inherit;color:#94a3b8;transition:all .25s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden; }
+.tab-btn:hover { color:#475569;background:rgba(99,102,241,.06); }
+.tab-btn.active { color:#fff;font-weight:600;background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);box-shadow:0 4px 14px rgba(99,102,241,0.35),0 1px 3px rgba(0,0,0,0.12); }
+
+/* 面板切换 */
+.view-panel { display:none; }
+.view-panel.show { display:block; }
+.role-section { display:none; }
+.role-section.show { display:block; }
+
+/* 表格 */
+.table-wrap { background:white; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.07); overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th { background:#f8f9fa; padding:10px 8px; text-align:center; font-weight:600; border-bottom:2px solid #e8e8e8; white-space:nowrap; position:sticky; top:0; z-index:1; }
+td { padding:7px 8px; text-align:center; border-bottom:1px solid #f0f0f0; white-space:nowrap; }
+tr:hover td { background:#f8f9ff; }
+td.name { text-align:left; font-weight:600; }
+td.total { font-weight:700; color:#1a73e8; }
+td.hours { color:#888; }
+td.hours-under { color:#ef4444; font-weight:700; background:#fff5f5; border-radius:4px; }
+td.ref { color:#94a3b8; }
+td.has-task { background:#e8f5e9; color:#2e7d32; font-weight:600; border-radius:4px; }
+th.date-col { min-width:44px; font-size:11px; }
+.date-weekend { background:#fff3e0; }
+
+/* 任务类型标签 */
+.task-item { display:flex;align-items:flex-start;padding:5px 0;border-bottom:1px dashed #eee;font-size:12px; }
+.task-item:last-child { border:none; }
+.task-type { display:inline-block;padding:1px 7px;border-radius:3px;font-size:10px;margin-right:6px;flex-shrink:0;font-weight:500; }
+.type-产品 { background:#ede9fe; color:#7c3aed; }
+.type-后端 { background:#d1fae5; color:#059669; }
+.type-前端 { background:#fce7f3; color:#be185d; }
+.type-移动端 { background:#ffedd5; color:#c2410c; }
+.type-测试 { background:#f3e8ff; color:#7c3aed; }
+.type-UI设计 { background:#ccfbf1; color:#0d9488; }
+.type-其他 { background:#f3f4f6; color:#6b7280; }
+
+/* 日期折叠（第一级） */
+.day-section { margin-bottom:10px; background:white; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.06); overflow:hidden; }
+.day-summary { display:flex; align-items:center; gap:10px; padding:14px 18px; cursor:pointer; font-weight:700; font-size:14px; list-style:none; user-select:none; }
+.day-summary::-webkit-details-marker { display:none; }
+.day-summary .day-count { font-size:12px; color:#888; font-weight:400; margin-left:auto; }
+.day-body { padding:0 12px 12px; }
+
+/* 角色分组（第二级） */
+.role-group { margin:8px 0; border:1px solid #f0f0f0; border-radius:10px; overflow:hidden; }
+.role-summary { display:flex; align-items:center; gap:10px; padding:10px 14px; cursor:pointer; font-weight:600; font-size:13px; background:#fafafa; list-style:none; user-select:none; }
+.role-summary::-webkit-details-marker { display:none; }
+.role-summary .role-count { font-size:11px; color:#999; font-weight:400; margin-left:auto; }
+.role-body { padding:8px 14px 12px; }
+
+/* 人员（第三级） */
+.person-detail { margin-bottom:10px; }
+.person-head { font-weight:600; font-size:13px; margin-bottom:4px; padding-left:8px; border-left:3px solid #cbd5e1; }
+.person-head span { font-size:11px; color:#aaa; font-weight:400; }
+.task-name { flex:1; min-width:0; white-space:normal; }
+.task-meta { margin-left:auto; font-size:11px; color:#bbb; flex-shrink:0; white-space:nowrap; }
+
+.footer { text-align:center;padding:24px;color:#bbb;font-size:12px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>团队每日完成任务流水清单</h1>
+  <div class="sub">2026-12-01 ~ 2026-12-02 | 38 个已完成任务 | 17 人 | 覆盖 2 天</div>
+</div>
+
+<div class="summary">
+  <div class="scard"><div class="num" style=color:#10b981>38</div><div class="label">已完成任务</div></div>
+  <div class="scard"><div class="num" style=color:#6366f1>17</div><div class="label">参与人数</div></div>
+  <div class="scard"><div class="num" style=color:#f59e0b>2</div><div class="label">覆盖天数</div></div>
+  <div class="scard" title="本月实际工时 = 已完成任务消耗工时 + 进行中任务已消耗工时（口径同团队产出效率分析）"><div class="num" style=color:#ea580c>537h</div><div class="label">本月实际工时</div></div>
+</div>
+
+<!-- 视图切换 -->
+<div class="view-tabs">
+  <button class="view-tab active" onclick="switchView('matrix')">人员×日期矩阵</button>
+  <button class="view-tab" onclick="switchView('daily')">按日期明细</button>
+</div>
+
+<!-- ═══ 矩阵视图 ═══ -->
+<div class="view-panel show" id="view-matrix">
+
+<!-- 各角色板块平铺展示（无需切换） -->
+<div class="role-section show" data-role="后端">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+<span style="font-weight:700;font-size:15px;color:#10b981;border-left:4px solid #10b981;padding-left:8px;">后端</span>
+<span style="font-size:12px;color:#999;">10 个任务 · 74h · 4 人</span>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>人员</th><th>合计</th><th title="本月实际工时 = 已完成任务消耗工时 + 进行中任务已消耗工时（口径同团队产出效率分析）">本月实际工时h</th><th>参考工时h</th>
+<th class="date-col">12-02</th>
+<th class="date-col">12-01</th>
+</tr></thead><tbody>
+<tr><td class=name>徐琦</td><td class=total>4</td><td class=hours title="完成消耗32h + 进行中已耗8h">40</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>4</td></tr>
+<tr><td class=name>梁家槐</td><td class=total>3</td><td class=hours title="完成消耗16h + 进行中已耗0h">16</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>3</td></tr>
+<tr><td class=name>孙元通</td><td class=total>2</td><td class="hours hours-under" title="完成消耗10h + 进行中已耗0h · 未达参考工时">10</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>2</td></tr>
+<tr><td class=name>阳超</td><td class=total>1</td><td class="hours hours-under" title="完成消耗8h + 进行中已耗0h · 未达参考工时">8</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>1</td></tr>
+</tbody></table></div></div>
+<div class="role-section show" data-role="前端">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+<span style="font-weight:700;font-size:15px;color:#db2777;border-left:4px solid #db2777;padding-left:8px;">前端</span>
+<span style="font-size:12px;color:#999;">8 个任务 · 44h · 3 人</span>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>人员</th><th>合计</th><th title="本月实际工时 = 已完成任务消耗工时 + 进行中任务已消耗工时（口径同团队产出效率分析）">本月实际工时h</th><th>参考工时h</th>
+<th class="date-col">12-02</th>
+<th class="date-col">12-01</th>
+</tr></thead><tbody>
+<tr><td class=name>王子尘</td><td class=total>4</td><td class=hours title="完成消耗20h + 进行中已耗0h">20</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>4</td></tr>
+<tr><td class=name>李红燕</td><td class=total>2</td><td class=hours title="完成消耗16h + 进行中已耗0h">16</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td class=has-task>1</td><td class=has-task>1</td></tr>
+<tr><td class=name>莫世有</td><td class=total>2</td><td class="hours hours-under" title="完成消耗8h + 进行中已耗0h · 未达参考工时">8</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>2</td></tr>
+</tbody></table></div></div>
+<div class="role-section show" data-role="移动端">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+<span style="font-weight:700;font-size:15px;color:#ea580c;border-left:4px solid #ea580c;padding-left:8px;">移动端</span>
+<span style="font-size:12px;color:#999;">3 个任务 · 14h · 2 人</span>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>人员</th><th>合计</th><th title="本月实际工时 = 已完成任务消耗工时 + 进行中任务已消耗工时（口径同团队产出效率分析）">本月实际工时h</th><th>参考工时h</th>
+<th class="date-col">12-02</th>
+<th class="date-col">12-01</th>
+</tr></thead><tbody>
+<tr><td class=name>徐良侦</td><td class=total>2</td><td class="hours hours-under" title="完成消耗8h + 进行中已耗0h · 未达参考工时">8</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>2</td></tr>
+<tr><td class=name>吴炜欣</td><td class=total>1</td><td class="hours hours-under" title="完成消耗6h + 进行中已耗0h · 未达参考工时">6</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>1</td></tr>
+</tbody></table></div></div>
+<div class="role-section show" data-role="测试">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+<span style="font-weight:700;font-size:15px;color:#0284c7;border-left:4px solid #0284c7;padding-left:8px;">测试</span>
+<span style="font-size:12px;color:#999;">17 个任务 · 405h · 8 人</span>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>人员</th><th>合计</th><th title="本月实际工时 = 已完成任务消耗工时 + 进行中任务已消耗工时（口径同团队产出效率分析）">本月实际工时h</th><th>参考工时h</th>
+<th class="date-col">12-02</th>
+<th class="date-col">12-01</th>
+</tr></thead><tbody>
+<tr><td class=name>伍镓烨</td><td class=total>2</td><td class=hours title="完成消耗59h + 进行中已耗0h">59</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td class=has-task>2</td><td></td></tr>
+<tr><td class=name>李文清</td><td class=total>3</td><td class=hours title="完成消耗59h + 进行中已耗0h">59</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>3</td></tr>
+<tr><td class=name>江小芳</td><td class=total>3</td><td class=hours title="完成消耗56h + 进行中已耗0h">56</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>3</td></tr>
+<tr><td class=name>李成斌</td><td class=total>4</td><td class=hours title="完成消耗53h + 进行中已耗0h">53</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>4</td></tr>
+<tr><td class=name>匡军</td><td class=total>1</td><td class=hours title="完成消耗50h + 进行中已耗0h">50</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>1</td></tr>
+<tr><td class=name>罗有文</td><td class=total>1</td><td class=hours title="完成消耗50h + 进行中已耗0h">50</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>1</td></tr>
+<tr><td class=name>马腾</td><td class=total>2</td><td class=hours title="完成消耗46h + 进行中已耗0h">46</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>2</td></tr>
+<tr><td class=name>邹娟</td><td class=total>1</td><td class=hours title="完成消耗32h + 进行中已耗0h">32</td><td class=ref title="参考工时 = 2工作日 × 8h">16</td><td></td><td class=has-task>1</td></tr>
+</tbody></table></div></div>
+</div><!-- /view-matrix -->
+
+<!-- ═══ 按日期明细视图 ═══ -->
+<div class="view-panel" id="view-daily">
+
+<!-- 全部展开/收起 -->
+<div style="display:flex;gap:8px;margin-bottom:16px;">
+  <button class="view-tab" onclick="expandAll()">全部展开</button>
+  <button class="view-tab" onclick="collapseAll()">全部收起</button>
+</div>
+<details class="day-section">
+<summary class="day-summary">
+<span style="font-weight:700;font-size:14px;">2026-12-02 (周三)</span>
+<span class="day-count">3个任务 · 2人</span>
+</summary>
+<div class="day-body">
+<details class="role-group">
+<summary class="role-summary" style="border-left:4px solid #db2777;">
+<span style="color:#db2777;">前端</span>
+<span class="role-count">1个任务 · 1人</span>
+</summary>
+<div class="role-body">
+<div class="person-detail"><div class="person-head">李红燕 <span>(1个)</span></div><div class="task-item"><span class="task-type type-前端">前端</span><span class="task-name">#358233 【PC管理】客户库增加批量配置业务线经营区域</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div></div></div></details>
+<details class="role-group">
+<summary class="role-summary" style="border-left:4px solid #0284c7;">
+<span style="color:#0284c7;">测试</span>
+<span class="role-count">2个任务 · 1人</span>
+</summary>
+<div class="role-body">
+<div class="person-detail"><div class="person-head">伍镓烨 <span>(2个)</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360182 【测试】销司方案支持导出EXCEL和在方案内查找SKU</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360178 【测试】大客户机电公司使用信用款</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div></div></div></details>
+</div></details>
+<details class="day-section">
+<summary class="day-summary">
+<span style="font-weight:700;font-size:14px;">2026-12-01 (周二)</span>
+<span class="day-count">35个任务 · 16人</span>
+</summary>
+<div class="day-body">
+<details class="role-group">
+<summary class="role-summary" style="border-left:4px solid #10b981;">
+<span style="color:#10b981;">后端</span>
+<span class="role-count">10个任务 · 4人</span>
+</summary>
+<div class="role-body">
+<div class="person-detail"><div class="person-head">徐琦 <span>(4个)</span></div><div class="task-item"><span class="task-type type-后端">后端</span><span class="task-name">#357087 【后端】oms对接--网批-OMS】B-OMS退款单更新</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div><div class="task-item"><span class="task-type type-后端">后端</span><span class="task-name">#357086 【后端】oms对接--【网批-OMS】创建采销退款单</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div><div class="task-item"><span class="task-type type-后端">后端</span><span class="task-name">#357085 【后端】管理测销司--主动发起审批控制（转单的可以发起）未开单部分</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div><div class="task-item"><span class="task-type type-后端">后端</span><span class="task-name">#357084 【后端】管理测退款单关联的 销司订单行 自动生成销司退款单，系统自动发起审批申请--审批驳回</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div></div><div class="person-detail"><div class="person-head">梁家槐 <span>(3个)</span></div><div class="task-item"><span class="task-type type-后端">后端</span><span class="task-name">#356790 【后端】商用工程省内跨区-商家业务线及经营区域-工程单校验-提供接口</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div><div class="task-item"><span class="task-type type-后端">后端</span><span class="task-name">#356789 【后端】商用工程省内跨区-商家业务线经营区域-提供接口&amp;对接前端</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div><div class="task-item"><span class="task-type type-后端">后端</span><span class="task-name">#356788 【后端】商用工程省内跨区-商家业务线-提供接口&amp;对接前端</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div></div><div class="person-detail"><div class="person-head">孙元通 <span>(2个)</span></div><div class="task-item"><span class="task-type type-后端">后端</span><span class="task-name">#358400 【后端】冻结采购单fms，网批系统，技术方案设计，脚本设计</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div><div class="task-item"><span class="task-type type-后端">后端</span><span class="task-name">#363663 【后端】四川商用推广工程备货批价流程图变更版本第四次</span><span class="task-meta">网批2.0 · 网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</span></div></div><div class="person-detail"><div class="person-head">阳超 <span>(1个)</span></div><div class="task-item"><span class="task-type type-后端">后端</span><span class="task-name">#363458 【后端】对接外部oms--商用多层级订单支持直发工地--对接oms</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div></div></div></details>
+<details class="role-group">
+<summary class="role-summary" style="border-left:4px solid #db2777;">
+<span style="color:#db2777;">前端</span>
+<span class="role-count">7个任务 · 3人</span>
+</summary>
+<div class="role-body">
+<div class="person-detail"><div class="person-head">王子尘 <span>(4个)</span></div><div class="task-item"><span class="task-type type-前端">前端</span><span class="task-name">#358302 【PC管理】员工管理账号类型重新调整</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div><div class="task-item"><span class="task-type type-前端">前端</span><span class="task-name">#358301 【PC管理】员工管理账号类型支持全局搜索</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div><div class="task-item"><span class="task-type type-前端">前端</span><span class="task-name">#358300 【PC管理】分销商管理新增禁用时间、禁用人账号</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div><div class="task-item"><span class="task-type type-前端">前端</span><span class="task-name">#359311 【PC管理】菜单收藏交互重构以及浮动组件开发</span><span class="task-meta">网批2.0 · 网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</span></div></div><div class="person-detail"><div class="person-head">莫世有 <span>(2个)</span></div><div class="task-item"><span class="task-type type-前端">前端</span><span class="task-name">#358273 【PC管理】【SY01】使用方信息-“项目地址”，若与当前所选择业务线的“经营区域”进行判断，“跨区类型”</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div><div class="task-item"><span class="task-type type-前端">前端</span><span class="task-name">#358272 【PC管理】【SY01】代客申请和新建工程单，业务线取值为经销商所授权的业务线范围</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div></div><div class="person-detail"><div class="person-head">李红燕 <span>(1个)</span></div><div class="task-item"><span class="task-type type-前端">前端</span><span class="task-name">#358229 【PC管理】入驻资料审核增加业务线经营区域</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div></div></div></details>
+<details class="role-group">
+<summary class="role-summary" style="border-left:4px solid #ea580c;">
+<span style="color:#ea580c;">移动端</span>
+<span class="role-count">3个任务 · 2人</span>
+</summary>
+<div class="role-body">
+<div class="person-detail"><div class="person-head">徐良侦 <span>(2个)</span></div><div class="task-item"><span class="task-type type-移动端">移动端</span><span class="task-name">#362144 【iOS】管理侧 - 商用零售大单、零售小单、普通订单详情页调整</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div><div class="task-item"><span class="task-type type-移动端">移动端</span><span class="task-name">#362143 【iOS】管理侧 - 商用零售大单-接单页修改总部履约调整</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div></div><div class="person-detail"><div class="person-head">吴炜欣 <span>(1个)</span></div><div class="task-item"><span class="task-type type-移动端">移动端</span><span class="task-name">#358476 【iOS-用户侧】商用省内跨区-工程版本 SY01</span><span class="task-meta">网批2.0 · 网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</span></div></div></div></details>
+<details class="role-group">
+<summary class="role-summary" style="border-left:4px solid #0284c7;">
+<span style="color:#0284c7;">测试</span>
+<span class="role-count">15个任务 · 7人</span>
+</summary>
+<div class="role-body">
+<div class="person-detail"><div class="person-head">李文清 <span>(3个)</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360156 【测试】【家用工程优化】GC01~GC09</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360144 【测试】商用工程-审批流展示第三个页签</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360142 【测试】【商用】管理端-新建二次批价-移动端-zrj</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div></div><div class="person-detail"><div class="person-head">江小芳 <span>(3个)</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360184 【测试】【大客户】业务单提货审批-提示展示-zrj</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360180 【测试】拓宽日销和返利方案上传商品数</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360176 【测试】转单工程订单退款添加审批流</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div></div><div class="person-detail"><div class="person-head">李成斌 <span>(4个)</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360164 【测试】分销一件代发-正向订单部分L</span><span class="task-meta">分销 · 分销平台_V1.41.0（1130分销/dev4.7）【2026】</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360152 【测试】一件代发-限时方案建设-客户库增加导单标识-店铺增加履约标识-L</span><span class="task-meta">分销 · 分销平台_V1.41.0（1130分销/dev4.7）【2026】</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360160 【测试】当前账号没有财务单据审批的审核按钮权限仍能通过待办事项点击跳转到审核页面</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360158 【测试】经销商市场保证金单据审核列表中当前登录账号不在单据的审批流中也有审核按钮</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div></div><div class="person-detail"><div class="person-head">匡军 <span>(1个)</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360162 【测试】分销一件代发-正向订单部分K</span><span class="task-meta">分销 · 分销平台_V1.41.0（1130分销/dev4.7）【2026】</span></div></div><div class="person-detail"><div class="person-head">罗有文 <span>(1个)</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360131 【测试】分销扣款模式月度佣金结算</span><span class="task-meta">分销 · 分销平台_V1.41.0（1130分销/dev4.7）【2026】</span></div></div><div class="person-detail"><div class="person-head">马腾 <span>(2个)</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360134 【测试】自由组合政策-迭代实时分账类型政策</span><span class="task-meta">分销 · 分销平台_V1.41.0（1130分销/dev4.7）【2026】</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360154 【测试】经销商奖罚单新增批量导单逻辑</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div></div><div class="person-detail"><div class="person-head">邹娟 <span>(1个)</span></div><div class="task-item"><span class="task-type type-测试">测试</span><span class="task-name">#360174 【测试】商用工程新模式-移动端iOS与安卓-权限处理</span><span class="task-meta">网批2.0 · 网批模式_V2.89.0（1201/feature_26.11.v3）【2026】</span></div></div></div></details>
+</div></details>
+</div><!-- /view-daily -->
+
+<div class="footer">禅道数据 · 自动生成于 2026-12-02 · WorkBuddy</div>
+
+<script>
+function switchView(v) {
+  document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('show'));
+  document.getElementById('view-' + v).classList.add('show');
+  document.querySelectorAll('.view-tab').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function expandAll() {
+  document.querySelectorAll('#view-daily details').forEach(d => d.open = true);
+}
+
+function collapseAll() {
+  document.querySelectorAll('#view-daily details').forEach(d => d.open = false);
+}
+</script>
+</div>
+</body></html>
