@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>错配任务类型更新对比清单 2026-12-02</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif; background: #f0f2f5; padding: 24px; color: #1f2329; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%); color: #fff; border-radius: 14px; padding: 26px 30px; margin-bottom: 20px; }
+  header h1 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  header .meta { font-size: 13px; opacity: .92; line-height: 1.7; }
+  .summary { display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+  .card { background: #fff; border-radius: 12px; padding: 16px 22px; flex: 1; min-width: 150px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .card .k { font-size: 12px; color: #86909c; }
+  .card .v { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .card.good .v { color: #10b981; }
+  .card.info .v { color: #3b82f6; }
+  .panel { background: #fff; border-radius: 12px; padding: 18px 22px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 18px; }
+  .panel h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  .chip { display: inline-block; background: #f2f3f5; border-radius: 20px; padding: 4px 12px; margin-right: 8px; font-size: 13px; color: #4e5969; }
+  .chip b { color: #1f2329; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); font-size: 13px; }
+  th { background: #fafafa; color: #4e5969; font-weight: 600; text-align: left; padding: 12px 10px; border-bottom: 1px solid #eee; white-space: nowrap; }
+  td { padding: 12px 10px; border-bottom: 1px solid #f2f3f5; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f7f9fc; }
+  .num { font-variant-numeric: tabular-nums; color: #4e5969; white-space: nowrap; }
+  .name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .role { background: #fce7f3; color: #db2777; padding: 2px 10px; border-radius: 20px; font-size: 12px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; font-family: monospace; }
+  .badge.before { background: #e8f7f0; color: #0f9d58; }
+  .badge.after { background: #e8f0ff; color: #3b82f6; }
+  .sub { font-size: 11px; color: #86909c; margin-top: 3px; }
+  .arrow { color: #c9cdd4; font-size: 18px; text-align: center; }
+  .ok { color: #10b981; font-weight: 700; font-size: 16px; }
+  footer { text-align: center; color: #86909c; font-size: 12px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>错配任务类型更新对比清单</h1>
+    <div class="meta">
+      扫描板块：员工负载（团队工时负载分析_202612）· 扫描日期：2026-12-02<br>
+      修复规则：成员主角色明确（排除"其他"），名下任务的 type 归类 ≠ 主角色即判为错配；剔除【总任务】；UI设计归"其他"不计。<br>
+      修复方式：禅道 RESTful PUT /tasks/{id} 仅传 {"type": "a_dev2_front"}，逐条 GET 快照 → 校验 → 提交 → 复核，仅改 type、不动其他字段。
+    </div>
+  </header>
+  <div class="summary">
+    <div class="card info"><div class="k">扫描错配</div><div class="v">33</div></div>
+    <div class="card good"><div class="k">修复成功</div><div class="v">33</div></div>
+    <div class="card"><div class="k">连带损伤</div><div class="v">0</div></div>
+    <div class="card"><div class="k">realStarted 被清空</div><div class="v">0</div></div>
+    <div class="card"><div class="k">parent 被改动</div><div class="v">0</div></div>
+  </div>
+  <div class="panel">
+    <h2>按人员分布</h2>
+    <div><span class="chip">田宇飞 <b>12</b> 条</span><span class="chip">艾思芹 <b>14</b> 条</span><span class="chip">范文玉 <b>7</b> 条</span></div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>任务ID</th><th>负责人</th><th>角色</th><th>任务名称</th>
+        <th>修复前类型</th><th></th><th>修复后类型</th>
+        <th>状态</th><th>指派账号</th><th>父任务</th><th>难度</th><th>关联需求</th><th>预估工时</th><th>截止日期</th><th>校验</th>
+      </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td class="num">364737</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】零售一层订单-售后单详情">【PC用户】零售一层订单-售后单详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363452</td>
+      <td class="num">medium</td>
+      <td class="num">73894</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364739</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC管理】零售一层订单-售后单详情">【PC管理】零售一层订单-售后单详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363452</td>
+      <td class="num">medium</td>
+      <td class="num">73894</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364746</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】零售两层订单-售后详情">【PC用户】零售两层订单-售后详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363450</td>
+      <td class="num">medium</td>
+      <td class="num">73895</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364747</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC管理】零售两层订单-售后详情">【PC管理】零售两层订单-售后详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363450</td>
+      <td class="num">medium</td>
+      <td class="num">73895</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364748</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】零售两层订单-售后详情">【H5管理】零售两层订单-售后详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363450</td>
+      <td class="num">medium</td>
+      <td class="num">73895</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364752</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】零售一层订单-售后详情">【H5管理】零售一层订单-售后详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363452</td>
+      <td class="num">medium</td>
+      <td class="num">73894</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364758</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】工程一层订单-售后详情">【PC用户】工程一层订单-售后详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363449</td>
+      <td class="num">medium</td>
+      <td class="num">73896</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364759</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC管理】工程一层订单-售后详情">【PC管理】工程一层订单-售后详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363449</td>
+      <td class="num">medium</td>
+      <td class="num">73896</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364760</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】工程一层订单-售后详情">【H5管理】工程一层订单-售后详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363449</td>
+      <td class="num">medium</td>
+      <td class="num">73896</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364769</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】工程两层订单-售后详情">【PC用户】工程两层订单-售后详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363448</td>
+      <td class="num">medium</td>
+      <td class="num">73897</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364770</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC管理】工程两层订单-售后详情">【PC管理】工程两层订单-售后详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363448</td>
+      <td class="num">medium</td>
+      <td class="num">73897</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364771</td>
+      <td>田宇飞</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】工程两层订单-售后详情">【H5管理】工程两层订单-售后详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">tianyufei</td>
+      <td class="num">363448</td>
+      <td class="num">medium</td>
+      <td class="num">73897</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364678</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC管理】零售一层订单列表">【PC管理】零售一层订单列表</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363456</td>
+      <td class="num">medium</td>
+      <td class="num">73890</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364679</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC管理】零售一层订单详情">【PC管理】零售一层订单详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363456</td>
+      <td class="num">medium</td>
+      <td class="num">73890</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364680</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】零售一层订单列表">【PC用户】零售一层订单列表</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363456</td>
+      <td class="num">medium</td>
+      <td class="num">73890</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364681</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】零售一层订单详情">【PC用户】零售一层订单详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363456</td>
+      <td class="num">medium</td>
+      <td class="num">73890</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364691</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC管理】零售两层（零售大单）专款专用详情">【PC管理】零售两层（零售大单）专款专用详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363455</td>
+      <td class="num">medium</td>
+      <td class="num">73891</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-15</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364692</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】零售两层（零售大单）专款专用详情">【PC用户】零售两层（零售大单）专款专用详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363455</td>
+      <td class="num">medium</td>
+      <td class="num">73891</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-15</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364698</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】商用工程一层订单详情">【PC用户】商用工程一层订单详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363454</td>
+      <td class="num">medium</td>
+      <td class="num">73892</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-31</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364700</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【P管理用户】商用工程一层订单详情">【P管理用户】商用工程一层订单详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363454</td>
+      <td class="num">medium</td>
+      <td class="num">73892</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364729</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC管理】商用工程两层（工程大单）详情">【PC管理】商用工程两层（工程大单）详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363453</td>
+      <td class="num">medium</td>
+      <td class="num">73893</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364730</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】商用工程两层（工程大单）详情">【PC用户】商用工程两层（工程大单）详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363453</td>
+      <td class="num">medium</td>
+      <td class="num">73893</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364738</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】零售一层订单-申请售后">【PC用户】零售一层订单-申请售后</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363452</td>
+      <td class="num">medium</td>
+      <td class="num">73894</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364745</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】零售两层订单-申请售后">【PC用户】零售两层订单-申请售后</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363450</td>
+      <td class="num">medium</td>
+      <td class="num">73895</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364757</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】工程一层订单-申请退款">【PC用户】工程一层订单-申请退款</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363449</td>
+      <td class="num">medium</td>
+      <td class="num">73896</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364768</td>
+      <td>艾思芹</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【PC用户】工程两层订单-申请退款">【PC用户】工程两层订单-申请退款</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">680748</td>
+      <td class="num">363448</td>
+      <td class="num">medium</td>
+      <td class="num">73897</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364683</td>
+      <td>范文玉</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】零售一层订单列表">【H5管理】零售一层订单列表</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">fanwenyu</td>
+      <td class="num">363456</td>
+      <td class="num">medium</td>
+      <td class="num">73890</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364684</td>
+      <td>范文玉</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】零售一层订单详情">【H5管理】零售一层订单详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">fanwenyu</td>
+      <td class="num">363456</td>
+      <td class="num">medium</td>
+      <td class="num">73890</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364694</td>
+      <td>范文玉</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】零售两层（零售大单）专款专用详情（普通、活动返利）">【H5管理】零售两层（零售大单）专款专用详情（普通、活动返利）</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">fanwenyu</td>
+      <td class="num">363455</td>
+      <td class="num">medium</td>
+      <td class="num">73891</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-15</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364695</td>
+      <td>范文玉</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】零售两层（零售大单）专款专用详情（返利组合套餐）">【H5管理】零售两层（零售大单）专款专用详情（返利组合套餐）</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">fanwenyu</td>
+      <td class="num">363455</td>
+      <td class="num">medium</td>
+      <td class="num">73891</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-15</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364701</td>
+      <td>范文玉</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】商用工程一层订单详情">【H5管理】商用工程一层订单详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">fanwenyu</td>
+      <td class="num">363454</td>
+      <td class="num">medium</td>
+      <td class="num">73892</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364702</td>
+      <td>范文玉</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】商用工程一层定金单详情">【H5管理】商用工程一层定金单详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">fanwenyu</td>
+      <td class="num">363454</td>
+      <td class="num">medium</td>
+      <td class="num">73892</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    <tr>
+      <td class="num">364731</td>
+      <td>范文玉</td>
+      <td><span class="role">前端</span></td>
+      <td class="name" title="【H5管理】商用工程两层（工程大单）详情">【H5管理】商用工程两层（工程大单）详情</td>
+      <td><span class="badge before">devel</span><div class="sub">后端开发</div></td>
+      <td class="arrow">→</td>
+      <td><span class="badge after">a_dev2_front</span><div class="sub">前端开发</div></td>
+      <td class="num">wait</td>
+      <td class="num">fanwenyu</td>
+      <td class="num">363453</td>
+      <td class="num">medium</td>
+      <td class="num">73893</td>
+      <td class="num">4h</td>
+      <td class="num">2026-12-20</td>
+      <td class="ok">✓</td>
+    </tr>
+    </tbody>
+  </table>
+  <footer>所有任务仅 type 字段从 devel（后端开发）变更为 a_dev2_front（前端开发），其余字段（指派/父关联/难度/关联需求/工时/截止日期/状态/realStarted/desc）均未改动，零连带损伤。</footer>
+</div>
+</body>
+</html>
