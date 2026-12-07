@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>近5日新增任务明细 — 2026-12-07</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Microsoft YaHei','微软雅黑',sans-serif; background:#f0f2f5; color:#333; padding:20px; }
+.header { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); color:#fff; padding:28px 32px; border-radius:12px; margin-bottom:20px; }
+.header h1 { font-size:22px; margin-bottom:6px; }
+.header .sub { font-size:13px; opacity:0.75; }
+.summary { display:flex; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
+.summary .card { background:#fff; border-radius:10px; padding:16px 20px; min-width:100px; text-align:center; box-shadow:0 1px 4px rgba(0,0,0,0.06); flex:1; }
+.summary .card .num { font-size:26px; font-weight:700; }
+.summary .card .label { font-size:12px; color:#888; margin-top:4px; }
+.section { background:#fff; border-radius:10px; padding:20px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+details.day-details { background:#fff; border-radius:10px; margin-bottom:12px; box-shadow:0 1px 4px rgba(0,0,0,0.06); overflow:hidden; }
+details.day-details summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px; padding:14px 20px; font-size:15px; font-weight:600; color:#333; border-left:4px solid #667eea; user-select:none; }
+details.day-details summary::-webkit-details-marker { display:none; }
+details.day-details summary::before { content:"▸"; color:#667eea; font-size:12px; transition:transform 0.2s; flex-shrink:0; }
+details.day-details[open] > summary::before { transform:rotate(90deg); }
+details.day-details summary .day-week { font-weight:400; color:#888; font-size:13px; }
+details.day-details summary .day-count { margin-left:auto; font-weight:600; color:#667eea; font-size:13px; }
+.day-content { padding:0 20px 20px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:8px 10px; text-align:left; border-bottom:1px solid #f0f0f0; }
+th { background:#f8f9fa; color:#555; font-weight:600; white-space:nowrap; }
+tr:hover { background:#f8f9ff; }
+.badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; }
+.badge-wait { background:#fff3e0; color:#e65100; }
+.badge-doing { background:#e8f5e9; color:#2e7d32; }
+.badge-done { background:#e3f2fd; color:#1565c0; }
+.badge-pause { background:#fce4ec; color:#c62828; }
+.pri-1 { color:#f5576c; font-weight:700; }
+.pri-2 { color:#ffa726; font-weight:600; }
+.pri-3 { color:#888; }
+.back-btn { display:inline-block; margin-bottom:16px; color:#667eea; text-decoration:none; font-size:13px; }
+.back-btn:hover { text-decoration:underline; }
+.role-bar { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+.platform-tag { display:inline-block; padding:1px 6px; border-radius:4px; font-size:10px; background:#f0f0f0; color:#666; }
+.empty { color:#999; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-btn">← 返回报告中心</a>
+<div class="header">
+  <h1>📋 近5日新增任务明细</h1>
+  <div class="sub">2026-12-07 | 近5天共 22 个新增任务</div>
+</div>
+
+<div class="summary">
+  <div class="card"><div class="num">0</div><div class="label">12-07</div></div>
+  <div class="card"><div class="num">0</div><div class="label">12-06</div></div>
+  <div class="card"><div class="num">0</div><div class="label">12-05</div></div>
+  <div class="card"><div class="num">15</div><div class="label">12-04</div></div>
+  <div class="card"><div class="num">7</div><div class="label">12-03</div></div>
+</div>
+<details class="day-details"><summary><span class="day-date">2026-12-07</span><span class="day-week">周一</span><span class="day-count">0 个</span></summary><div class="day-content"><p class="empty">当日无新建任务</p></div></details>
+<details class="day-details"><summary><span class="day-date">2026-12-06</span><span class="day-week">周日</span><span class="day-count">0 个</span></summary><div class="day-content"><p class="empty">当日无新建任务</p></div></details>
+<details class="day-details"><summary><span class="day-date">2026-12-05</span><span class="day-week">周六</span><span class="day-count">0 个</span></summary><div class="day-content"><p class="empty">当日无新建任务</p></div></details>
+<details class="day-details"><summary><span class="day-date">2026-12-04</span><span class="day-week">周五</span><span class="day-count">15 个</span></summary><div class="day-content">
+  <table>
+    <thead><tr><th>ID</th><th>任务名称</th><th>角色</th><th>优先级</th><th>负责人</th><th>状态</th><th>预估</th><th>所属迭代</th><th>平台</th></tr></thead>
+    <tbody>
+      <tr><td>366409</td><td>【后端】 1、河南业务线为【家装】【工装】【冷链】 2、计划于12月4日切换业务线。 3、订单数据清洗，按以下规则： ①日常/活动/返利销售方案对应的订单，全部标记为家装。 ②工程订单中，原家装订单标记为家装，原工装订单标记为工装。</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-2">2-高</td><td>孙元通</td><td><span class="badge badge-done">已完成</span></td><td>2h</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>366423</td><td>【后端】1204工单处理何绮琦	福建销司，冯宝庆	河北销售公司，李琳	广州销司</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-2">2-高</td><td>孙元通</td><td><span class="badge badge-done">已完成</span></td><td>2h</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>366560</td><td>【总任务】员工导出删除商品类目和区域字段</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-wait">待处理</span></td><td>1h</td><td>集采平台_V1.33.0（1201/集采dev4.3）【2026】</td><td><span class="platform-tag">集采</span></td></tr>
+      <tr><td>366615</td><td>【产品】审批流程按钮-审批人员数据过滤逻辑迭代需求设计</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>王也</td><td><span class="badge badge-done">已完成</span></td><td>10h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>366619</td><td>【产品】家用、商用商家数据清洗汇总整理--汇报材料</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>王也</td><td><span class="badge badge-done">已完成</span></td><td>15h</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>366629</td><td>【产品】权限稽查数据盘点梳理</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>王也</td><td><span class="badge badge-done">已完成</span></td><td>5h</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>367169</td><td>【总任务】全局【审批流程】按钮-审批人员数据过滤逻辑迭代</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-wait">待处理</span></td><td>1h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>367226</td><td>【后端】返利方案ES同步销司ID</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>冯澈</td><td><span class="badge badge-done">已完成</span></td><td>4h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>367227</td><td>【后端】返利方案销司ID历史数据处理</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>冯澈</td><td><span class="badge badge-wait">待处理</span></td><td>4h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>367228</td><td>【后端】返利方案ES同步销司库存</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>冯澈</td><td><span class="badge badge-wait">待处理</span></td><td>4h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>367229</td><td>【后端】返利方案销司库存历史数据处理</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>冯澈</td><td><span class="badge badge-wait">待处理</span></td><td>4h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>367230</td><td>【后端】销司库存修改同步返利ES</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>冯澈</td><td><span class="badge badge-wait">待处理</span></td><td>4h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>367231</td><td>【后端】返利售罄搜索条件修改</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>冯澈</td><td><span class="badge badge-wait">待处理</span></td><td>4h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>367287</td><td>【总任务】返利销售方案售罄展示逻辑优化</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-doing">进行中</span></td><td>24h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>367386</td><td>【QA-PC-用户侧-商用工程】项目单审批进度页，商品信息显示的商品不是审批通过时的商品</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>蒋志军</td><td><span class="badge badge-wait">待处理</span></td><td>15h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+    </tbody>
+  </table>
+</div>
+</details>
+<details class="day-details"><summary><span class="day-date">2026-12-03</span><span class="day-week">周四</span><span class="day-count">7 个</span></summary><div class="day-content">
+  <table>
+    <thead><tr><th>ID</th><th>任务名称</th><th>角色</th><th>优先级</th><th>负责人</th><th>状态</th><th>预估</th><th>所属迭代</th><th>平台</th></tr></thead>
+    <tbody>
+      <tr><td>366305</td><td>【iOS】管理侧：经营信息变更-申请</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>8h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>366306</td><td>【iOS】管理侧：经营信息变更-审批、重新提交</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>张春杰</td><td><span class="badge badge-doing">进行中</span></td><td>8h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>366307</td><td>【iOS】管理侧：经销商管理-详情</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>8h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>366308</td><td>【Android】管理侧：经营信息变更-申请</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>黄宇安</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>366309</td><td>【Android】管理侧：经营信息变更-审批、重新提交</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>黄宇安</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>366310</td><td>【Android】管理侧：经销商管理-详情</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>黄宇安</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>366340</td><td>【后端】工程及7个图，河南商用销司也需要切换业务线模式，相关的日销、返利、活动也需要重新安排绘制了</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-2">2-高</td><td>孙元通</td><td><span class="badge badge-done">已完成</span></td><td>2h</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+    </tbody>
+  </table>
+</div>
+</details>
+</body>
+</html>
