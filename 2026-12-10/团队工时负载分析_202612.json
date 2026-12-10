@@ -1,13 +1,13 @@
 {
   "summary": {
-    "total_done": 299,
-    "total_active": 590,
-    "total_month_hours": 3011.0,
-    "total_estimate": 7442.5,
+    "total_done": 303,
+    "total_active": 588,
+    "total_month_hours": 3035.0,
+    "total_estimate": 7458.5,
     "total_members": 48,
     "total_overdue": 2,
     "reference_hours": 184,
-    "report_time": "2026-12-10 16:04:28",
+    "report_time": "2026-12-10 17:12:29",
     "month": "2026年12月"
   },
   "members": [
@@ -1087,6 +1087,18 @@
       "overdue": 2,
       "done_tasks": [
         {
+          "id": 364475,
+          "name": "【产品】调研与设计",
+          "consumed": 35.0,
+          "estimate": 40.0,
+          "type": "ab2_request_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-01",
+          "finished_by": "钟日健",
+          "finished_date": "2026-12-01"
+        },
+        {
           "id": 364477,
           "name": "【产品】调研与设计",
           "consumed": 40.0,
@@ -1106,18 +1118,6 @@
           "type": "ab2_request_des",
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-01",
-          "finished_by": "钟日健",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 364475,
-          "name": "【产品】调研与设计",
-          "consumed": 35.0,
-          "estimate": 40.0,
-          "type": "ab2_request_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
           "opened_date": "2026-12-01",
           "finished_by": "钟日健",
           "finished_date": "2026-12-01"
@@ -2753,7 +2753,7 @@
           "title": "【QA-PC-用户侧-专款专用】工程订单专款专用支付定金失败",
           "severity": 2,
           "pri": 2,
-          "status": "resolved",
+          "status": "closed",
           "platform": "网批2.0",
           "openedBy": "刘孝亮"
         },
@@ -2821,7 +2821,16 @@
           "openedBy": "李文清"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 350701,
+          "title": "【QA-PC-用户侧-专款专用】工程一层订单支付尾款失败，提示&quot;订单已经支付过&quot;",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "徐琦",
@@ -7871,7 +7880,24 @@
           "openedBy": "李学鹍"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 350674,
+          "title": "【QA-PC-管理侧-专款专用调拨】新建调拨申请页中，点击底下的取消按钮，页签未关闭",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350651,
+          "title": "【QA-PC-管理侧-专款专用调拨】提交同一商家存在状态为待审核/审核中的同类型调拨单时，提交提示报500",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "龙泽英",
@@ -9556,6 +9582,518 @@
       "active_bugs": []
     },
     {
+      "name": "刘兰真",
+      "role": "后端",
+      "type_counts": {
+        "产品": 0,
+        "后端": 35,
+        "前端": 0,
+        "移动端": 0,
+        "测试": 0,
+        "其他": 0
+      },
+      "type_backend_hrs": 48.0,
+      "type_frontend_hrs": 0.0,
+      "type_mobile_hrs": 0.0,
+      "type_product_hrs": 0.0,
+      "type_test_hrs": 0.0,
+      "done_count": 7,
+      "done_estimate": 56.0,
+      "done_consumed": 48.0,
+      "month_done_hours": 48.0,
+      "active_count": 28,
+      "active_estimate": 192.0,
+      "active_consumed": 0.0,
+      "active_left": 192.0,
+      "total_tasks": 35,
+      "total_estimate": 248.0,
+      "completion_rate": 20.0,
+      "efficiency": 20.0,
+      "overdue": 0,
+      "done_tasks": [
+        {
+          "id": 365209,
+          "name": "【后端】fms对接--分销逆向退款分销订单对接提供api接口支付联调",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "刘兰真",
+          "finished_date": "2026-12-09"
+        },
+        {
+          "id": 365208,
+          "name": "【后端】fms对接--分销正向分销订单对接提供api接口支付联调",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "刘兰真",
+          "finished_date": "2026-12-09"
+        },
+        {
+          "id": 365207,
+          "name": "【后端】fms对接--集采逆向退款分销订单对接提供api接口支付联调",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "刘兰真",
+          "finished_date": "2026-12-09"
+        },
+        {
+          "id": 365206,
+          "name": "【后端】fms对接--集采正向分销订单对接提供api接口支付联调",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "刘兰真",
+          "finished_date": "2026-12-09"
+        },
+        {
+          "id": 367882,
+          "name": "【后端】【GD12】  1、大盘-详情-新增“关联大客户工程单项目库”页签以及逻辑",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "finished_by": "刘兰真",
+          "finished_date": "2026-12-10"
+        },
+        {
+          "id": 367881,
+          "name": "【后端】【GD11】  1、大盘-详情-关联提货单，增加显示关联工程单的所有批价单",
+          "consumed": 4.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "finished_by": "刘兰真",
+          "finished_date": "2026-12-10"
+        },
+        {
+          "id": 367878,
+          "name": "【后端】【GD08】  1、管理端与用户端，业务单关联的工程单，也关联大盘，则详情页-基本信息，展示：  ① 关联大盘：大盘名称+大盘编号  ② 大盘售后结算优惠标签：已授权（获取最新）",
+          "consumed": 4.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "finished_by": "刘兰真",
+          "finished_date": "2026-12-10"
+        }
+      ],
+      "active_tasks": [
+        {
+          "id": 367801,
+          "name": "【后端】【GC20】  1、管理端“待提货”工程单，新增功能“提货异常终止”：校验提货数量",
+          "status": "doing",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367802,
+          "name": "【后端】【GC21】无原型  1、家用工程单，目前在“待提货”状态下，若购买数量＞发货数量，且提货时间结束，则有效期会+1处理，该功能转移至“待提交资料”状态下处理；",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367803,
+          "name": "【后端】【GC21】2、若“待提交资料”状态下，发生全订单退款，则工程单按照失效处理；",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367804,
+          "name": "【后端】修改原有工程订单提货结束定时任务--非打标订单进行=1",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 12.0,
+          "consumed": 0.0,
+          "left": 12.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367805,
+          "name": "【后端】修改原有工程订单资料结束定时任务--非打标订单进行跳转到资料审批中",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 12.0,
+          "consumed": 0.0,
+          "left": 12.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367806,
+          "name": "【后端】【GC22】  1、管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367807,
+          "name": "【后端】【GC28】  1、失效类型增加“提货异常终止”",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367841,
+          "name": "【后端】供应链管退货退款\t商用退款售后单\t退定金审批",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 2.0,
+          "consumed": 0.0,
+          "left": 2.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367842,
+          "name": "【后端】供应链管理退货退款\t商用退款售后单\t退款审批",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 2.0,
+          "consumed": 0.0,
+          "left": 2.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367843,
+          "name": "【后端】工程单列表审批进度\t审批流程",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 2.0,
+          "consumed": 0.0,
+          "left": 2.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367844,
+          "name": "【后端】工程审批列详情页",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 2.0,
+          "consumed": 0.0,
+          "left": 2.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367845,
+          "name": "【后端】工程备货列表审批进度\t审批流程",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 2.0,
+          "consumed": 0.0,
+          "left": 2.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367846,
+          "name": "【后端】工程备货审批列表 详情页",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 2.0,
+          "consumed": 0.0,
+          "left": 2.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367871,
+          "name": "【后端】【GD01】  1、【大盘初审（销司反馈意见）页面】，调整内容为：  ① 默认带出 大盘安装区域所涉及的“家用”销司的数据；  ② 仅保留可选择“家用”“冰洗”和“大客户”销司的数据；  ③ 移除 “商用”销司的数据  ④ 可模糊搜索下拉选项",
+          "status": "doing",
+          "pri": 2,
+          "type": "a_dev4_control",
+          "estimate": 12.0,
+          "consumed": 0.0,
+          "left": 12.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367872,
+          "name": "【后端】【GD02】  1、【新建-授权履约销司页面】，调整内容为：  ① 仅保留可选择“家用”“冰洗”和“大客户”销司的数据；  ② 可模糊搜索销司  ③ 移除“商用”销司的数据",
+          "status": "doing",
+          "pri": 2,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367873,
+          "name": "【后端】【GD03】  1、管理端代客申请工程单以及用户端新建工程单：  ① 允许选择关联大盘操作  ② 安装地址限制：仅允许填写经销商所属销司被【大盘授权】的安装区域内安装地址，省略+需被跨区；其他地址不可选择",
+          "status": "wait",
+          "pri": 2,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367874,
+          "name": "【后端】【GD04】  1、管理端，工程登录-审批页，根据是否需要被跨区审核地址，如涉及大盘需被跨区，需要提醒业务：当前安装地址属于大盘【需被跨区审核区域】/【省略被跨区审核区域】",
+          "status": "wait",
+          "pri": 2,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367875,
+          "name": "【后端】【GD05】  1、管理端代客申请业务单以及用户端新建业务单：  ① 安装地址限制：仅允许填写被大盘授权的区域（包含省略被跨区和需被跨区），超出大盘区域经销商不可选择地址提交业务单",
+          "status": "wait",
+          "pri": 2,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367876,
+          "name": "【后端】【GD06】  1、管理端业务单-提货审批-安装地址限制：  ① 仅允许填写被大盘授权的区域（包含省略被跨区和需被跨区），超出大盘区域经销商不可选择地址提交业务单  ② 若安装地址修改超出工程单详细地址，则提醒管理端：当前安装地址属于【大盘需被跨区审核区域】/【省略被跨区审核区域】，修改内容超出工程单详细地址，需核实是否已补充跨区凭证  ③ 若业务单关联的工程单，则“大盘售后结算优惠”则无需选择，后续实时获取关联大盘的数据展示即可",
+          "status": "doing",
+          "pri": 2,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367877,
+          "name": "【后端】【GD07】  1、管理端与用户端，工程单若关联大盘，则详情页-基本信息，展示：  ① 关联大盘：大盘名称+大盘编号  ② 大盘售后结算优惠标签：已授权（获取最新",
+          "status": "doing",
+          "pri": 2,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367879,
+          "name": "【后端】【GD09】（无原型）  1、对已有的工程单进行大盘关联处理：业务提供数据，后端进行数据清洗，强行关联",
+          "status": "wait",
+          "pri": 2,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 367880,
+          "name": "【后端】【GD10】（无原型）  1、大客户工程单“可提货”状态，要标识为已中标，然后关联的跨区单反馈结果为“已中标”的方式选择：  ① 已签单，委托当地安装  ② 已签单，自行安装",
+          "status": "doing",
+          "pri": 2,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 370083,
+          "name": "【GC25】  工程单-工程登录，审批通过且完结，若关联特批方案，则获取“关联工程单批价流程简化”，若“开启”则记录在工程单-“批价流程”【快照】作为后续使用；",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 370084,
+          "name": "【GC26】 1、审批相关 工程单-一次/二次批价，审批节点指定到固定审批环节处理；",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 370085,
+          "name": "【GC26】 3、基本信息，新增“批价流程”字段",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 370086,
+          "name": "【GC27】  1、管理侧 工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏！",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 370136,
+          "name": "【GD08】 rms传业务单根据获取大盘信息② 大盘售后结算优惠标签：已授权（获取最新）",
+          "status": "doing",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 370161,
+          "name": "【GD12】  1、大盘-详情-新增“关联大客户工程单项目库”页签以及逻辑",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        }
+      ],
+      "resolved_bugs": [],
+      "active_bugs": []
+    },
+    {
       "name": "马腾",
       "role": "测试",
       "type_counts": {
@@ -10181,7 +10719,32 @@
           "openedBy": "江小芳"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 350642,
+          "title": "【QA-安卓-用户侧-专款专用】工程分批发货小单从列表、详情点击立即支付跳转收银台报错",
+          "severity": 2,
+          "pri": 2,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350659,
+          "title": "【QA-安卓-用户侧-专款专用】需要支付定金的工程一层订单，提交后未跳转至定金收银台",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350650,
+          "title": "【QA-安卓-用户侧-专款专用】工程订单支付定金界面未显示核算单位信息",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "王也",
@@ -10250,18 +10813,6 @@
           "finished_date": "2026-12-04"
         },
         {
-          "id": 366615,
-          "name": "【产品】审批流程按钮-审批人员数据过滤逻辑迭代需求设计",
-          "consumed": 10.0,
-          "estimate": 10.0,
-          "type": "ab2_request_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-04",
-          "finished_by": "王也",
-          "finished_date": "2026-12-04"
-        },
-        {
           "id": 362617,
           "name": "【产品】机电公司需求调研",
           "consumed": 4.0,
@@ -10270,6 +10821,18 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
           "opened_date": "2026-11-27",
+          "finished_by": "王也",
+          "finished_date": "2026-12-04"
+        },
+        {
+          "id": 366615,
+          "name": "【产品】审批流程按钮-审批人员数据过滤逻辑迭代需求设计",
+          "consumed": 10.0,
+          "estimate": 10.0,
+          "type": "ab2_request_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-04",
           "finished_by": "王也",
           "finished_date": "2026-12-04"
         },
@@ -10296,6 +10859,15 @@
           "status": "closed",
           "platform": "分销",
           "openedBy": "李成斌"
+        },
+        {
+          "id": 350522,
+          "title": "【QA-PC-管理侧-客户库】无法启用未开通账户的核算单位",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "邹娟"
         },
         {
           "id": 350328,
@@ -10325,503 +10897,6 @@
           "openedBy": "邹娟"
         }
       ],
-      "active_bugs": [
-        {
-          "id": 350522,
-          "title": "【QA-PC-管理侧-客户库】无法启用未开通账户的核算单位",
-          "severity": 3,
-          "pri": 3,
-          "status": "active",
-          "platform": "网批2.0"
-        }
-      ]
-    },
-    {
-      "name": "刘兰真",
-      "role": "后端",
-      "type_counts": {
-        "产品": 0,
-        "后端": 33,
-        "前端": 0,
-        "移动端": 0,
-        "测试": 0,
-        "其他": 0
-      },
-      "type_backend_hrs": 40.0,
-      "type_frontend_hrs": 0.0,
-      "type_mobile_hrs": 0.0,
-      "type_product_hrs": 0.0,
-      "type_test_hrs": 0.0,
-      "done_count": 5,
-      "done_estimate": 40.0,
-      "done_consumed": 40.0,
-      "month_done_hours": 40.0,
-      "active_count": 28,
-      "active_estimate": 192.0,
-      "active_consumed": 0.0,
-      "active_left": 192.0,
-      "total_tasks": 33,
-      "total_estimate": 232.0,
-      "completion_rate": 15.2,
-      "efficiency": 15.2,
-      "overdue": 0,
-      "done_tasks": [
-        {
-          "id": 365209,
-          "name": "【后端】fms对接--分销逆向退款分销订单对接提供api接口支付联调",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-02",
-          "finished_by": "刘兰真",
-          "finished_date": "2026-12-09"
-        },
-        {
-          "id": 365208,
-          "name": "【后端】fms对接--分销正向分销订单对接提供api接口支付联调",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-02",
-          "finished_by": "刘兰真",
-          "finished_date": "2026-12-09"
-        },
-        {
-          "id": 365207,
-          "name": "【后端】fms对接--集采逆向退款分销订单对接提供api接口支付联调",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-02",
-          "finished_by": "刘兰真",
-          "finished_date": "2026-12-09"
-        },
-        {
-          "id": 365206,
-          "name": "【后端】fms对接--集采正向分销订单对接提供api接口支付联调",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-02",
-          "finished_by": "刘兰真",
-          "finished_date": "2026-12-09"
-        },
-        {
-          "id": 367882,
-          "name": "【后端】【GD12】  1、大盘-详情-新增“关联大客户工程单项目库”页签以及逻辑",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "finished_by": "刘兰真",
-          "finished_date": "2026-12-10"
-        }
-      ],
-      "active_tasks": [
-        {
-          "id": 367801,
-          "name": "【后端】【GC20】  1、管理端“待提货”工程单，新增功能“提货异常终止”：校验提货数量",
-          "status": "doing",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367802,
-          "name": "【后端】【GC21】无原型  1、家用工程单，目前在“待提货”状态下，若购买数量＞发货数量，且提货时间结束，则有效期会+1处理，该功能转移至“待提交资料”状态下处理；",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367803,
-          "name": "【后端】【GC21】2、若“待提交资料”状态下，发生全订单退款，则工程单按照失效处理；",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367804,
-          "name": "【后端】修改原有工程订单提货结束定时任务--非打标订单进行=1",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 12.0,
-          "consumed": 0.0,
-          "left": 12.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367805,
-          "name": "【后端】修改原有工程订单资料结束定时任务--非打标订单进行跳转到资料审批中",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 12.0,
-          "consumed": 0.0,
-          "left": 12.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367806,
-          "name": "【后端】【GC22】  1、管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367807,
-          "name": "【后端】【GC28】  1、失效类型增加“提货异常终止”",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367841,
-          "name": "【后端】供应链管退货退款\t商用退款售后单\t退定金审批",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 2.0,
-          "consumed": 0.0,
-          "left": 2.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367842,
-          "name": "【后端】供应链管理退货退款\t商用退款售后单\t退款审批",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 2.0,
-          "consumed": 0.0,
-          "left": 2.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367843,
-          "name": "【后端】工程单列表审批进度\t审批流程",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 2.0,
-          "consumed": 0.0,
-          "left": 2.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367844,
-          "name": "【后端】工程审批列详情页",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 2.0,
-          "consumed": 0.0,
-          "left": 2.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367845,
-          "name": "【后端】工程备货列表审批进度\t审批流程",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 2.0,
-          "consumed": 0.0,
-          "left": 2.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367846,
-          "name": "【后端】工程备货审批列表 详情页",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 2.0,
-          "consumed": 0.0,
-          "left": 2.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367871,
-          "name": "【后端】【GD01】  1、【大盘初审（销司反馈意见）页面】，调整内容为：  ① 默认带出 大盘安装区域所涉及的“家用”销司的数据；  ② 仅保留可选择“家用”“冰洗”和“大客户”销司的数据；  ③ 移除 “商用”销司的数据  ④ 可模糊搜索下拉选项",
-          "status": "wait",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 12.0,
-          "consumed": 0.0,
-          "left": 12.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367872,
-          "name": "【后端】【GD02】  1、【新建-授权履约销司页面】，调整内容为：  ① 仅保留可选择“家用”“冰洗”和“大客户”销司的数据；  ② 可模糊搜索销司  ③ 移除“商用”销司的数据",
-          "status": "wait",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367873,
-          "name": "【后端】【GD03】  1、管理端代客申请工程单以及用户端新建工程单：  ① 允许选择关联大盘操作  ② 安装地址限制：仅允许填写经销商所属销司被【大盘授权】的安装区域内安装地址，省略+需被跨区；其他地址不可选择",
-          "status": "wait",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367874,
-          "name": "【后端】【GD04】  1、管理端，工程登录-审批页，根据是否需要被跨区审核地址，如涉及大盘需被跨区，需要提醒业务：当前安装地址属于大盘【需被跨区审核区域】/【省略被跨区审核区域】",
-          "status": "wait",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367875,
-          "name": "【后端】【GD05】  1、管理端代客申请业务单以及用户端新建业务单：  ① 安装地址限制：仅允许填写被大盘授权的区域（包含省略被跨区和需被跨区），超出大盘区域经销商不可选择地址提交业务单",
-          "status": "wait",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367876,
-          "name": "【后端】【GD06】  1、管理端业务单-提货审批-安装地址限制：  ① 仅允许填写被大盘授权的区域（包含省略被跨区和需被跨区），超出大盘区域经销商不可选择地址提交业务单  ② 若安装地址修改超出工程单详细地址，则提醒管理端：当前安装地址属于【大盘需被跨区审核区域】/【省略被跨区审核区域】，修改内容超出工程单详细地址，需核实是否已补充跨区凭证  ③ 若业务单关联的工程单，则“大盘售后结算优惠”则无需选择，后续实时获取关联大盘的数据展示即可",
-          "status": "doing",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367877,
-          "name": "【后端】【GD07】  1、管理端与用户端，工程单若关联大盘，则详情页-基本信息，展示：  ① 关联大盘：大盘名称+大盘编号  ② 大盘售后结算优惠标签：已授权（获取最新",
-          "status": "doing",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367878,
-          "name": "【后端】【GD08】  1、管理端与用户端，业务单关联的工程单，也关联大盘，则详情页-基本信息，展示：  ① 关联大盘：大盘名称+大盘编号  ② 大盘售后结算优惠标签：已授权（获取最新）",
-          "status": "doing",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367879,
-          "name": "【后端】【GD09】（无原型）  1、对已有的工程单进行大盘关联处理：业务提供数据，后端进行数据清洗，强行关联",
-          "status": "wait",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367880,
-          "name": "【后端】【GD10】（无原型）  1、大客户工程单“可提货”状态，要标识为已中标，然后关联的跨区单反馈结果为“已中标”的方式选择：  ① 已签单，委托当地安装  ② 已签单，自行安装",
-          "status": "doing",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 367881,
-          "name": "【后端】【GD11】  1、大盘-详情-关联提货单，增加显示关联工程单的所有批价单",
-          "status": "doing",
-          "pri": 2,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 370083,
-          "name": "【GC25】  工程单-工程登录，审批通过且完结，若关联特批方案，则获取“关联工程单批价流程简化”，若“开启”则记录在工程单-“批价流程”【快照】作为后续使用；",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-10",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 370084,
-          "name": "【GC26】 1、审批相关 工程单-一次/二次批价，审批节点指定到固定审批环节处理；",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-10",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 370085,
-          "name": "【GC26】 3、基本信息，新增“批价流程”字段",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 4.0,
-          "consumed": 0.0,
-          "left": 4.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-10",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 370086,
-          "name": "【GC27】  1、管理侧 工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏！",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 4.0,
-          "consumed": 0.0,
-          "left": 4.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-10",
-          "deadline": "2027-01-07"
-        }
-      ],
-      "resolved_bugs": [],
       "active_bugs": []
     },
     {
@@ -11669,6 +11744,30 @@
         }
       ],
       "active_bugs": [
+        {
+          "id": 350688,
+          "title": "【QA-PC-管理侧-市场保证金奖罚单据审批】在市场保证金奖罚单据审批页面，选择任意提交时间进行查询，提示系统发生异常，",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350685,
+          "title": "【QA-PC-管理侧-专款专用调拨】核算单位选项与需求不符",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350675,
+          "title": "【QA-PC-管理侧-市场保证金奖罚单据】市场保证金核算单位奖罚单据，最后节点审批报错",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
         {
           "id": 350635,
           "title": "【QA-PC-管理侧-专款专用调拨管理】查询条件-核算单位只能查找转出核算单位，不能查找转入核算单位",
@@ -12618,6 +12717,24 @@
           "openedBy": "陈嘉劲"
         },
         {
+          "id": 350622,
+          "title": "【QA-PC-用户侧-专款专用】工程分批发货小单跳转收银台提示  &quot;订单金额错误，请检查订单金额&quot;",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
+          "id": 350593,
+          "title": "【QA-PC-用户侧-专款专用】从订单详情支付定金，跳转收银台后未显示核算单位信息",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
           "id": 350539,
           "title": "【QA-PC-管理侧-商用工程】批价单审批进度页，页面提示无权查看该批价单",
           "severity": 3,
@@ -12625,6 +12742,15 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "江小芳"
+        },
+        {
+          "id": 350534,
+          "title": "【QA-PC-用户侧-专款专用】工程大单\\一层订单提交订单页，核算单位未按订单维度展示",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
         },
         {
           "id": 350527,
@@ -12654,24 +12780,7 @@
           "openedBy": "江小芳"
         }
       ],
-      "active_bugs": [
-        {
-          "id": 350622,
-          "title": "【QA-PC-用户侧-专款专用】工程分批发货小单跳转收银台提示  &quot;订单金额错误，请检查订单金额&quot;",
-          "severity": 3,
-          "pri": 3,
-          "status": "active",
-          "platform": "网批2.0"
-        },
-        {
-          "id": 350534,
-          "title": "【QA-PC-用户侧-专款专用】工程大单\\一层订单提交订单页，核算单位未按订单维度展示",
-          "severity": 3,
-          "pri": 3,
-          "status": "active",
-          "platform": "网批2.0"
-        }
-      ]
+      "active_bugs": []
     },
     {
       "name": "梁嘉健",
@@ -12684,54 +12793,51 @@
         "测试": 0,
         "其他": 0
       },
-      "type_backend_hrs": 0.0,
+      "type_backend_hrs": 16.0,
       "type_frontend_hrs": 0.0,
       "type_mobile_hrs": 0.0,
       "type_product_hrs": 0.0,
       "type_test_hrs": 0.0,
-      "done_count": 0,
-      "done_estimate": 0.0,
-      "done_consumed": 0.0,
-      "month_done_hours": 0.0,
-      "active_count": 21,
-      "active_estimate": 208.0,
+      "done_count": 2,
+      "done_estimate": 16.0,
+      "done_consumed": 16.0,
+      "month_done_hours": 16.0,
+      "active_count": 19,
+      "active_estimate": 192.0,
       "active_consumed": 0.0,
-      "active_left": 208.0,
+      "active_left": 192.0,
       "total_tasks": 21,
       "total_estimate": 208.0,
-      "completion_rate": 0.0,
-      "efficiency": 0.0,
+      "completion_rate": 9.5,
+      "efficiency": 9.5,
       "overdue": 0,
-      "done_tasks": [],
-      "active_tasks": [
-        {
-          "id": 357891,
-          "name": "【后端】员工管理-迭代商用类型",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-11-16",
-          "deadline": "2026-12-10"
-        },
+      "done_tasks": [
         {
           "id": 357892,
           "name": "【后端】员工管理-迭代商用类型上下游对接和企业微信",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
+          "consumed": 8.0,
           "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
+          "type": "a_dev4_control",
           "platform": "网批2.0",
           "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
           "opened_date": "2026-11-16",
-          "deadline": "2026-12-10"
+          "finished_by": "梁嘉健",
+          "finished_date": "2026-12-09"
         },
+        {
+          "id": 357891,
+          "name": "【后端】员工管理-迭代商用类型",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-11-16",
+          "finished_by": "梁嘉健",
+          "finished_date": "2026-12-09"
+        }
+      ],
+      "active_tasks": [
         {
           "id": 361689,
           "name": "【后端】入驻审核通过处理核算账户的开通（销司开启核算总开关）",
@@ -13064,7 +13170,32 @@
           "openedBy": "邹娟"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 350664,
+          "title": "【QA-PC-用户侧-商用工程】批价单驳回重新提交，修改业务线后，提交，批价单详情页显示的还是修改前的业务线",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350657,
+          "title": "【QA-PC-管理侧-客户库】停用核算单位所有的账户后会自动停用该核算单位",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350653,
+          "title": "【QA-PC-管理侧-客户库】资金资料导出未导出状态为停用的核算单位",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "周志杰",
@@ -14038,6 +14169,24 @@
       ],
       "resolved_bugs": [
         {
+          "id": 350677,
+          "title": "【QA-安卓-用户侧&amp;管理侧-专款专用】工程小单详情页订单行仍显示有核算单位信息",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
+          "id": 350648,
+          "title": "【QA-安卓-用户侧-商用工程】批价单驳回重新提交后，状态还是已驳回",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
           "id": 350581,
           "title": "【QA-安卓-用户侧-商用工程】批价单驳回重新提交，核算单位不会根据业务线获取最新的名称",
           "severity": 3,
@@ -14164,24 +14313,7 @@
           "openedBy": "李文清"
         }
       ],
-      "active_bugs": [
-        {
-          "id": 350642,
-          "title": "【QA-安卓-用户侧-专款专用】工程分批发货小单从列表、详情点击立即支付跳转收银台报错",
-          "severity": 2,
-          "pri": 2,
-          "status": "active",
-          "platform": "网批2.0"
-        },
-        {
-          "id": 350648,
-          "title": "【QA-安卓-用户侧-商用工程】批价单驳回重新提交后，状态还是已驳回",
-          "severity": 3,
-          "pri": 3,
-          "status": "active",
-          "platform": "网批2.0"
-        }
-      ]
+      "active_bugs": []
     },
     {
       "name": "艾思芹",
@@ -15046,10 +15178,34 @@
       ],
       "active_bugs": [
         {
-          "id": 350593,
-          "title": "【QA-PC-用户侧-专款专用】从订单详情支付定金，跳转收银台后未显示核算单位信息",
+          "id": 350695,
+          "title": "【qa-pc-用户侧-返利限时】标准返利账户没钱，对应核算单位返利账户有钱时，不能进入返利结算页",
           "severity": 3,
           "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350680,
+          "title": "【QA-PC-用户侧/管理侧-工程一层订单】申请退款弹窗和售后单页面都显示了多余的各核算单位退款金额",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350669,
+          "title": "【qa-pc-用户侧 管理侧-订单详情】查看订单详情信用款使用明细，结果使用信用款金额为0",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350654,
+          "title": "【qa-pc-用户侧-订单详情】查看订单详情，结果核算单位文案过长时超出范围",
+          "severity": 4,
+          "pri": 4,
           "status": "active",
           "platform": "网批2.0"
         }
