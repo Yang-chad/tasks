@@ -1,13 +1,13 @@
 {
   "summary": {
     "total_done": 292,
-    "total_active": 569,
+    "total_active": 591,
     "total_month_hours": 2952.5,
-    "total_estimate": 7286.5,
+    "total_estimate": 7394.5,
     "total_members": 48,
     "total_overdue": 2,
     "reference_hours": 184,
-    "report_time": "2026-12-10 09:35:13",
+    "report_time": "2026-12-10 11:25:47",
     "month": "2026年12月"
   },
   "members": [
@@ -583,6 +583,24 @@
       ],
       "resolved_bugs": [
         {
+          "id": 350423,
+          "title": "【QA-PC-管理侧-销司客户字典】未开启过核算单位的销司核算单位配置标识仍显示曾开启",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "李成斌"
+        },
+        {
+          "id": 350369,
+          "title": "【QA-PC-管理侧-销司客户字典】家用销司也显示了设置核算单位项",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "李成斌"
+        },
+        {
           "id": 349852,
           "title": "【QA-PC-管理侧-客户库】客户库中【数据导出】、【批量操作维护】按钮中的展开效果和选项选择效果与UX不一致",
           "severity": 3,
@@ -601,24 +619,7 @@
           "openedBy": "李学鹍"
         }
       ],
-      "active_bugs": [
-        {
-          "id": 350423,
-          "title": "【QA-PC-管理侧-销司客户字典】未开启过核算单位的销司核算单位配置标识仍显示曾开启",
-          "severity": 3,
-          "pri": 3,
-          "status": "active",
-          "platform": "网批2.0"
-        },
-        {
-          "id": 350369,
-          "title": "【QA-PC-管理侧-销司客户字典】家用销司也显示了设置核算单位项",
-          "severity": 3,
-          "pri": 3,
-          "status": "active",
-          "platform": "网批2.0"
-        }
-      ]
+      "active_bugs": []
     },
     {
       "name": "卢鑫",
@@ -1307,7 +1308,7 @@
         {
           "id": 362871,
           "name": "【后端】3.0商用模式下，买赠两类校验和订单缓存对接",
-          "status": "changed",
+          "status": "wait",
           "pri": 3,
           "type": "a_dev4_control",
           "estimate": 12.0,
@@ -1423,6 +1424,18 @@
       "overdue": 0,
       "done_tasks": [
         {
+          "id": 365643,
+          "name": "【测试设计】商用省内跨区-工程版本 SY01~06--李文清（ SY01/02/06）",
+          "consumed": 9.0,
+          "estimate": 9.0,
+          "type": "ae1_test_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-01"
+        },
+        {
           "id": 360156,
           "name": "【测试】【家用工程优化】GC01~GC09",
           "consumed": 40.0,
@@ -1455,18 +1468,6 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
           "opened_date": "2026-11-20",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 365643,
-          "name": "【测试设计】商用省内跨区-工程版本 SY01~06--李文清（ SY01/02/06）",
-          "consumed": 9.0,
-          "estimate": 9.0,
-          "type": "ae1_test_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-02",
           "finished_by": "李文清",
           "finished_date": "2026-12-01"
         }
@@ -2720,6 +2721,15 @@
       ],
       "resolved_bugs": [
         {
+          "id": 349607,
+          "title": "【QA-PC-用户侧-商用工程】当前处于新建项目单页面，管理侧修改业务线管理区域后，导致跨区类型不匹配仍可以正常提交成功",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
           "id": 350422,
           "title": "【qa-pc-管理侧-收银台】零售订单支付时收银台提示无账号异常",
           "severity": 3,
@@ -2763,15 +2773,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "罗有文"
-        },
-        {
-          "id": 349607,
-          "title": "【QA-PC-用户侧-商用工程】当前处于新建项目单页面，管理侧修改业务线管理区域后，导致跨区类型不匹配仍可以正常提交成功",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
         }
       ],
       "active_bugs": []
@@ -7131,7 +7132,7 @@
           "title": "【QA-PC-管理侧-资金管理】新建调拨申请页面，提交不成功时，右下角按钮一直处于不可点击状态",
           "severity": 3,
           "pri": 3,
-          "status": "resolved",
+          "status": "closed",
           "platform": "网批2.0",
           "openedBy": "李学鹍"
         }
@@ -7636,6 +7637,14 @@
           "pri": 3,
           "status": "active",
           "platform": "网批2.0"
+        },
+        {
+          "id": 350479,
+          "title": "【qa-pc-用户侧-收银台】修改了工装核算单位配置后，下单工装商品，结果显示的账户仍是之前的核算单位账户",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
         }
       ]
     },
@@ -8084,42 +8093,6 @@
       ],
       "resolved_bugs": [
         {
-          "id": 350399,
-          "title": "【QA-PC-用户侧-商用工程】新建批价单，业务线-核算单位配置关闭，核算单位还会显示单位名称",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 350335,
-          "title": "【QA-PC-用户侧-商用工程】批价单详情页，保证金类型无数据时，还会显示字段",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 350248,
-          "title": "【QA-PC-管理侧-商用工程】批价单详情页，基本信息不显示",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 350240,
-          "title": "【QA-PC-用户侧-商用工程】新建批价单，核算单位无数据，提示错误",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
           "id": 349769,
           "title": "【QA-PC-用户侧--工程机】工程单驳回重新提交时政策类型被置为空",
           "severity": 3,
@@ -8154,9 +8127,54 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "李文清"
+        },
+        {
+          "id": 350399,
+          "title": "【QA-PC-用户侧-商用工程】新建批价单，业务线-核算单位配置关闭，核算单位还会显示单位名称",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 350335,
+          "title": "【QA-PC-用户侧-商用工程】批价单详情页，保证金类型无数据时，还会显示字段",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 350248,
+          "title": "【QA-PC-管理侧-商用工程】批价单详情页，基本信息不显示",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 350240,
+          "title": "【QA-PC-用户侧-商用工程】新建批价单，核算单位无数据，提示错误",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 350527,
+          "title": "【QA-PC-用户侧-商用工程】批价单驳回重新提交，业务线不是选中上次提交选择的",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "冯澈",
@@ -9149,33 +9167,6 @@
       ],
       "resolved_bugs": [
         {
-          "id": 350383,
-          "title": "【QA-IOS-用户侧-商用工程】二次批价单申请页，会显示核算单位",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 350305,
-          "title": "【QA-IOS-用户侧-商用工程】新建批价单，业务单对应的核算单位无数据，核算单位会显示内容",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 350296,
-          "title": "【QA-IOS-用户侧-商用工程】新建批价单，提交，提示未能获取核算单位，请联系管理员配置",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
           "id": 349897,
           "title": "【QA-IOS-管理侧-商用工程】 项目审批，筛选弹框输入内容后，再选择销售公司/业务线，已输入的内容会清空",
           "severity": 3,
@@ -9322,6 +9313,33 @@
         {
           "id": 349351,
           "title": "【QA-IOS-管理侧-客户管理】 查看经销商资料，不显示业务经理、业务线授权区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 350383,
+          "title": "【QA-IOS-用户侧-商用工程】二次批价单申请页，会显示核算单位",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 350305,
+          "title": "【QA-IOS-用户侧-商用工程】新建批价单，业务单对应的核算单位无数据，核算单位会显示内容",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 350296,
+          "title": "【QA-IOS-用户侧-商用工程】新建批价单，提交，提示未能获取核算单位，请联系管理员配置",
           "severity": 3,
           "pri": 3,
           "status": "closed",
@@ -10190,18 +10208,6 @@
           "finished_date": "2026-12-04"
         },
         {
-          "id": 362617,
-          "name": "【产品】机电公司需求调研",
-          "consumed": 4.0,
-          "estimate": 8.0,
-          "type": "ab1_needs_research",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
-          "opened_date": "2026-11-27",
-          "finished_by": "王也",
-          "finished_date": "2026-12-04"
-        },
-        {
           "id": 366615,
           "name": "【产品】审批流程按钮-审批人员数据过滤逻辑迭代需求设计",
           "consumed": 10.0,
@@ -10210,6 +10216,18 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
           "opened_date": "2026-12-04",
+          "finished_by": "王也",
+          "finished_date": "2026-12-04"
+        },
+        {
+          "id": 362617,
+          "name": "【产品】机电公司需求调研",
+          "consumed": 4.0,
+          "estimate": 8.0,
+          "type": "ab1_needs_research",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-27",
           "finished_by": "王也",
           "finished_date": "2026-12-04"
         },
@@ -10238,15 +10256,6 @@
           "openedBy": "李成斌"
         },
         {
-          "id": 350328,
-          "title": "【QA-PC-管理侧-客户库】停用账户余额为0且无关联销售方案的核算单位无弹窗提示",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "邹娟"
-        },
-        {
           "id": 349678,
           "title": "【QA-PC-管理侧-资料审核】审核通过一个节点后驳回重新提交没有保存第一次的业务线设置",
           "severity": 3,
@@ -10258,6 +10267,15 @@
         {
           "id": 349583,
           "title": "【QA-PC-管理侧-多层级定价方案】批复价为0时仍能导入成功/提交成功",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "邹娟"
+        },
+        {
+          "id": 350328,
+          "title": "【QA-PC-管理侧-客户库】停用账户余额为0且无关联销售方案的核算单位无弹窗提示",
           "severity": 3,
           "pri": 3,
           "status": "closed",
@@ -11030,15 +11048,6 @@
       ],
       "resolved_bugs": [
         {
-          "id": 350316,
-          "title": "【QA-PC-管理侧-代客充值审核】核算单位中货款有钱，进行货款调减，结果审批提示&quot;该经销商可用资金不足，调减",
-          "severity": 3,
-          "pri": 3,
-          "status": "resolved",
-          "platform": "网批2.0",
-          "openedBy": "罗有文"
-        },
-        {
           "id": 350297,
           "title": "【QA-PC-管理侧-经销商账户】查看专款专用经销商，结果列表金额没有展示【账户总览】的金额",
           "severity": 3,
@@ -11046,15 +11055,6 @@
           "status": "resolved",
           "platform": "网批2.0",
           "openedBy": "罗有文"
-        },
-        {
-          "id": 349967,
-          "title": "【QA-PC-管理侧-资金管理】专款专用调拨管理页面，按网批账号、核算单位搜索无效",
-          "severity": 3,
-          "pri": 3,
-          "status": "delay",
-          "platform": "网批2.0",
-          "openedBy": "李学鹍"
         },
         {
           "id": 350414,
@@ -11068,6 +11068,15 @@
         {
           "id": 350400,
           "title": "【QA-PC-管理侧-资金账户】查看批量调账的资金流水类型，结果调账流水类型显示错误",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "罗有文"
+        },
+        {
+          "id": 350316,
+          "title": "【QA-PC-管理侧-代客充值审核】核算单位中货款有钱，进行货款调减，结果审批提示&quot;该经销商可用资金不足，调减",
           "severity": 3,
           "pri": 3,
           "status": "closed",
@@ -11102,6 +11111,15 @@
           "openedBy": "李学鹍"
         },
         {
+          "id": 349967,
+          "title": "【QA-PC-管理侧-资金管理】专款专用调拨管理页面，按网批账号、核算单位搜索无效",
+          "severity": 3,
+          "pri": 3,
+          "status": "delay",
+          "platform": "网批2.0",
+          "openedBy": "李学鹍"
+        },
+        {
           "id": 349957,
           "title": "【QA-PC-管理侧-资金管理】经销商账户列表，各金额字段未展示相应值",
           "severity": 3,
@@ -11111,7 +11129,40 @@
           "openedBy": "李学鹍"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 350526,
+          "title": "【QA-PC-管理侧-返利账户单据填报】已停用的核算单位返利账户，返利无法充值成功",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350501,
+          "title": "【QA-PC-管理侧-资金账户】销司职能部门和办事处账号，无法选中对应销售公司看不到经销商资金账户数据",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350484,
+          "title": "【QA-PC-管理侧-设置市场保证金】首次批量维护核算单位市场保证金，结果上传表格报错，提示该经销商已设置市场保证金，请",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350461,
+          "title": "【QA-PC-管理侧-市场保证金设置】批量导入标准市场保证金表格，结果执行失败",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "李学鹍",
@@ -11624,7 +11675,7 @@
       "type_counts": {
         "产品": 0,
         "后端": 0,
-        "前端": 35,
+        "前端": 57,
         "移动端": 0,
         "测试": 0,
         "其他": 0
@@ -11638,14 +11689,14 @@
       "done_estimate": 28.0,
       "done_consumed": 28.0,
       "month_done_hours": 28.0,
-      "active_count": 28,
-      "active_estimate": 144.0,
+      "active_count": 50,
+      "active_estimate": 248.0,
       "active_consumed": 0.0,
-      "active_left": 144.0,
-      "total_tasks": 35,
-      "total_estimate": 172.0,
-      "completion_rate": 20.0,
-      "efficiency": 20.0,
+      "active_left": 248.0,
+      "total_tasks": 57,
+      "total_estimate": 276.0,
+      "completion_rate": 12.3,
+      "efficiency": 12.3,
       "overdue": 0,
       "done_tasks": [
         {
@@ -12125,6 +12176,314 @@
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
           "opened_date": "2026-12-08",
           "deadline": "2027-01-07"
+        },
+        {
+          "id": 369871,
+          "name": "【PC管理】GD01 大盘初审（销司反馈意见）页面调整",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369872,
+          "name": "【PC管理】GD02 新建-授权履约销司页面调整",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369873,
+          "name": "【PC管理】GD03 代客申请工程单",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369874,
+          "name": "【PC用户】GD03 新建工程单",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369875,
+          "name": "【PC管理】GD04 根据是否需要被跨区审核地址，如涉及大盘需被跨区，需要提醒业务：当前安装地址属于大盘【需被跨区审核区域】/【省略被跨区审核区域】",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369876,
+          "name": "【PC管理】GD05 安装地址限制：仅允许填写被大盘授权的区域（包含省略被跨区和需被跨区），超出大盘区域经销商不可选择地址提交业务单",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369877,
+          "name": "【PC用户】GD05 安装地址限制：仅允许填写被大盘授权的区域（包含省略被跨区和需被跨区），超出大盘区域经销商不可选择地址提交业务单",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369878,
+          "name": "【PC管理】GD06 业务单-提货审批-安装地址限制",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369879,
+          "name": "【H5】GD06 业务单-提货审批-安装地址限制",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369956,
+          "name": "【PC管理】GD07 工程单若关联大盘，则详情页-基本信息",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369957,
+          "name": "【PC用户】GD07 工程单若关联大盘，则详情页-基本信息",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369958,
+          "name": "【PC管理】GD08 业务单关联的工程单，也关联大盘，则详情页-基本信息",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369959,
+          "name": "【PC用户】GD08 业务单关联的工程单，也关联大盘，则详情页-基本信息",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369960,
+          "name": "【PC管理】GD11 大盘-详情-关联提货单，增加显示关联工程单的所有批价单",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369961,
+          "name": "【PC管理】GD12 大盘-详情-新增“关联大客户工程单项目库”页签以及逻辑",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369974,
+          "name": "【PC管理】GC20 管理端“待提货”工程单，新增功能“提货异常终止”",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369975,
+          "name": "【H5】GC20 管理端“待提货”工程单，新增功能“提货异常终止”",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369976,
+          "name": "【PC管理】GC22 管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息  2、该功能，做成按钮权限处理",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369977,
+          "name": "【PC管理】GC24 工程特批方案 销售单tab-基本信息，新增字段“关联工程单批价流程简化”：关闭（默认）、开启",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369978,
+          "name": "【PC管理】GC25 工程单-工程登录，审批通过且完结，若关联特批方案，则获取“关联工程单批价流程简化”，若“开启”则记录在工程单-“批价流程”【快照】作为后续使用",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369979,
+          "name": "【PC管理】GC26 工程单-一次/二次批价，审批节点指定到固定审批环节处理",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 369980,
+          "name": "【PC管理】GC27 工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev2_front",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-10",
+          "deadline": "2027-01-07"
         }
       ],
       "resolved_bugs": [
@@ -12156,7 +12515,16 @@
           "openedBy": "江小芳"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 350534,
+          "title": "【QA-PC-用户侧-专款专用】工程大单\\一层订单提交订单页，核算单位未按订单维度展示",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "梁嘉健",
@@ -12486,13 +12854,13 @@
       ],
       "resolved_bugs": [
         {
-          "id": 350419,
-          "title": "【QA-PC-管理侧-商用工程】批价单审批，核算单位部分开启，关闭的业务线，核算单位不显示",
+          "id": 349486,
+          "title": "【QA-PC-管理侧-员工管理】账号类型缺少渠道稽查管理员",
           "severity": 3,
           "pri": 3,
-          "status": "resolved",
+          "status": "closed",
           "platform": "网批2.0",
-          "openedBy": "江小芳"
+          "openedBy": "邹娟"
         },
         {
           "id": 350378,
@@ -12502,6 +12870,15 @@
           "status": "resolved",
           "platform": "网批2.0",
           "openedBy": "邹娟"
+        },
+        {
+          "id": 350419,
+          "title": "【QA-PC-管理侧-商用工程】批价单审批，核算单位部分开启，关闭的业务线，核算单位不显示",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
         },
         {
           "id": 350288,
@@ -12529,18 +12906,26 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "李学鹍"
-        },
-        {
-          "id": 349486,
-          "title": "【QA-PC-管理侧-员工管理】账号类型缺少渠道稽查管理员",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "邹娟"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 350522,
+          "title": "【QA-PC-管理侧-客户库】无法启用未开通账户的核算单位",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 350502,
+          "title": "【QA-PC-管理侧-商用工程】代客申请批价单，提交，提示未能获取核算单位，请联系管理员配置",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "周志杰",
@@ -13514,24 +13899,6 @@
       ],
       "resolved_bugs": [
         {
-          "id": 350374,
-          "title": "【QA-安卓-用户侧-商用工程】新建批价单，业务单对应的核算单位无数据，核算单位显示-",
-          "severity": 3,
-          "pri": 3,
-          "status": "resolved",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 350372,
-          "title": "【QA-安卓-用户侧-商用工程】批价单详情页，保证金类型无数据时，还会显示字段",
-          "severity": 3,
-          "pri": 3,
-          "status": "resolved",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
           "id": 350125,
           "title": "【QA-安卓-管理侧-零售发货单】分批提货的情况下，大单应该只展示总部下单，小单展示总部发货。可用就可填，不可用就置灰",
           "severity": 3,
@@ -13620,9 +13987,36 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "李文清"
+        },
+        {
+          "id": 350374,
+          "title": "【QA-安卓-用户侧-商用工程】新建批价单，业务单对应的核算单位无数据，核算单位显示-",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 350372,
+          "title": "【QA-安卓-用户侧-商用工程】批价单详情页，保证金类型无数据时，还会显示字段",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 350528,
+          "title": "【QA-安卓-用户侧-商用工程】批价单驳回重新提交，业务线不是选中上次提交选择的",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "艾思芹",
@@ -13645,11 +14039,11 @@
       "done_consumed": 0.0,
       "month_done_hours": 0.0,
       "active_count": 43,
-      "active_estimate": 172.0,
+      "active_estimate": 176.0,
       "active_consumed": 0.0,
-      "active_left": 172.0,
+      "active_left": 176.0,
       "total_tasks": 43,
-      "total_estimate": 172.0,
+      "total_estimate": 176.0,
       "completion_rate": 0.0,
       "efficiency": 0.0,
       "overdue": 0,
@@ -13675,9 +14069,9 @@
           "status": "wait",
           "pri": 3,
           "type": "a_dev2_front",
-          "estimate": 4.0,
+          "estimate": 8.0,
           "consumed": 0.0,
-          "left": 4.0,
+          "left": 8.0,
           "platform": "网批2.0",
           "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
           "opened_date": "2026-11-19",
@@ -14449,15 +14843,6 @@
           "openedBy": "罗有文"
         },
         {
-          "id": 350410,
-          "title": "【QA-PC-管理侧-商用专款专用售后单】售后详情页,商品没有显示核算单位字段",
-          "severity": 4,
-          "pri": 4,
-          "status": "resolved",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
           "id": 349906,
           "title": "【QA-PC-管理侧-中间层冻结单】中间层冻结单详情退款数量有误",
           "severity": 4,
@@ -14483,6 +14868,15 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "伍镓烨"
+        },
+        {
+          "id": 350410,
+          "title": "【QA-PC-管理侧-商用专款专用售后单】售后详情页,商品没有显示核算单位字段",
+          "severity": 4,
+          "pri": 4,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
         }
       ],
       "active_bugs": []
