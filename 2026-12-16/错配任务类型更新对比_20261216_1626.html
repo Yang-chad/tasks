@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>错配任务类型更新对比清单 2026-12-16（16:26）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif; background: #f0f2f5; padding: 24px; color: #1f2329; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%); color: #fff; border-radius: 14px; padding: 26px 30px; margin-bottom: 20px; }
+  header h1 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  header .meta { font-size: 13px; opacity: .94; line-height: 1.8; }
+  .summary { display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+  .card { background: #fff; border-radius: 12px; padding: 16px 22px; flex: 1; min-width: 140px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .card .k { font-size: 12px; color: #86909c; }
+  .card .v { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .card.good .v { color: #10b981; }
+  .card.info .v { color: #3b82f6; }
+  .card.warnc .v { color: #ef4444; }
+  .panel { background: #fff; border-radius: 12px; padding: 18px 22px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 18px; }
+  .panel h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  .panel p { font-size: 13px; color: #4e5969; line-height: 1.85; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); font-size: 13px; margin-bottom: 18px; }
+  th { background: #fafafa; color: #4e5969; font-weight: 600; text-align: left; padding: 12px 10px; border-bottom: 1px solid #eee; white-space: nowrap; }
+  td { padding: 10px 10px; border-bottom: 1px solid #f2f3f5; vertical-align: middle; word-break: break-all; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f7f9fc; }
+  .num { font-variant-numeric: tabular-nums; color: #4e5969; white-space: nowrap; }
+  .name { max-width: 280px; }
+  .role { background: #fce7f3; color: #db2777; padding: 2px 10px; border-radius: 20px; font-size: 12px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; font-family: monospace; }
+  .badge.before { background: #fee2e2; color: #dc2626; }
+  .badge.after { background: #e8f0ff; color: #3b82f6; }
+  .sub { font-size: 11px; color: #86909c; margin-top: 3px; }
+  .arrow { color: #c9cdd4; font-size: 15px; text-align: center; }
+  .ok { color: #10b981; font-weight: 700; }
+  .zero { color: #10b981; font-weight: 700; }
+  .warn { color: #ef4444; font-weight: 700; }
+  code { background: #f4f5f7; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+  footer { text-align: center; color: #86909c; font-size: 12px; padding: 8px 0 4px; line-height: 1.7; }
+</style></head><body><div class="wrap">
+<header>
+  <h1>错配任务类型更新对比清单（2026-12-16 · 16:26 批次）</h1>
+  <div class="meta">
+    扫描板块：员工负载（团队工时负载分析_202612.json，修复前 16:24 重跑刷新）· 扫描/修复时间：2026-12-16 16:24–16:26<br>
+    判定规则：成员主角色明确（排除“其他”），名下已完成/进行中任务 type 归类 ≠ 主角色即判错配；剔除【总任务】；UI 设计归“其他”不计。<br>
+    修复方式：GET 快照 → 防误改预检 → 禅道 RESTful PUT /tasks/{id} 仅传 {"type":"a_dev6_mobile"} → GET 全字段复核。仅改 type，不触碰其他字段。
+  </div>
+</header>
+<div class="summary">
+  <div class="card info"><div class="k">扫描成员 / 任务</div><div class="v">50 / 1165</div></div>
+  <div class="card warnc"><div class="k">检出错配</div><div class="v">1</div></div>
+  <div class="card good"><div class="k">已修正类型</div><div class="v">1</div></div>
+  <div class="card good"><div class="k">连带字段改动</div><div class="v">0</div></div>
+  <div class="card good"><div class="k">修复后复扫错配</div><div class="v">0</div></div>
+  <div class="card good"><div class="k">失败 / 跳过</div><div class="v">0 / 0</div></div>
+</div>
+<div class="panel">
+  <h2>一、扫描口径与角色分布</h2>
+  <p>成员共 50 人，角色分布：{"产品": 5, "其他": 5, "前端": 8, "后端": 14, "测试": 12, "移动端": 6}。开发/产品/测试角色 45 人、任务 1165 个；
+  本次检出错配 <b>1</b> 条（移动端 1 条，devel 误录为后端），已修复，重扫错配 <b>0</b> 条。</p>
+</div>
+<table><thead><tr><th>角色</th><th>成员数</th><th>已完成</th><th>进行中</th><th>任务合计</th><th>检出错配</th><th>当前状态</th></tr></thead>
+<tbody><tr><td>产品</td><td class="num">5</td><td class="num">37</td><td class="num">21</td><td class="num">58</td><td class="num"><span class="zero">0</span></td><td>✓ 全部匹配</td></tr><tr><td>后端</td><td class="num">14</td><td class="num">231</td><td class="num">249</td><td class="num">480</td><td class="num"><span class="zero">0</span></td><td>✓ 全部匹配</td></tr><tr><td>前端</td><td class="num">8</td><td class="num">148</td><td class="num">227</td><td class="num">375</td><td class="num"><span class="zero">0</span></td><td>✓ 全部匹配</td></tr><tr><td>移动端</td><td class="num">6</td><td class="num">76</td><td class="num">83</td><td class="num">159</td><td class="num"><span class="warn">1</span></td><td><span class="ok">✓ 已修复</span></td></tr><tr><td>测试</td><td class="num">12</td><td class="num">64</td><td class="num">29</td><td class="num">93</td><td class="num"><span class="zero">0</span></td><td>✓ 全部匹配</td></tr><tr><td><b>合计</b></td><td class="num">45</td><td class="num">556</td>
+<td class="num">609</td><td class="num">1165</td><td class="num"><span class="warn">1</span></td><td class="ok">✓ 已修复</td></tr></tbody></table>
+
+<div class="panel"><h2>二、任务类型更新前后对比（本次变更清单 · 1 条）</h2>
+<p>修复前 <code>devel</code>（归类：后端）→ 修复后 <code>a_dev6_mobile</code>（归类：移动端）。任务 #372131 由吴炜欣（移动端）负责，状态 待开始 wait，归属父任务 #363457。</p></div>
+<table><thead><tr><th>任务ID</th><th>负责人</th><th>角色</th><th>任务名称</th><th>更新前类型</th><th></th><th>更新后类型</th><th>状态</th><th>复核</th></tr></thead>
+<tbody><tr><td class="num">372131</td><td>吴炜欣</td><td><span class="role">移动端</span></td><td class="name" title="【iOS】我的账户核算单位维度收款卡号展示">【iOS】我的账户核算单位维度收款卡号展示</td><td><span class="badge before">devel</span><div class="sub">后端</div></td><td class="arrow">→</td><td><span class="badge after">a_dev6_mobile</span><div class="sub">移动端</div></td><td class="num">wait</td><td class="ok">✓ 零连带</td></tr></tbody></table>
+
+<div class="panel"><h2>三、全字段变更审计（修复前 vs 修复后）</h2>
+<p>共对比 85 个字段，仅以下 5 个字段发生变化；其余字段（parent=363457、assignedTo=吴炜欣、taskdegree=medium、status=wait、estimate=8、deadline=2026-12-25、realStarted=None、desc、story 等）逐项核对<b>完全一致</b>，其他任务零改动。</p></div>
+<table><thead><tr><th>字段</th><th>修复前</th><th></th><th>修复后</th><th>说明</th></tr></thead><tbody><tr><td><code>actions</code></td><td>2 条</td><td class="arrow">→</td><td>3 条（末尾新增 edited）</td><td>禅道操作日志：新增 1 条 edited 记录</td></tr><tr><td><code>docVersions</code></td><td>（空）</td><td class="arrow">→</td><td>[]</td><td>禅道规范化：空串 → '[]'（内容等价）</td></tr><tr><td><code>lastEditedBy</code></td><td>（空）</td><td class="arrow">→</td><td>{'id': 419, 'account': 'A80065', 'avatar': '', 'realname': '杨除德'}</td><td>禅道审计字段：更新为操作人</td></tr><tr><td><code>lastEditedDate</code></td><td>（空）</td><td class="arrow">→</td><td>2026-12-16T08:25:59Z</td><td>禅道审计字段：更新为操作时间</td></tr><tr><td><code>type</code></td><td>devel</td><td class="arrow">→</td><td>a_dev6_mobile</td><td>业务字段：任务类型（本次唯一目标变更）</td></tr></tbody></table>
+
+<div class="panel"><h2>四、复核与交叉验证</h2>
+<p>1）修复后重跑 <code>_workload_analysis.py --month 2026-12</code>（已清任务缓存）并复扫员工负载板块：错配 <b>0</b> 条（1 → 0）。<br>
+2）开发/产品/测试角色名下归类「其他」任务 0 条；「其他」角色成员（王乐/钟爽/林爱冰）名下任务均归类「其他」属正常。<br>
+3）历史批次 API 复核 69 条（11-20、11-26、12-02、12-16 上午及本次）type 无回退。</p></div>
+<footer>数据源：2026-12-16/团队工时负载分析_202612.json（16:26 重跑）· 脚本：_scan_mistype_1216_pm.py / _fix_mistype_1216_pm.py / _gen_mistype_1216_pm_html.py<br>仅修改 #372131 一条任务的 type 字段；禅道其他任务/工时/父子关联/指派人等均未触碰。</footer>
+</div></body></html>
