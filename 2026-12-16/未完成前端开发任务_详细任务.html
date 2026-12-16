@@ -59,17 +59,17 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </head>
 <body>
 <div class="header"><h1>未完成前端开发任务明细</h1>
-<p>统计日期: 2026-12-16 | 总计: 229 个未完成任务 | 涉及 8 人 | 类型: 前端开发(229)</p></div>
+<p>统计日期: 2026-12-16 | 总计: 228 个未完成任务 | 涉及 7 人 | 类型: 前端开发(228)</p></div>
 <div class="back-link"><a href="index.html">← 返回报告中心</a></div>
 <div class="cards">
-<div class="card card-total"><div class="num">229</div><div class="label">任务总数</div></div>
-<div class="card card-wait"><div class="num">198</div><div class="label">待处理</div></div>
+<div class="card card-total"><div class="num">228</div><div class="label">任务总数</div></div>
+<div class="card card-wait"><div class="num">197</div><div class="label">待处理</div></div>
 <div class="card card-doing"><div class="num">24</div><div class="label">进行中</div></div>
-<div class="card card-overdue"><div class="num">9</div><div class="label">延期</div></div>
-<div class="card card-people"><div class="num">8</div><div class="label">负责人</div></div>
+<div class="card card-overdue"><div class="num">8</div><div class="label">延期</div></div>
+<div class="card card-people"><div class="num">7</div><div class="label">负责人</div></div>
 </div>
 <div class="charts">
-<div class="chart-box"><h3>负责人任务分布 (Top8)</h3><div class="chart-container"><canvas id="barChart"></canvas></div></div>
+<div class="chart-box"><h3>负责人任务分布 (Top7)</h3><div class="chart-container"><canvas id="barChart"></canvas></div></div>
 <div class="chart-box"><h3>任务状态分布</h3><div class="chart-container"><canvas id="statusPie"></canvas></div></div>
 <div class="chart-box"><h3>优先级分布</h3><div class="chart-container"><canvas id="priPie"></canvas></div></div>
 </div>
@@ -478,38 +478,12 @@ tr.row-overdue:hover { background: #fee2e2 !important; }
 </table>
 </div>
 </details>
-    <details>
-        <summary style="background:#ab47bc15; border-left:4px solid #ab47bc;">
-            <span class="assignee-name">谢福邦</span>
-            <span class="assignee-stats">
-                <span class="stat-badge">共1个</span>
-                <span class="stat-badge stat-wait">待处理1</span>
-                <span class="stat-badge stat-doing">进行中0</span>
-                <span class="stat-badge stat-overdue">延期1</span>
-                <span class="stat-badge stat-h">预估4h</span>
-                <span class="stat-badge stat-h">消耗0h</span>
-                <span class="stat-badge stat-h">剩余4h</span>
-            </span>
-        </summary>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr>
-<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-overdue"><td>359892</td><td title="【PC管理】商用零售订单-营销一体化">【PC管理】商用零售订单-营销一体化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.90.0（1215/feature_26.12.v1）【2026】</td><td>2026-12-15</td><td>+1天</td><td>4</td><td>0</td><td>4</td></tr>
-</tbody>
-</table>
-</div>
-</details>
 </div>
 <div class="footer">禅道项目管理系统 · 自动生成于 2026-12-16</div>
 <script>
-new Chart(document.getElementById('barChart'),{type:'bar',data:{labels:["\u674e\u7ea2\u71d5", "\u674e\u6f2b\u5609", "\u7530\u5b87\u98de", "\u8303\u6587\u7389", "\u827e\u601d\u82b9", "\u83ab\u4e16\u6709", "\u738b\u5b50\u5c18", "\u8c22\u798f\u90a6"],datasets:[{label:'未完成任务数',data:[56, 44, 38, 31, 31, 22, 6, 1],backgroundColor:["#667eea", "#f093fb", "#4facfe", "#43e97b", "#f5576c", "#ffa726", "#26c6da", "#ab47bc"],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
-new Chart(document.getElementById('statusPie'),{type:'pie',data:{labels:["\u5f85\u5904\u7406", "\u8fdb\u884c\u4e2d"],datasets:[{data:[198, 24],backgroundColor:["#f5576c", "#43e97b"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
-new Chart(document.getElementById('priPie'),{type:'pie',data:{labels:["3-\u4e2d"],datasets:[{data:[229],backgroundColor:["#4facfe"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+new Chart(document.getElementById('barChart'),{type:'bar',data:{labels:["\u674e\u7ea2\u71d5", "\u674e\u6f2b\u5609", "\u7530\u5b87\u98de", "\u8303\u6587\u7389", "\u827e\u601d\u82b9", "\u83ab\u4e16\u6709", "\u738b\u5b50\u5c18"],datasets:[{label:'未完成任务数',data:[56, 44, 38, 31, 31, 22, 6],backgroundColor:["#667eea", "#f093fb", "#4facfe", "#43e97b", "#f5576c", "#ffa726", "#26c6da"],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+new Chart(document.getElementById('statusPie'),{type:'pie',data:{labels:["\u5f85\u5904\u7406", "\u8fdb\u884c\u4e2d"],datasets:[{data:[197, 24],backgroundColor:["#f5576c", "#43e97b"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+new Chart(document.getElementById('priPie'),{type:'pie',data:{labels:["3-\u4e2d"],datasets:[{data:[228],backgroundColor:["#4facfe"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
 </script>
 </body>
 </html>
