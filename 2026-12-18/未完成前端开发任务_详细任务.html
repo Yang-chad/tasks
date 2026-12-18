@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>未完成前端开发任务明细</title>
+<script src="../assets/chart.umd.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; background: #f0f2f5; color: #333; padding: 20px; }
+.header { text-align: center; padding: 20px 0; }
+.header h1 { font-size: 24px; color: #1a1a2e; }
+.header p { color: #888; margin-top: 4px; }
+.cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.card { flex: 1; min-width: 120px; background: #fff; border-radius: 10px; padding: 16px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.card .num { font-size: 28px; font-weight: 700; }
+.card .label { font-size: 12px; color: #888; margin-top: 4px; }
+.card-total .num { color: #667eea; }
+.card-wait .num { color: #f5576c; }
+.card-doing .num { color: #43e97b; }
+.card-overdue .num { color: #ffa726; }
+.card-people .num { color: #4facfe; }
+.charts { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.chart-box { flex: 1; min-width: 320px; background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.chart-box h3 { font-size: 14px; color: #555; margin-bottom: 10px; text-align: center; }
+.chart-container { position: relative; height: 300px; }
+.chart-container canvas { max-height: 300px; }
+details { background: #fff; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; }
+summary { padding: 12px 16px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; user-select: none; overflow-x: auto; }
+summary::-webkit-details-marker { display: none; }
+.assignee-name { font-size: 15px; }
+.assignee-stats { display: flex; gap: 6px; flex-wrap: nowrap; margin-left: auto; flex-shrink: 0; }
+.stat-badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #eee; color: #555; font-weight: normal; }
+.stat-wait { background: #fde8e8; color: #c62828; }
+.stat-doing { background: #e8f5e9; color: #2e7d32; }
+.stat-overdue { background: #fff3e0; color: #e65100; }
+.stat-h { background: #e3f2fd; color: #1565c0; }
+.table-wrapper { overflow-x: auto; padding: 0 16px 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { background: #f5f6f8; padding: 8px 6px; text-align: left; font-weight: 600; white-space: nowrap; position: sticky; top: 0; }
+td { padding: 6px; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
+tr:hover { background: #fafbfc; }
+.badge-wait { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #fde8e8; color: #c62828; }
+.badge-doing { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #e8f5e9; color: #2e7d32; }
+.badge-pause { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #f5f5f5; color: #666; }
+.badge-overdue { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #fff3e0; color: #e65100; }
+.badge-mismatch { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #fff7e6; color: #c77700; border: 1px solid #ffb84d; margin-left: 4px; }
+tr.row-mismatch { background: #fff7e6 !important; }
+tr.row-mismatch td:first-child { border-left: 3px solid #ffa726; }
+tr.row-mismatch:hover { background: #ffe7ba !important; }
+tr.row-overdue { background: #fff5f5 !important; }
+tr.row-overdue td:first-child { border-left: 3px solid #ef4444; }
+tr.row-overdue:hover { background: #fee2e2 !important; }
+.back-link { text-align: center; margin-bottom: 16px; }
+.back-link a { color: #667eea; text-decoration: none; font-size: 13px; padding: 6px 16px; border-radius: 16px; background: #e8ecf4; border: 1px solid #d0d5e0; display: inline-block; transition: background 0.2s; }
+.back-link a:hover { background: #d0d5e0; }
+.footer { text-align: center; color: #aaa; font-size: 12px; padding: 20px; }
+</style>
+</head>
+<body>
+<div class="header"><h1>未完成前端开发任务明细</h1>
+<p>统计日期: 2026-12-18 | 总计: 221 个未完成任务 | 涉及 8 人 | 类型: 前端开发(221)</p></div>
+<div class="back-link"><a href="index.html">← 返回报告中心</a></div>
+<div class="cards">
+<div class="card card-total"><div class="num">221</div><div class="label">任务总数</div></div>
+<div class="card card-wait"><div class="num">203</div><div class="label">待处理</div></div>
+<div class="card card-doing"><div class="num">18</div><div class="label">进行中</div></div>
+<div class="card card-overdue"><div class="num">0</div><div class="label">延期</div></div>
+<div class="card card-people"><div class="num">8</div><div class="label">负责人</div></div>
+</div>
+<div class="charts">
+<div class="chart-box"><h3>负责人任务分布 (Top8)</h3><div class="chart-container"><canvas id="barChart"></canvas></div></div>
+<div class="chart-box"><h3>任务状态分布</h3><div class="chart-container"><canvas id="statusPie"></canvas></div></div>
+<div class="chart-box"><h3>优先级分布</h3><div class="chart-container"><canvas id="priPie"></canvas></div></div>
+</div>
+<div class="details">
+<h3 style="margin-bottom:10px;">按负责人明细（点击展开）</h3>
+    <details open>
+        <summary style="background:#667eea15; border-left:4px solid #667eea;">
+            <span class="assignee-name">李红燕</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共45个</span>
+                <span class="stat-badge stat-wait">待处理41</span>
+                <span class="stat-badge stat-doing">进行中4</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估230h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余230h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>371710</td><td title="【PC用户】我的账户-核算单位账户货款充值、市场保证金缴纳及返还、账户划转流水弹窗接口适配">【PC用户】我的账户-核算单位账户货款充值、市场保证金缴纳及返还、账户划转流水弹窗接口适配</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>5</td><td>0</td><td>5</td></tr>
+<tr><td>371709</td><td title="【PC管理】经销商账户详情-核算单位账户货款充值、市场保证金缴纳及返还、账户划转流水弹窗接口适配">【PC管理】经销商账户详情-核算单位账户货款充值、市场保证金缴纳及返还、账户划转流水弹窗接口适配</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>5</td><td>0</td><td>5</td></tr>
+<tr><td>371708</td><td title="【PC用户】我的账户-专款专用标准账户资金卡片及货款、返利流水新增冻结金额展示">【PC用户】我的账户-专款专用标准账户资金卡片及货款、返利流水新增冻结金额展示</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371707</td><td title="【PC管理】经销商账户详情-专款专用标准账户资金卡片及货款、返利流水新增冻结金额展示">【PC管理】经销商账户详情-专款专用标准账户资金卡片及货款、返利流水新增冻结金额展示</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371726</td><td title="【PC用户】账户总览充值弹窗增加核算单位卡号">【PC用户】账户总览充值弹窗增加核算单位卡号</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371296</td><td title="【PC用户】我的账户核算单位维度收款卡号展示">【PC用户】我的账户核算单位维度收款卡号展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371867</td><td title="【PC用户】3.0商用下单页提交订单支持业务经理">【PC用户】3.0商用下单页提交订单支持业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371866</td><td title="【PC用户】工程小单(两层订单)展示业务经理">【PC用户】工程小单(两层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371865</td><td title="【PC用户】工程大单(两层订单)展示业务经理">【PC用户】工程大单(两层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371864</td><td title="【PC用户】零售小单(两层订单，含供应链金融)展示业务经理">【PC用户】零售小单(两层订单，含供应链金融)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371863</td><td title="【PC用户】零售大单(两层订单，含供应链金融)展示业务经理">【PC用户】零售大单(两层订单，含供应链金融)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371862</td><td title="【PC用户】工程普通订单(一层订单)展示业务经理">【PC用户】工程普通订单(一层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371861</td><td title="【PC用户】零售普通订单(一层订单)展示业务经理">【PC用户】零售普通订单(一层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371860</td><td title="【PC管理】工程小单(两层订单)展示业务经理">【PC管理】工程小单(两层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371859</td><td title="【PC管理】工程大单(两层订单)展示业务经理">【PC管理】工程大单(两层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371858</td><td title="【PC管理】零售小单(两层订单，含供应链金融)展示业务经理">【PC管理】零售小单(两层订单，含供应链金融)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371857</td><td title="【PC管理】零售大单(两层订单，含供应链金融)展示业务经理">【PC管理】零售大单(两层订单，含供应链金融)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371856</td><td title="【PC管理】工程普通订单(一层订单)展示业务经理">【PC管理】工程普通订单(一层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371855</td><td title="【PC管理】零售普通订单(一层订单)展示业务经理">【PC管理】零售普通订单(一层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371854</td><td title="【PC用户】工程普通订单退款详情页（一层订单）工程信息展示及跳转优化">【PC用户】工程普通订单退款详情页（一层订单）工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371853</td><td title="【PC用户】工程普通订单退定金详情页（一层订单）工程信息展示及跳转优化">【PC用户】工程普通订单退定金详情页（一层订单）工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371852</td><td title="【PC用户】工程小单退款详情页（尾款）工程信息展示及跳转优化">【PC用户】工程小单退款详情页（尾款）工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371851</td><td title="【PC用户】工程大单退款详情页（定金）工程信息展示及跳转优化">【PC用户】工程大单退款详情页（定金）工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371850</td><td title="【PC用户】普通工程订单详情页（一层订单）工程信息展示及跳转优化">【PC用户】普通工程订单详情页（一层订单）工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371849</td><td title="【PC用户】工程小单详情页工程信息展示及跳转优化">【PC用户】工程小单详情页工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371848</td><td title="【PC用户】工程大单详情页工程信息展示及跳转优化">【PC用户】工程大单详情页工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371847</td><td title="【PC管理】工程普通订单退款详情页（一层订单）工程信息展示及跳转优化">【PC管理】工程普通订单退款详情页（一层订单）工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371846</td><td title="【PC管理】工程普通订单退定金详情页（一层订单）工程信息展示及跳转优化">【PC管理】工程普通订单退定金详情页（一层订单）工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371845</td><td title="【PC管理】工程小单退款详情页（尾款）工程信息展示及跳转优化">【PC管理】工程小单退款详情页（尾款）工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371844</td><td title="【PC管理】工程大单退款详情页（定金）工程信息展示及跳转优化">【PC管理】工程大单退款详情页（定金）工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371843</td><td title="【PC管理】普通工程订单详情页工程信息展示及跳转优化">【PC管理】普通工程订单详情页工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371842</td><td title="【PC管理】工程小单详情页工程信息展示及跳转优化">【PC管理】工程小单详情页工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371841</td><td title="【PC管理】商用网批订单（普通工程订单）工程信息展示优化">【PC管理】商用网批订单（普通工程订单）工程信息展示优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371840</td><td title="【PC管理】工程大单详情页工程信息展示及跳转优化">【PC管理】工程大单详情页工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371839</td><td title="【PC管理】商用网批订单（工程大单）工程信息展示优化">【PC管理】商用网批订单（工程大单）工程信息展示优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371823</td><td title="【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户仓储费返还流水商品行业隔离改造">【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户仓储费返还流水商品行业隔离改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371822</td><td title="【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户仓储费扣款流水商品行业隔离改造">【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户仓储费扣款流水商品行业隔离改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371821</td><td title="【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户工程保证金扣款流水商品行业隔离改造">【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户工程保证金扣款流水商品行业隔离改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371820</td><td title="【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户运费补差流水商品行业隔离改造">【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户运费补差流水商品行业隔离改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371819</td><td title="【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户运费退款流水商品行业隔离改造">【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户运费退款流水商品行业隔离改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371818</td><td title="【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户运费扣款流水商品行业隔离改造">【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户运费扣款流水商品行业隔离改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371817</td><td title="【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户定金退款流水商品行业隔离改造">【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户定金退款流水商品行业隔离改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371816</td><td title="【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户定金扣款流水商品行业隔离改造">【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款账户定金扣款流水商品行业隔离改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371815</td><td title="【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款&amp;&amp;返利账户订单退款流水商品行业隔离改造">【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款&&返利账户订单退款流水商品行业隔离改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371814</td><td title="【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款&amp;&amp;返利账户订单扣款流水商品行业隔离改造">【PC管理】经销商账户-专款专用和非专款专用模式3.0商用-货款&&返利账户订单扣款流水商品行业隔离改造</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#f093fb15; border-left:4px solid #f093fb;">
+            <span class="assignee-name">李漫嘉</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共38个</span>
+                <span class="stat-badge stat-wait">待处理33</span>
+                <span class="stat-badge stat-doing">进行中5</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估208h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余208h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>365414</td><td title="PC管理】账户资金经销商账户贷款账户明细专款专用订单关联类型">PC管理】账户资金经销商账户贷款账户明细专款专用订单关联类型</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>365413</td><td title="【PC用户】账户设置-我的账户-核算单位的关联订单仓储费扣款明细">【PC用户】账户设置-我的账户-核算单位的关联订单仓储费扣款明细</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>365412</td><td title="【PC用户】账户设置-我的账户-核算单位的关联订单仓储费扣款汇总计算">【PC用户】账户设置-我的账户-核算单位的关联订单仓储费扣款汇总计算</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>365411</td><td title="【PC用户】经销商下单页面自提订单记录专款专用和核算单位">【PC用户】经销商下单页面自提订单记录专款专用和核算单位</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>365410</td><td title="【PC管理】账户资金经销商账户查看账户仓储费扣款明细">【PC管理】账户资金经销商账户查看账户仓储费扣款明细</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371776</td><td title="【PC管理】4.0测算模式下，经销商组合套餐方案商品数量、系列数量、套餐数量限制调整">【PC管理】4.0测算模式下，经销商组合套餐方案商品数量、系列数量、套餐数量限制调整</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371775</td><td title="【PC管理】4.0算模式下，经销商组合套餐方案商品数量、系列数量、套餐数量限制调整">【PC管理】4.0算模式下，经销商组合套餐方案商品数量、系列数量、套餐数量限制调整</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371774</td><td title="【PC管理】3.0模式下，经销商组合套餐方案商品数量、系列数量、套餐数量限制调整">【PC管理】3.0模式下，经销商组合套餐方案商品数量、系列数量、套餐数量限制调整</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371773</td><td title="【PC管理】2.0模式下，经销商组合套餐方案商品数量、系列数量、套餐数量限制调整">【PC管理】2.0模式下，经销商组合套餐方案商品数量、系列数量、套餐数量限制调整</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371768</td><td title="【PC用户】个人中心-我的售后-售后详情配送运费明细表格&amp;&amp;运费规则弹窗">【PC用户】个人中心-我的售后-售后详情配送运费明细表格&&运费规则弹窗</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371767</td><td title="【PC用户】个人中心-申请退款配送运费明细表格&amp;&amp;运费规则弹窗">【PC用户】个人中心-申请退款配送运费明细表格&&运费规则弹窗</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371766</td><td title="【PC用户】个人中心-我的订单-订单详情页的配送运费明细表格&amp;&amp;运费规则弹窗">【PC用户】个人中心-我的订单-订单详情页的配送运费明细表格&&运费规则弹窗</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371765</td><td title="【PC用户】个人中心-我的订单-待付款的订单的配送运费明细表格&amp;&amp;运费规则弹窗">【PC用户】个人中心-我的订单-待付款的订单的配送运费明细表格&&运费规则弹窗</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371764</td><td title="【PC用户】经销商小单发货运费规则&amp;&amp;运费明细">【PC用户】经销商小单发货运费规则&&运费明细</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371763</td><td title="【PC用户】经销商下单页运费规则&amp;&amp;运费明细的弹窗">【PC用户】经销商下单页运费规则&&运费明细的弹窗</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371762</td><td title="【H5】供应链管理经销商退货退款页配送订单的配送运费明细表格&amp;&amp;运费规则弹窗">【H5】供应链管理经销商退货退款页配送订单的配送运费明细表格&&运费规则弹窗</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371761</td><td title="【H5】供应链管理经销商订单详情页配送订单的配送运费规则弹窗">【H5】供应链管理经销商订单详情页配送订单的配送运费规则弹窗</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371760</td><td title="【H5】供应链管理经销商订单详情页配送订单的配送运费明细表格">【H5】供应链管理经销商订单详情页配送订单的配送运费明细表格</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371759</td><td title="【PC管理】供应链管理经销商退货退款页单个和合并支付的运费更新">【PC管理】供应链管理经销商退货退款页单个和合并支付的运费更新</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371758</td><td title="【PC管理】供应链管理经销商退货退款页配送订单的配送运费明细表格&amp;&amp;运费规则弹窗">【PC管理】供应链管理经销商退货退款页配送订单的配送运费明细表格&&运费规则弹窗</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371757</td><td title="【PC管理】供应链管理经销商订单详情页配送订单的配送运费规则弹窗">【PC管理】供应链管理经销商订单详情页配送订单的配送运费规则弹窗</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371756</td><td title="【PC管理】供应链管理经销商订单详情页配送订单的配送运费明细表格">【PC管理】供应链管理经销商订单详情页配送订单的配送运费明细表格</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371755</td><td title="【PC管理】仓储物流运费规则配置添加区域运费规则添加&amp;&amp;编辑&amp;&amp;查看">【PC管理】仓储物流运费规则配置添加区域运费规则添加&&编辑&&查看</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371753</td><td title="【PC管理】3.0经销商优惠券方案创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商优惠券方案创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371752</td><td title="【PC管理】3.0经销商买赠销售方案创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商买赠销售方案创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371751</td><td title="【PC管理】3.0经销商满金额减方案创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商满金额减方案创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371750</td><td title="【PC管理】3.0经销商满减件方案创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商满减件方案创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371749</td><td title="【PC管理】3.0经销商组合套餐方案创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商组合套餐方案创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371748</td><td title="【PC管理】3.0经销商返利限时特价方案创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商返利限时特价方案创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371747</td><td title="【PC管理】3.0经销商限时特价方案创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商限时特价方案创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371746</td><td title="【PC管理】3.0经销商限时特价方案创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商限时特价方案创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371745</td><td title="【PC管理】3.0经销商工程销售方案创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商工程销售方案创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371744</td><td title="【PC管理】3.0经销商返利销售方案创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商返利销售方案创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371743</td><td title="【PC管理】3.0经销商日销创建/编辑/调价/查看/审核页面 新增销售标签属性">【PC管理】3.0经销商日销创建/编辑/调价/查看/审核页面 新增销售标签属性</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371547</td><td title="【PC管理】用户侧商品详情展示销售标签">【PC管理】用户侧商品详情展示销售标签</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371546</td><td title="【PC管理】用户侧商品卡片展示销售标签">【PC管理】用户侧商品卡片展示销售标签</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371545</td><td title="【PC管理】3.0模式 经销商日销/返利/工程/活动方案（包括限时特价及返利限时特价、组合套餐及返利限时特价、满减件、满金额减、买赠、优惠券）销售标签调整记录统计">【PC管理】3.0模式 经销商日销/返利/工程/活动方案（包括限时特价及返利限时特价、组合套餐及返利限时特价、满减件、满金额减、买赠、优惠券）销售标签调整记录统计</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>368648</td><td title="【PC管理】UI走查优化3~5">【PC管理】UI走查优化3~5</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#4facfe15; border-left:4px solid #4facfe;">
+            <span class="assignee-name">范文玉</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共35个</span>
+                <span class="stat-badge stat-wait">待处理35</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估156h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余156h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>372177</td><td title="【h5管理】3.0经销商日销/返利/限时/满减/买赠/满金额减/组合套餐/优惠券销售方案支持展示该方案所归属的核算单位">【h5管理】3.0经销商日销/返利/限时/满减/买赠/满金额减/组合套餐/优惠券销售方案支持展示该方案所归属的核算单位</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364731</td><td title="【H5管理】商用工程两层（工程大单）详情">【H5管理】商用工程两层（工程大单）详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>364702</td><td title="【H5管理】商用工程一层定金单详情">【H5管理】商用工程一层定金单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371993</td><td title="【PC管理】4.0测算经销商优惠券详情新增优惠券核减记录">【PC管理】4.0测算经销商优惠券详情新增优惠券核减记录</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371992</td><td title="【PC管理】4.0经销商优惠券详情新增优惠券核减记录">【PC管理】4.0经销商优惠券详情新增优惠券核减记录</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371991</td><td title="【PC管理】3.0经销商优惠券详情新增优惠券核减记录">【PC管理】3.0经销商优惠券详情新增优惠券核减记录</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371990</td><td title="【PC管理】4.0测算经销商日常销售方案复制新方案中的商品默认为上架状态">【PC管理】4.0测算经销商日常销售方案复制新方案中的商品默认为上架状态</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371989</td><td title="【PC管理】4.0经销商日常销售方案复制新方案中的商品默认为上架状态">【PC管理】4.0经销商日常销售方案复制新方案中的商品默认为上架状态</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371988</td><td title="【PC管理】3.0经销商日常销售方案复制新方案中的商品默认为上架状态">【PC管理】3.0经销商日常销售方案复制新方案中的商品默认为上架状态</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371654</td><td title="【PC用户】我的优惠券-锁定优惠券页签">【PC用户】我的优惠券-锁定优惠券页签</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371622</td><td title="【PC管理】4.0测算经销商优惠券核减审核列表审核详情">【PC管理】4.0测算经销商优惠券核减审核列表审核详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371621</td><td title="【PC管理】4.0经销商优惠券核减审核列表审核详情">【PC管理】4.0经销商优惠券核减审核列表审核详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371620</td><td title="【PC管理】3.0经销商优惠券核减审核列表审核详情">【PC管理】3.0经销商优惠券核减审核列表审核详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371619</td><td title="【PC管理】2.0经销商优惠券核减审核列表审核详情">【PC管理】2.0经销商优惠券核减审核列表审核详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371618</td><td title="【PC管理】4.0测算经销商优惠券审核列表增加优惠券核减页签列表及审核功能">【PC管理】4.0测算经销商优惠券审核列表增加优惠券核减页签列表及审核功能</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371617</td><td title="【PC管理】4.0销商优惠券审核列表增加优惠券核减页签列表及审核功能">【PC管理】4.0销商优惠券审核列表增加优惠券核减页签列表及审核功能</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371616</td><td title="【PC管理】3.0经销商优惠券审核列表增加优惠券核减页签列表及审核功能">【PC管理】3.0经销商优惠券审核列表增加优惠券核减页签列表及审核功能</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371615</td><td title="【PC管理】2.0经销商优惠券审核列表增加优惠券核减页签列表及审核功能">【PC管理】2.0经销商优惠券审核列表增加优惠券核减页签列表及审核功能</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371614</td><td title="【PC管理】2.0经销商优惠券详情新增优惠券核减记录">【PC管理】2.0经销商优惠券详情新增优惠券核减记录</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371613</td><td title="【PC管理】4.0测算经销商优惠券管理列表新增优惠券核减按钮功能">【PC管理】4.0测算经销商优惠券管理列表新增优惠券核减按钮功能</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371612</td><td title="【PC管理】4.0经销商优惠券管理列表新增优惠券核减按钮功能">【PC管理】4.0经销商优惠券管理列表新增优惠券核减按钮功能</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371611</td><td title="【PC管理】3.0经销商优惠券管理列表新增优惠券核减按钮功能">【PC管理】3.0经销商优惠券管理列表新增优惠券核减按钮功能</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371610</td><td title="【PC管理】2.0经销商优惠券管理列表新增优惠券核减按钮功能">【PC管理】2.0经销商优惠券管理列表新增优惠券核减按钮功能</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371541</td><td title="【PC管理】2.0经销商日常销售方案复制新方案中的商品默认为上架状态">【PC管理】2.0经销商日常销售方案复制新方案中的商品默认为上架状态</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368854</td><td title="【PC管理】活动商品回显主图接口性能优化-4.0经销商返利方案">【PC管理】活动商品回显主图接口性能优化-4.0经销商返利方案</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368853</td><td title="【PC管理】活动商品回显主图接口性能优化-4.0经销商组合套餐活动">【PC管理】活动商品回显主图接口性能优化-4.0经销商组合套餐活动</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368852</td><td title="【PC管理】活动商品回显主图接口性能优化-4.0经销商买赠活动">【PC管理】活动商品回显主图接口性能优化-4.0经销商买赠活动</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368851</td><td title="【PC管理】活动商品回显主图接口性能优化-4.0经销商满减活动">【PC管理】活动商品回显主图接口性能优化-4.0经销商满减活动</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368850</td><td title="【PC管理】活动商品回显主图接口性能优化-4.0经销商限时特价活动">【PC管理】活动商品回显主图接口性能优化-4.0经销商限时特价活动</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368849</td><td title="【PC管理】活动商品回显主图接口性能优化-3.0经销商返利方案">【PC管理】活动商品回显主图接口性能优化-3.0经销商返利方案</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368848</td><td title="【PC管理】活动商品回显主图接口性能优化-3.0经销商满金额减活动">【PC管理】活动商品回显主图接口性能优化-3.0经销商满金额减活动</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368847</td><td title="【PC管理】活动商品回显主图接口性能优化-3.0经销商组合套餐活动">【PC管理】活动商品回显主图接口性能优化-3.0经销商组合套餐活动</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368846</td><td title="【PC管理】活动商品回显主图接口性能优化-3.0经销商买赠活动">【PC管理】活动商品回显主图接口性能优化-3.0经销商买赠活动</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368845</td><td title="【PC管理】活动商品回显主图接口性能优化-3.0经销商满减活动">【PC管理】活动商品回显主图接口性能优化-3.0经销商满减活动</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368844</td><td title="【PC管理】活动商品回显主图接口性能优化-3.0经销商限时特价活动">【PC管理】活动商品回显主图接口性能优化-3.0经销商限时特价活动</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#43e97b15; border-left:4px solid #43e97b;">
+            <span class="assignee-name">艾思芹</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共30个</span>
+                <span class="stat-badge stat-wait">待处理30</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估164h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余164h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>364770</td><td title="【PC管理】工程两层订单-售后详情">【PC管理】工程两层订单-售后详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364769</td><td title="【PC用户】工程两层订单-售后详情">【PC用户】工程两层订单-售后详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364768</td><td title="【PC用户】工程两层订单-申请退款">【PC用户】工程两层订单-申请退款</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364759</td><td title="【PC管理】工程一层订单-售后详情">【PC管理】工程一层订单-售后详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364758</td><td title="【PC用户】工程一层订单-售后详情">【PC用户】工程一层订单-售后详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364757</td><td title="【PC用户】工程一层订单-申请退款">【PC用户】工程一层订单-申请退款</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364747</td><td title="【PC管理】零售两层订单-售后详情">【PC管理】零售两层订单-售后详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364746</td><td title="【PC用户】零售两层订单-售后详情">【PC用户】零售两层订单-售后详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364745</td><td title="【PC用户】零售两层订单-申请售后">【PC用户】零售两层订单-申请售后</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>364739</td><td title="【PC管理】零售一层订单-售后单详情">【PC管理】零售一层订单-售后单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>364738</td><td title="【PC用户】零售一层订单-申请售后">【PC用户】零售一层订单-申请售后</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>364737</td><td title="【PC用户】零售一层订单-售后单详情">【PC用户】零售一层订单-售后单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364730</td><td title="【PC用户】商用工程两层（工程大单）详情">【PC用户】商用工程两层（工程大单）详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364729</td><td title="【PC管理】商用工程两层（工程大单）详情">【PC管理】商用工程两层（工程大单）详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>364700</td><td title="【P管理用户】商用工程一层订单详情">【P管理用户】商用工程一层订单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364692</td><td title="【PC用户】零售两层（零售大单）专款专用详情">【PC用户】零售两层（零售大单）专款专用详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>364691</td><td title="【PC管理】零售两层（零售大单）专款专用详情">【PC管理】零售两层（零售大单）专款专用详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>364698</td><td title="【PC用户】商用工程一层订单详情">【PC用户】商用工程一层订单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-31</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371836</td><td title="【PC用户】修改预约发货时间-订单详情">【PC用户】修改预约发货时间-订单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371835</td><td title="【PC管理】销售标签-经销商售后单详情">【PC管理】销售标签-经销商售后单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371834</td><td title="【PC管理】销售标签-经销商订单详情">【PC管理】销售标签-经销商订单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371833</td><td title="【PC用户】销售标签-经销商售后单详情">【PC用户】销售标签-经销商售后单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371832</td><td title="【PC用户】销售标签-经销商订单详情">【PC用户】销售标签-经销商订单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371831</td><td title="【PC用户】销售标签-下单页">【PC用户】销售标签-下单页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371830</td><td title="【PC用户】销售标签-购物车">【PC用户】销售标签-购物车</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371812</td><td title="【H5管理】行业数据隔离-商用售后单详情">【H5管理】行业数据隔离-商用售后单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371811</td><td title="【H5管理】行业数据隔离-商用订单详情">【H5管理】行业数据隔离-商用订单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371810</td><td title="【PC管理】行业数据隔离-商用售后单详情">【PC管理】行业数据隔离-商用售后单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371809</td><td title="【PC管理】行业数据隔离-商用订单详情">【PC管理】行业数据隔离-商用订单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>368649</td><td title="【PC管理】UI走查优化15~23">【PC管理】UI走查优化15~23</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#f5576c15; border-left:4px solid #f5576c;">
+            <span class="assignee-name">田宇飞</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共27个</span>
+                <span class="stat-badge stat-wait">待处理23</span>
+                <span class="stat-badge stat-doing">进行中4</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估128h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余128h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>372866</td><td title="【PC用户】家用供应链金融零售下小单">【PC用户】家用供应链金融零售下小单</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>372849</td><td title="【PC用户】商用零售下小单">【PC用户】商用零售下小单</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>369109</td><td title="【PC用户】收银台-合并支付-已开通信用账户">【PC用户】收银台-合并支付-已开通信用账户</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>369108</td><td title="【PC用户】收银台-合并支付-未开通信用账户">【PC用户】收银台-合并支付-未开通信用账户</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>368058</td><td title="【H5管理】【SY14】  1、管理端-二次批价 审批页-设备清单-“权限区间”，针对非标商品绑定真实商品后，需要判断获取后台配置是否获取阶梯价，或写死1-9999999；">【H5管理】【SY14】  1、管理端-二次批价 审批页-设备清单-“权限区间”，针对非标商品绑定真实商品后，需要判断获取后台配置是否获取阶梯价，或写死1-9999999；</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368057</td><td title="【PC管理】【SY14】  1、管理端-二次批价 审批页-设备清单-“权限区间”，针对非标商品绑定真实商品后，需要判断获取后台配置是否获取阶梯价，或写死1-9999999；">【PC管理】【SY14】  1、管理端-二次批价 审批页-设备清单-“权限区间”，针对非标商品绑定真实商品后，需要判断获取后台配置是否获取阶梯价，或写死1-9999999；</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368055</td><td title="【PC管理】【SY12】  1、管理端-批价单列表，新增导出功能">【PC管理】【SY12】  1、管理端-批价单列表，新增导出功能</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371964</td><td title="【PC管理】大盘项目单列表，新增“机电特殊隔离”按钮权限逻辑">【PC管理】大盘项目单列表，新增“机电特殊隔离”按钮权限逻辑</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371963</td><td title="【PC管理】业务单列表，新增“机电特殊隔离”按钮权限逻辑">【PC管理】业务单列表，新增“机电特殊隔离”按钮权限逻辑</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371962</td><td title="【PC管理】工程单项目库列表，新增“机电特殊隔离”按钮权限逻辑">【PC管理】工程单项目库列表，新增“机电特殊隔离”按钮权限逻辑</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371837</td><td title="【PC用户】修改预约发货时间-下单页">【PC用户】修改预约发货时间-下单页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371625</td><td title="【H5】GC27 工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏">【H5】GC27 工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371624</td><td title="【H5】GC22 管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息  2、该功能，做成按钮权限处理">【H5】GC22 管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息  2、该功能，做成按钮权限处理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369980</td><td title="【PC管理】GC27 工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏">【PC管理】GC27 工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369978</td><td title="【PC管理】GC25 工程单-工程登录，审批通过且完结，若关联特批方案，则获取“关联工程单批价流程简化”，若“开启”则记录在工程单-“批价流程”【快照】作为后续使用">【PC管理】GC25 工程单-工程登录，审批通过且完结，若关联特批方案，则获取“关联工程单批价流程简化”，若“开启”则记录在工程单-“批价流程”【快照】作为后续使用</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369976</td><td title="【PC管理】GC22 管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息  2、该功能，做成按钮权限处理">【PC管理】GC22 管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息  2、该功能，做成按钮权限处理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369975</td><td title="【H5】GC20 管理端“待提货”工程单，新增功能“提货异常终止”">【H5】GC20 管理端“待提货”工程单，新增功能“提货异常终止”</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369974</td><td title="【PC管理】GC20 管理端“待提货”工程单，新增功能“提货异常终止”">【PC管理】GC20 管理端“待提货”工程单，新增功能“提货异常终止”</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>369961</td><td title="【PC管理】GD12 大盘-详情-新增“关联大客户工程单项目库”页签以及逻辑">【PC管理】GD12 大盘-详情-新增“关联大客户工程单项目库”页签以及逻辑</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369960</td><td title="【PC管理】GD11 大盘-详情-关联提货单，增加显示关联工程单的所有批价单">【PC管理】GD11 大盘-详情-关联提货单，增加显示关联工程单的所有批价单</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369879</td><td title="【H5】GD06 业务单-提货审批-安装地址限制">【H5】GD06 业务单-提货审批-安装地址限制</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369878</td><td title="【PC管理】GD06 业务单-提货审批-安装地址限制">【PC管理】GD06 业务单-提货审批-安装地址限制</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369877</td><td title="【PC用户】GD05 安装地址限制：仅允许填写被大盘授权的区域（包含省略被跨区和需被跨区），超出大盘区域经销商不可选择地址提交业务单">【PC用户】GD05 安装地址限制：仅允许填写被大盘授权的区域（包含省略被跨区和需被跨区），超出大盘区域经销商不可选择地址提交业务单</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369876</td><td title="【PC管理】GD05 安装地址限制：仅允许填写被大盘授权的区域（包含省略被跨区和需被跨区），超出大盘区域经销商不可选择地址提交业务单">【PC管理】GD05 安装地址限制：仅允许填写被大盘授权的区域（包含省略被跨区和需被跨区），超出大盘区域经销商不可选择地址提交业务单</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369874</td><td title="【PC用户】GD03 新建工程单">【PC用户】GD03 新建工程单</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>369873</td><td title="【PC管理】GD03 代客申请工程单">【PC管理】GD03 代客申请工程单</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>368651</td><td title="【PC用户】UI走查优化1">【PC用户】UI走查优化1</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#ffa72615; border-left:4px solid #ffa726;">
+            <span class="assignee-name">谢福邦</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共22个</span>
+                <span class="stat-badge stat-wait">待处理22</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估88h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余88h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>372320</td><td title="【H5】工程小单(两层订单)展示业务经理">【H5】工程小单(两层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372319</td><td title="【H5】工程大单(两层订单)展示业务经理">【H5】工程大单(两层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372318</td><td title="【H5】零售小单(两层订单，含供应链金融)展示业务经理">【H5】零售小单(两层订单，含供应链金融)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372317</td><td title="【H5】零售大单(两层订单，含供应链金融)展示业务经理">【H5】零售大单(两层订单，含供应链金融)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372316</td><td title="【H5】工程普通订单(一层订单)展示业务经理">【H5】工程普通订单(一层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372299</td><td title="【H5】零售普通订单(一层订单)展示业务经理">【H5】零售普通订单(一层订单)展示业务经理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372292</td><td title="【H5】工程普通订单退款详情页（一层订单）-工程单、批价单详情页跳转优化">【H5】工程普通订单退款详情页（一层订单）-工程单、批价单详情页跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372291</td><td title="【H5】工程普通订单退定金详情页（一层订单）-工程单、批价单详情页跳转优化">【H5】工程普通订单退定金详情页（一层订单）-工程单、批价单详情页跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372290</td><td title="【H5】工程小单退款详情页（尾款）-工程单、批价单详情页跳转优化">【H5】工程小单退款详情页（尾款）-工程单、批价单详情页跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372289</td><td title="【H5】工程大单退款详情页（定金）-工程单、批价单详情页跳转优化">【H5】工程大单退款详情页（定金）-工程单、批价单详情页跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372288</td><td title="【H5】普通工程订单详情页（一层订单）工程信息展示及跳转优化">【H5】普通工程订单详情页（一层订单）工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372284</td><td title="【H5】工程小单详情页-工程单、批价单详情页跳转优化">【H5】工程小单详情页-工程单、批价单详情页跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372283</td><td title="【H5】工程大单详情页-工程单、批价单详情页跳转优化">【H5】工程大单详情页-工程单、批价单详情页跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372282</td><td title="【H5】工程普通订单退款详情页（一层订单）工程信息展示">【H5】工程普通订单退款详情页（一层订单）工程信息展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372281</td><td title="【H5】工程普通订单退定金详情页（一层订单）工程信息展示">【H5】工程普通订单退定金详情页（一层订单）工程信息展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372280</td><td title="【H5】工程小单退款详情页（尾款）工程信息展示">【H5】工程小单退款详情页（尾款）工程信息展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372279</td><td title="【H5】工程大单退款详情页（定金）工程信息展示">【H5】工程大单退款详情页（定金）工程信息展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372278</td><td title="【H5】普通工程订单详情页工程信息展示及跳转优化">【H5】普通工程订单详情页工程信息展示及跳转优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372260</td><td title="【H5】工程小单详情页工程信息展示">【H5】工程小单详情页工程信息展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372259</td><td title="【H5】商用网批订单（普通工程订单）工程信息展示优化">【H5】商用网批订单（普通工程订单）工程信息展示优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372201</td><td title="【H5】工程大单详情页工程信息展示">【H5】工程大单详情页工程信息展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372193</td><td title="【H5】商用网批订单（工程大单）工程信息展示优化">【H5】商用网批订单（工程大单）工程信息展示优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#26c6da15; border-left:4px solid #26c6da;">
+            <span class="assignee-name">莫世有</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共18个</span>
+                <span class="stat-badge stat-wait">待处理18</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估122h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余122h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>364636</td><td title="【PC用户】资金账户详情-核算单位-4种订单退款弹窗新增核算单位逻辑和展示">【PC用户】资金账户详情-核算单位-4种订单退款弹窗新增核算单位逻辑和展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>12</td><td>0</td><td>12</td></tr>
+<tr><td>364635</td><td title="【PC用户】资金账户详情-核算单位-5种订单扣款弹窗新增核算单位逻辑和展示">【PC用户】资金账户详情-核算单位-5种订单扣款弹窗新增核算单位逻辑和展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>364632</td><td title="【PC管理】资金账户详情-核算单位-4种订单退款弹窗新增核算单位逻辑和展示">【PC管理】资金账户详情-核算单位-4种订单退款弹窗新增核算单位逻辑和展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>364631</td><td title="【PC管理】资金账户详情-核算单位-5种订单扣款弹窗新增核算单位逻辑和展示">【PC管理】资金账户详情-核算单位-5种订单扣款弹窗新增核算单位逻辑和展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td></td><td>16</td><td>0</td><td>16</td></tr>
+<tr><td>368060</td><td title="【H5管理】【SY19】  1、工程单-非/省内/省外 审批页，“项目状态”若是已签单时，合同客户默认按照提交的数据，不需要再次工商校验；">【H5管理】【SY19】  1、工程单-非/省内/省外 审批页，“项目状态”若是已签单时，合同客户默认按照提交的数据，不需要再次工商校验；</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368059</td><td title="【PC管理】【SY19】  1、工程单-非/省内/省外 审批页，“项目状态”若是已签单时，合同客户默认按照提交的数据，不需要再次工商校验；">【PC管理】【SY19】  1、工程单-非/省内/省外 审批页，“项目状态”若是已签单时，合同客户默认按照提交的数据，不需要再次工商校验；</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>368056</td><td title="【PC管理】【SY13】  1、管理端-工程参数配置-工程参数配置，新增“非标绑定商品获取阶梯价”的控制按钮；">【PC管理】【SY13】  1、管理端-工程参数配置-工程参数配置，新增“非标绑定商品获取阶梯价”的控制按钮；</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368054</td><td title="【PC管理】【SY11】  1、管理端-项目单列表，新增导出功能">【PC管理】【SY11】  1、管理端-项目单列表，新增导出功能</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369979</td><td title="【PC管理】GC26 工程单-一次/二次批价，审批节点指定到固定审批环节处理">【PC管理】GC26 工程单-一次/二次批价，审批节点指定到固定审批环节处理</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369977</td><td title="【PC管理】GC24 工程特批方案 销售单tab-基本信息，新增字段“关联工程单批价流程简化”：关闭（默认）、开启">【PC管理】GC24 工程特批方案 销售单tab-基本信息，新增字段“关联工程单批价流程简化”：关闭（默认）、开启</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369959</td><td title="【PC用户】GD08 业务单关联的工程单，也关联大盘，则详情页-基本信息">【PC用户】GD08 业务单关联的工程单，也关联大盘，则详情页-基本信息</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369958</td><td title="【PC管理】GD08 业务单关联的工程单，也关联大盘，则详情页-基本信息">【PC管理】GD08 业务单关联的工程单，也关联大盘，则详情页-基本信息</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369957</td><td title="【PC用户】GD07 工程单若关联大盘，则详情页-基本信息">【PC用户】GD07 工程单若关联大盘，则详情页-基本信息</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369956</td><td title="【PC管理】GD07 工程单若关联大盘，则详情页-基本信息">【PC管理】GD07 工程单若关联大盘，则详情页-基本信息</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369875</td><td title="【PC管理】GD04 根据是否需要被跨区审核地址，如涉及大盘需被跨区，需要提醒业务：当前安装地址属于大盘【需被跨区审核区域】/【省略被跨区审核区域】">【PC管理】GD04 根据是否需要被跨区审核地址，如涉及大盘需被跨区，需要提醒业务：当前安装地址属于大盘【需被跨区审核区域】/【省略被跨区审核区域】</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369872</td><td title="【PC管理】GD02 新建-授权履约销司页面调整">【PC管理】GD02 新建-授权履约销司页面调整</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>369871</td><td title="【PC管理】GD01 大盘初审（销司反馈意见）页面调整">【PC管理】GD01 大盘初审（销司反馈意见）页面调整</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>368650</td><td title="【PC管理】UI走查优化9~14">【PC管理】UI走查优化9~14</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#ab47bc15; border-left:4px solid #ab47bc;">
+            <span class="assignee-name">王子尘</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共6个</span>
+                <span class="stat-badge stat-wait">待处理1</span>
+                <span class="stat-badge stat-doing">进行中5</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估40h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余40h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>371295</td><td title="【PC管理】销司现汇账号管理入正记录">【PC管理】销司现汇账号管理入正记录</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371294</td><td title="【PC管理】销司现汇账号管理列表">【PC管理】销司现汇账号管理列表</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>371669</td><td title="【PC管理】信用额度设置支持编辑额度生效日期">【PC管理】信用额度设置支持编辑额度生效日期</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>369420</td><td title="【PC管理】违规跨区列表以及审核列表的举报结果调整">【PC管理】违规跨区列表以及审核列表的举报结果调整</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>368647</td><td title="【PC管理】UI走查优化">【PC管理】UI走查优化</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>371686</td><td title="【PC管理】商用预约自提配送规则配置">【PC管理】商用预约自提配送规则配置</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>前端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+<div class="footer">禅道项目管理系统 · 自动生成于 2026-12-18</div>
+<script>
+new Chart(document.getElementById('barChart'),{type:'bar',data:{labels:["\u674e\u7ea2\u71d5", "\u674e\u6f2b\u5609", "\u8303\u6587\u7389", "\u827e\u601d\u82b9", "\u7530\u5b87\u98de", "\u8c22\u798f\u90a6", "\u83ab\u4e16\u6709", "\u738b\u5b50\u5c18"],datasets:[{label:'未完成任务数',data:[45, 38, 35, 30, 27, 22, 18, 6],backgroundColor:["#667eea", "#f093fb", "#4facfe", "#43e97b", "#f5576c", "#ffa726", "#26c6da", "#ab47bc"],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+new Chart(document.getElementById('statusPie'),{type:'pie',data:{labels:["\u5f85\u5904\u7406", "\u8fdb\u884c\u4e2d"],datasets:[{data:[203, 18],backgroundColor:["#f5576c", "#43e97b"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+new Chart(document.getElementById('priPie'),{type:'pie',data:{labels:["3-\u4e2d"],datasets:[{data:[221],backgroundColor:["#4facfe"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+</script>
+</body>
+</html>
