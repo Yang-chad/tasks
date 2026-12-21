@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>延期任务统计报告 — 2026-12-21</title>
+<script src="../assets/chart.umd.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; background: #f0f2f5; color: #333; padding: 20px; }
+.header { text-align: center; padding: 20px 0; }
+.header h1 { font-size: 24px; color: #c62828; }
+.header p { color: #888; margin-top: 4px; }
+.cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.card { flex: 1; min-width: 120px; background: #fff; border-radius: 10px; padding: 16px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.card .num { font-size: 28px; font-weight: 700; }
+.card .label { font-size: 12px; color: #888; margin-top: 4px; }
+.card-total .num { color: #ef4444; }
+.card-wait .num { color: #f5576c; }
+.card-doing .num { color: #43e97b; }
+.card-overdue .num { color: #ffa726; }
+.card-people .num { color: #4facfe; }
+.charts { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.chart-box { flex: 1; min-width: 320px; background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.chart-box h3 { font-size: 14px; color: #555; margin-bottom: 10px; text-align: center; }
+.chart-container { position: relative; height: 300px; }
+.chart-container canvas { max-height: 300px; }
+details { background: #fff; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; }
+summary { padding: 12px 16px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; user-select: none; overflow-x: auto; }
+summary::-webkit-details-marker { display: none; }
+.assignee-name { font-size: 15px; }
+.assignee-stats { display: flex; gap: 6px; flex-wrap: nowrap; margin-left: auto; flex-shrink: 0; }
+.stat-badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #eee; color: #555; font-weight: normal; }
+.stat-wait { background: #fde8e8; color: #c62828; }
+.stat-doing { background: #e8f5e9; color: #2e7d32; }
+.stat-overdue { background: #fff3e0; color: #e65100; }
+.stat-h { background: #e3f2fd; color: #1565c0; }
+.table-wrapper { overflow-x: auto; padding: 0 16px 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { background: #f5f6f8; padding: 8px 6px; text-align: left; font-weight: 600; white-space: nowrap; position: sticky; top: 0; }
+td { padding: 6px; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
+tr:hover { background: #fafbfc; }
+.badge-wait { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #fde8e8; color: #c62828; }
+.badge-doing { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #e8f5e9; color: #2e7d32; }
+tr.row-overdue { background: #fff5f5 !important; }
+tr.row-overdue td:first-child { border-left: 3px solid #ef4444; }
+tr.row-overdue:hover { background: #fee2e2 !important; }
+.back-link { text-align: center; margin-bottom: 16px; }
+.back-link a { color: #667eea; text-decoration: none; font-size: 13px; padding: 6px 16px; border-radius: 16px; background: #e8ecf4; border: 1px solid #d0d5e0; display: inline-block; transition: background 0.2s; }
+.back-link a:hover { background: #d0d5e0; }
+.footer { text-align: center; color: #aaa; font-size: 12px; padding: 20px; }
+</style>
+</head>
+<body>
+<div class="back-link"><a href="index.html">← 返回报告中心</a></div>
+<div class="header"><h1>🚨 延期任务统计报告</h1>
+<p>数据截止：2026-12-21 | 全平台延期任务追踪 | 共 80 个延期任务 | 网批2.0: 80</p></div>
+<div class="cards">
+<div class="card card-total"><div class="num">80</div><div class="label">延期任务总数</div></div>
+<div class="card card-wait"><div class="num">63</div><div class="label">待处理</div></div>
+<div class="card card-doing"><div class="num">16</div><div class="label">进行中</div></div>
+<div class="card card-overdue"><div class="num">80</div><div class="label">延期</div></div>
+<div class="card card-people"><div class="num">11</div><div class="label">涉及人员</div></div>
+</div>
+<div class="charts">
+<div class="chart-box"><h3>延期任务按人员分布</h3><div class="chart-container"><canvas id="barChart"></canvas></div></div>
+<div class="chart-box"><h3>任务状态分布</h3><div class="chart-container"><canvas id="statusPie"></canvas></div></div>
+<div class="chart-box"><h3>优先级分布</h3><div class="chart-container"><canvas id="priPie"></canvas></div></div>
+</div>
+<div class="details">
+<h3 style="margin-bottom:10px;">按负责人明细（点击展开）</h3>
+    <details open>
+        <summary style="background:#667eea15; border-left:4px solid #667eea;">
+            <span class="assignee-name">蒋志军</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共30个</span>
+                <span class="stat-badge stat-wait">待处理28</span>
+                <span class="stat-badge stat-doing">进行中2</span>
+                <span class="stat-badge stat-overdue">最长2天</span>
+                <span class="stat-badge stat-h">预估292h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余292h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>363414</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】货款账户可用余额、货款账户冻结金额、返利账户可用余额、返利账户冻结金额、额度账户余额、工程保证金总额、市场保证金总额、信用账户可用额额、可用贷款余额、可用解押余额算法重铸">【后端】货款账户可用余额、货款账户冻结金额、返利账户可用余额、返利账户冻结金额、额度账户余额、工程保证金总额、市场保证金总额、信用账户可用额额、可用贷款余额、可用解押余额算法重铸</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td style="color:#ef4444;font-weight:700;">2天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>361698</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】财务模块提供资金账户功能查看和状态同步能力">【后端】财务模块提供资金账户功能查看和状态同步能力</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td style="color:#ef4444;font-weight:700;">2天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>361680</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧-存量商家账户补开与执行进度跟踪、开通新账号、停用启用同步">【后端】管理侧-存量商家账户补开与执行进度跟踪、开通新账号、停用启用同步</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td style="color:#ef4444;font-weight:700;">2天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>361679</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧-开户数量统计、商家账户级联停用、关联方案查询和存量账户补开">【后端】管理侧-开户数量统计、商家账户级联停用、关联方案查询和存量账户补开</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-19</td><td style="color:#ef4444;font-weight:700;">2天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364458</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】仓储费-资金账户流水明细生成">【后端】仓储费-资金账户流水明细生成</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364457</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】仓储费-资金账户扣款">【后端】仓储费-资金账户扣款</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>16</td><td>0</td><td>16</td></tr>
+<tr class="row-overdue"><td>364321</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】工程分批发货(小单)-收银台(尾款支付)-已开通信用账户(资金变动及流水变动)">【后端】工程分批发货(小单)-收银台(尾款支付)-已开通信用账户(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364319</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】工程分批发货(小单)-收银台(尾款支付)-未开通信用账户(资金变动及流水变动)">【后端】工程分批发货(小单)-收银台(尾款支付)-未开通信用账户(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364213</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】普通工程返利订单付尾款确认(信用账户)(资金变动及流水变动)">【后端】普通工程返利订单付尾款确认(信用账户)(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364212</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】普通工程返利订单付尾款确认(资金变动及流水变动)">【后端】普通工程返利订单付尾款确认(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364203</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】收银台(定金支付)(资金变动及流水变动)">【后端】收银台(定金支付)(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364202</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】收银台(单订单)-未开通信用账户(资金变动及流水变动)">【后端】收银台(单订单)-未开通信用账户(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364201</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】收银台(单订单)-已开通信用账户(资金变动及流水变动)">【后端】收银台(单订单)-已开通信用账户(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364198</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】工程下订单(两层订单)-普通、返利(资金变动及流水变动)">【后端】工程下订单(两层订单)-普通、返利(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>16</td><td>0</td><td>16</td></tr>
+<tr class="row-overdue"><td>364195</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】工程下订单(一层订单)-普通、返利(资金变动及流水变动)">【后端】工程下订单(一层订单)-普通、返利(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>16</td><td>0</td><td>16</td></tr>
+<tr class="row-overdue"><td>364183</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】零售大单下单页(二层订单)-组合套餐(资金变动及流水变动)">【后端】零售大单下单页(二层订单)-组合套餐(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364170</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】零售下单页（一层订单）-普通、活动返利(资金变动及流水变动)">【后端】零售下单页（一层订单）-普通、活动返利(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364169</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】零售下单页（一层订单）-返利组合套餐(资金变动及流水变动)">【后端】零售下单页（一层订单）-返利组合套餐(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364135</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】零售大单下单页(二层订单)-普通、活动商品(收银台及下单支付)">【后端】零售大单下单页(二层订单)-普通、活动商品(收银台及下单支付)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364134</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】零售大单下单页(二层订单)-返利组合套餐(资金变动及流水变动)">【后端】零售大单下单页(二层订单)-返利组合套餐(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364133</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】零售大单下单页(二层订单)-普通、活动返利(资金变动及流水变动)">【后端】零售大单下单页(二层订单)-普通、活动返利(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364132</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】零售下单页（一层订单）-组合套餐(资金变动及流水变动)">【后端】零售下单页（一层订单）-组合套餐(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>364131</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】零售下单页（一层订单）-普通、活动商品(资金变动及流水变动)">【后端】零售下单页（一层订单）-普通、活动商品(资金变动及流水变动)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>362526</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】货款充值（FMS信用账户溢出）增加核算单位信息-提供核算单位入账接口">【后端】货款充值（FMS信用账户溢出）增加核算单位信息-提供核算单位入账接口</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>16</td><td>0</td><td>16</td></tr>
+<tr class="row-overdue"><td>360694</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】经销商资金账户（用户侧PC+APP）-核算单位流水列表">【后端】经销商资金账户（用户侧PC+APP）-核算单位流水列表</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>360693</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】经销商资金账户（用户侧PC+APP）-核算单位资金统计">【后端】经销商资金账户（用户侧PC+APP）-核算单位资金统计</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>360692</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】经销商资金账户（用户侧PC+APP）-专款专用账户总览">【后端】经销商资金账户（用户侧PC+APP）-专款专用账户总览</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>360690</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】经销商资金账户（管理侧）-核算单位资金统计">【后端】经销商资金账户（管理侧）-核算单位资金统计</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>12</td><td>0</td><td>12</td></tr>
+<tr class="row-overdue"><td>360688</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】返利填报单据-提供核算单位资金变动(出入账)">【后端】返利填报单据-提供核算单位资金变动(出入账)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>16</td><td>0</td><td>16</td></tr>
+<tr class="row-overdue"><td>360687</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】市场保证金单据-提供核算单位资金变动(出入账)">【后端】市场保证金单据-提供核算单位资金变动(出入账)</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>16</td><td>0</td><td>16</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#f093fb15; border-left:4px solid #f093fb;">
+            <span class="assignee-name">徐琦</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共21个</span>
+                <span class="stat-badge stat-wait">待处理16</span>
+                <span class="stat-badge stat-doing">进行中5</span>
+                <span class="stat-badge stat-overdue">最长1天</span>
+                <span class="stat-badge stat-h">预估74h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余74h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>363536</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理测-流水-结算单--订单逆向，多退少补详情展示结算信息">【后端】管理测-流水-结算单--订单逆向，多退少补详情展示结算信息</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363480</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧--尾款工程一层订单申请定金单退款单审批通过结算单维度退款">【后端】管理侧--尾款工程一层订单申请定金单退款单审批通过结算单维度退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>4</td><td>0</td><td>4</td></tr>
+<tr class="row-overdue"><td>363479</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧--工程一层订单申请定金单退款单审批-结算单维度退款">【后端】管理侧--工程一层订单申请定金单退款单审批-结算单维度退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>4</td><td>0</td><td>4</td></tr>
+<tr class="row-overdue"><td>363478</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧--尾款工程一层订单申请定金单退款单详情">【后端】管理侧--尾款工程一层订单申请定金单退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>4</td><td>0</td><td>4</td></tr>
+<tr class="row-overdue"><td>363477</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--尾款一层工程订单申请退款单--申请退款有返利，有信用">【后端】用户侧--尾款一层工程订单申请退款单--申请退款有返利，有信用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363476</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--尾款一层工程订单申请退款单--申请退款有返利，无信用">【后端】用户侧--尾款一层工程订单申请退款单--申请退款有返利，无信用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363475</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--尾款一层工程订单申请退款单--申请退款无返利，无信用">【后端】用户侧--尾款一层工程订单申请退款单--申请退款无返利，无信用</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363473</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--工程一层订单申请定金单退款单详情">【后端】用户侧--工程一层订单申请定金单退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>2</td><td>0</td><td>2</td></tr>
+<tr class="row-overdue"><td>363472</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--工程一层订单申请定金单退款">【后端】用户侧--工程一层订单申请定金单退款</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363446</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧--工程大单专款专用退款单审批通过退款结算单金额">【后端】管理侧--工程大单专款专用退款单审批通过退款结算单金额</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>4</td><td>0</td><td>4</td></tr>
+<tr class="row-overdue"><td>363445</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧--工程小单专款专用退款单详情">【后端】管理侧--工程小单专款专用退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363444</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--工程小单专款专用退款单详情（返利和无返利）">【后端】用户侧--工程小单专款专用退款单详情（返利和无返利）</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363443</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--工程小单专款专用申请退款（无返利）">【后端】用户侧--工程小单专款专用申请退款（无返利）</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363442</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--工程小单专款专用退款单详情">【后端】用户侧--工程小单专款专用退款单详情</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363441</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--工程小单专款专用申请退款（带返利）">【后端】用户侧--工程小单专款专用申请退款（带返利）</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363440</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧--工程大单专款专用退款单审批通过退款结算单金额">【后端】管理侧--工程大单专款专用退款单审批通过退款结算单金额</td><td><span class="badge-wait">待处理</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>363439</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧--工程大单专款专用退款单详情">【后端】管理侧--工程大单专款专用退款单详情</td><td><span class="badge-wait">进行中</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363438</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--工程大单专款专用退款单详情">【后端】用户侧--工程大单专款专用退款单详情</td><td><span class="badge-wait">进行中</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>4</td><td>0</td><td>4</td></tr>
+<tr class="row-overdue"><td>363437</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】用户侧--工程大单专款专用申请退款">【后端】用户侧--工程大单专款专用申请退款</td><td><span class="badge-wait">进行中</span></td><td>2-高</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>3</td><td>0</td><td>3</td></tr>
+<tr class="row-overdue"><td>363402</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧--零售一层订单申请售后单审批通过--退款专款专用">【后端】管理侧--零售一层订单申请售后单审批通过--退款专款专用</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>4</td><td>0</td><td>4</td></tr>
+<tr class="row-overdue"><td>363401</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】管理侧--零售一层订单申请售后单详情专款专用">【后端】管理侧--零售一层订单申请售后单详情专款专用</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>4</td><td>0</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#4facfe15; border-left:4px solid #4facfe;">
+            <span class="assignee-name">张春杰</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共10个</span>
+                <span class="stat-badge stat-wait">待处理7</span>
+                <span class="stat-badge stat-doing">进行中3</span>
+                <span class="stat-badge stat-overdue">最长1天</span>
+                <span class="stat-badge stat-h">预估94h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余94h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>363061</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-工程一层订单">【iOS】商用专款专用-工程一层订单</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>363060</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-工程一层订单">【iOS】商用专款专用-工程一层订单</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>363055</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-零售小单（收银台）">【iOS】商用专款专用-零售小单（收银台）</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>363054</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-零售小单">【iOS】商用专款专用-零售小单</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>363053</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-零售大单（收银台）">【iOS】商用专款专用-零售大单（收银台）</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>363052</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-零售大单">【iOS】商用专款专用-零售大单</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>363050</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-零售一层订单（收银台）">【iOS】商用专款专用-零售一层订单（收银台）</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>363048</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-零售一层订单下单">【iOS】商用专款专用-零售一层订单下单</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>361895</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="[ios] 管理端，工程批价审批-查看页，增加“核算单位”展示SY10-1">[ios] 管理端，工程批价审批-查看页，增加“核算单位”展示SY10-1</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>mobile_dev</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>15</td><td>0</td><td>15</td></tr>
+<tr class="row-overdue"><td>361894</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="[ios] 管理端，工程批价审批-审批页，增加“核算单位”展示SY10">[ios] 管理端，工程批价审批-审批页，增加“核算单位”展示SY10</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>mobile_dev</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>15</td><td>0</td><td>15</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#43e97b15; border-left:4px solid #43e97b;">
+            <span class="assignee-name">吴炜欣</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共5个</span>
+                <span class="stat-badge stat-wait">待处理5</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">最长1天</span>
+                <span class="stat-badge stat-h">预估36h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余36h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>372865</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】账户资金流水查看账户仓储费扣款明细">【iOS】账户资金流水查看账户仓储费扣款明细</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>6</td><td>0</td><td>6</td></tr>
+<tr class="row-overdue"><td>365192</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS-用户侧】商用专款专用-零售小单申请取消发货">【iOS-用户侧】商用专款专用-零售小单申请取消发货</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>6</td><td>0</td><td>6</td></tr>
+<tr class="row-overdue"><td>363089</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-工程二层 申请退款">【iOS】商用专款专用-工程二层 申请退款</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>363082</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-工程一层申请退款">【iOS】商用专款专用-工程一层申请退款</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>363079</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【iOS】商用专款专用-零售大单申请退款">【iOS】商用专款专用-零售大单申请退款</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>a_dev6_mobile</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#f5576c15; border-left:4px solid #f5576c;">
+            <span class="assignee-name">李漫嘉</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共5个</span>
+                <span class="stat-badge stat-wait">待处理0</span>
+                <span class="stat-badge stat-doing">进行中5</span>
+                <span class="stat-badge stat-overdue">最长1天</span>
+                <span class="stat-badge stat-h">预估40h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余40h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>365414</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="PC管理】账户资金经销商账户贷款账户明细专款专用订单关联类型">PC管理】账户资金经销商账户贷款账户明细专款专用订单关联类型</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>a_dev2_front</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>365413</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【PC用户】账户设置-我的账户-核算单位的关联订单仓储费扣款明细">【PC用户】账户设置-我的账户-核算单位的关联订单仓储费扣款明细</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>a_dev2_front</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>365412</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【PC用户】账户设置-我的账户-核算单位的关联订单仓储费扣款汇总计算">【PC用户】账户设置-我的账户-核算单位的关联订单仓储费扣款汇总计算</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>a_dev2_front</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>365411</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【PC用户】经销商下单页面自提订单记录专款专用和核算单位">【PC用户】经销商下单页面自提订单记录专款专用和核算单位</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>a_dev2_front</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="row-overdue"><td>365410</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【PC管理】账户资金经销商账户查看账户仓储费扣款明细">【PC管理】账户资金经销商账户查看账户仓储费扣款明细</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>a_dev2_front</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#ffa72615; border-left:4px solid #ffa726;">
+            <span class="assignee-name">钟爽</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共3个</span>
+                <span class="stat-badge stat-wait">待处理3</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">最长4天</span>
+                <span class="stat-badge stat-h">预估65h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余65h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>368467</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【UI设计】商用专款专用-订单部分-APP">【UI设计】商用专款专用-订单部分-APP</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>ad1_UI_des</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-17</td><td style="color:#ef4444;font-weight:700;">4天</td><td>20</td><td>0</td><td>20</td></tr>
+<tr class="row-overdue"><td>368614</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【UI走查】  2026 年11 月设计走查">【UI走查】  2026 年11 月设计走查</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>ad2_UI_check</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2026-12-18</td><td style="color:#ef4444;font-weight:700;">3天</td><td>20</td><td>0</td><td>20</td></tr>
+<tr class="row-overdue"><td>368468</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【UI设计】商用专款专用-订单部分-管理端">【UI设计】商用专款专用-订单部分-管理端</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>ad1_UI_des</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-18</td><td style="color:#ef4444;font-weight:700;">3天</td><td>25</td><td>0</td><td>25</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#26c6da15; border-left:4px solid #26c6da;">
+            <span class="assignee-name">李学鹍</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共2个</span>
+                <span class="stat-badge stat-wait">待处理2</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">最长1天</span>
+                <span class="stat-badge stat-h">预估12h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余12h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>371102</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【测试】商用修改订单接入OMS新接口">【测试】商用修改订单接入OMS新接口</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>ae2_test</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>10</td><td>0</td><td>10</td></tr>
+<tr class="row-overdue"><td>371101</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【测试设计】商用修改订单接入OMS新接口">【测试设计】商用修改订单接入OMS新接口</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>ae1_test_des</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>2</td><td>0</td><td>2</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#ab47bc15; border-left:4px solid #ab47bc;">
+            <span class="assignee-name">林爱冰</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共1个</span>
+                <span class="stat-badge stat-wait">待处理1</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">最长3天</span>
+                <span class="stat-badge stat-h">预估20h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余20h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>368616</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【UI走查】  2026 年11 月设计走查">【UI走查】  2026 年11 月设计走查</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>ad2_UI_check</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2026-12-18</td><td style="color:#ef4444;font-weight:700;">3天</td><td>20</td><td>0</td><td>20</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#ef535015; border-left:4px solid #ef5350;">
+            <span class="assignee-name">梁庆芬</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共1个</span>
+                <span class="stat-badge stat-wait">待处理1</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">最长1天</span>
+                <span class="stat-badge stat-h">预估8h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余8h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>372848</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【产品】家用商用分批发货自提小单保存仓储费方案规则">【产品】家用商用分批发货自提小单保存仓储费方案规则</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>ab2_request_des</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#66bb6a15; border-left:4px solid #66bb6a;">
+            <span class="assignee-name">李兆杰</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共1个</span>
+                <span class="stat-badge stat-wait">待处理0</span>
+                <span class="stat-badge stat-doing">进行中1</span>
+                <span class="stat-badge stat-overdue">最长1天</span>
+                <span class="stat-badge stat-h">预估25h</span>
+                <span class="stat-badge stat-h">消耗12h</span>
+                <span class="stat-badge stat-h">剩余12h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>370182</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【总任务】商用修改订单接入OMS新接口">【总任务】商用修改订单接入OMS新接口</td><td><span class="badge-wait">进行中</span></td><td>3-中</td><td>affair</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>25</td><td>12</td><td>12</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#ff704315; border-left:4px solid #ff7043;">
+            <span class="assignee-name">许峻嘉</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共1个</span>
+                <span class="stat-badge stat-wait">待处理0</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">最长1天</span>
+                <span class="stat-badge stat-h">预估2h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余2h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>所属迭代</th><th>截止日期</th><th>超期天数</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-overdue"><td>360667</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="【后端】账户资金调拨-审批流生产环境画图">【后端】账户资金调拨-审批流生产环境画图</td><td><span class="badge-wait">已变更</span></td><td>3-中</td><td>a_dev4_control</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>2026-12-20</td><td style="color:#ef4444;font-weight:700;">1天</td><td>2</td><td>0</td><td>2</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+<script>
+new Chart(document.getElementById('barChart'),{type:'bar',data:{labels:["\u848b\u5fd7\u519b", "\u5f90\u7426", "\u5f20\u6625\u6770", "\u5434\u709c\u6b23", "\u674e\u6f2b\u5609", "\u949f\u723d", "\u674e\u5b66\u9e4d", "\u6797\u7231\u51b0", "\u6881\u5e86\u82ac", "\u674e\u5146\u6770", "\u8bb8\u5cfb\u5609"],datasets:[{label:'延期任务数',data:[30, 21, 10, 5, 5, 3, 2, 1, 1, 1, 1],backgroundColor:["#667eea80", "#f093fb80", "#4facfe80", "#43e97b80", "#f5576c80", "#ffa72680", "#26c6da80", "#ab47bc80", "#ef535080", "#66bb6a80", "#ff704380"],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+new Chart(document.getElementById('statusPie'),{type:'pie',data:{labels:["\u5f85\u5904\u7406", "\u8fdb\u884c\u4e2d"],datasets:[{data:[63, 16],backgroundColor:["#f5576c", "#43e97b"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+new Chart(document.getElementById('priPie'),{type:'pie',data:{labels:["2-\u9ad8", "3-\u4e2d"],datasets:[{data:[19, 61],backgroundColor:["#ef4444", "#f5576c"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+</script>
+</body>
+</html>
