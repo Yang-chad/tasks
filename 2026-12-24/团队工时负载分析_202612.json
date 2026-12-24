@@ -7,7 +7,7 @@
     "total_members": 51,
     "total_overdue": 0,
     "reference_hours": 184,
-    "report_time": "2026-12-24 16:11:58",
+    "report_time": "2026-12-24 16:18:15",
     "month": "2026年12月"
   },
   "members": [
@@ -322,22 +322,40 @@
       ],
       "resolved_bugs": [
         {
-          "id": 347616,
-          "title": "【QA-PC-用户侧-一件代发订单】同一个订单号，不同订单行号，下单/支付时间不一致，可以生成订单",
+          "id": 350140,
+          "title": "【QA-安卓-管理侧-零售发货单】分批提货的情况下，小单的非标商品没有置灰",
           "severity": 3,
           "pri": 3,
           "status": "closed",
-          "platform": "分销",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 350035,
+          "title": "【QA-PC-管理侧-商用改总部履约第三版】一层订单接完单后，进详情修改总部履约，提交时，提示,SKU已排车发货，不能修",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
           "openedBy": "匡军"
         },
         {
-          "id": 347514,
-          "title": "【QA-PC-用户侧-一件代发订单】三方单号相同，店铺不同，可以生成订单",
+          "id": 349714,
+          "title": "【QA-安卓-管理侧-零售发货单】普通工程订单多商品行，选择提交查看，提示没有指定发货仓。",
           "severity": 3,
           "pri": 3,
           "status": "closed",
-          "platform": "分销",
-          "openedBy": "匡军"
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 349590,
+          "title": "【QA-PC-管理侧-中间层冻结采购单】中间层冻结采购单列表页签数量与实际查询的数量不一致",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
         },
         {
           "id": 352362,
@@ -439,40 +457,22 @@
           "openedBy": "伍镓烨"
         },
         {
-          "id": 350140,
-          "title": "【QA-安卓-管理侧-零售发货单】分批提货的情况下，小单的非标商品没有置灰",
+          "id": 347616,
+          "title": "【QA-PC-用户侧-一件代发订单】同一个订单号，不同订单行号，下单/支付时间不一致，可以生成订单",
           "severity": 3,
           "pri": 3,
           "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 350035,
-          "title": "【QA-PC-管理侧-商用改总部履约第三版】一层订单接完单后，进详情修改总部履约，提交时，提示,SKU已排车发货，不能修",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
+          "platform": "分销",
           "openedBy": "匡军"
         },
         {
-          "id": 349714,
-          "title": "【QA-安卓-管理侧-零售发货单】普通工程订单多商品行，选择提交查看，提示没有指定发货仓。",
+          "id": 347514,
+          "title": "【QA-PC-用户侧-一件代发订单】三方单号相同，店铺不同，可以生成订单",
           "severity": 3,
           "pri": 3,
           "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 349590,
-          "title": "【QA-PC-管理侧-中间层冻结采购单】中间层冻结采购单列表页签数量与实际查询的数量不一致",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "刘孝亮"
+          "platform": "分销",
+          "openedBy": "匡军"
         }
       ],
       "active_bugs": [
@@ -1499,6 +1499,24 @@
       ],
       "resolved_bugs": [
         {
+          "id": 350001,
+          "title": "【QA-PC-管理侧-经营信息变更】申请变更经营信息，重新提交界面，添加新的业务线，业务线经营区域没有自动加载勾选",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 349378,
+          "title": "【QA-PC-管理侧-客户管理】 编辑经销商资料，业务线授权区域地址选择部分会遮挡",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
           "id": 352094,
           "title": "【QA-PC-用户侧-专款专用调拨】关联调拨单的弹窗中，字段与需求不符",
           "severity": 3,
@@ -1524,24 +1542,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "罗有文"
-        },
-        {
-          "id": 350001,
-          "title": "【QA-PC-管理侧-经营信息变更】申请变更经营信息，重新提交界面，添加新的业务线，业务线经营区域没有自动加载勾选",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 349378,
-          "title": "【QA-PC-管理侧-客户管理】 编辑经销商资料，业务线授权区域地址选择部分会遮挡",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
         }
       ],
       "active_bugs": []
@@ -1992,6 +1992,105 @@
           "openedBy": "刘孝亮"
         },
         {
+          "id": 350037,
+          "title": "【QA-安卓-管理侧-经营信息变更】申请变更经营信息，底部业务线经营区域，没有自动勾选加载",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 349886,
+          "title": "【QA-安卓-管理侧-商用工程管理】代客申请项目单，选择业务线后没有显示经营区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349804,
+          "title": "【QA-安卓-管理侧-客户管理】 经销商资料查看页，业务线经营区域为空时，栏位不显示",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349796,
+          "title": "【QA-安卓-管理侧-商用工程管理】代客申请批价单，选择业务线弹窗业务类型显示错误",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349775,
+          "title": "【QA-安卓-管理侧-商用工程管理】项目单审批/查看详情页，项目预计设备金额显示多位小数",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349716,
+          "title": "【QA-安卓-管理侧-经营信息变更】申请变更经营信息，入驻资料审核，客户库编辑查看，等三个页面的三级地址选择，没有加载三",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 349644,
+          "title": "【QA-安卓-管理侧-商用工程】 项目单详情页，商品显示的不是型号",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349514,
+          "title": "【QA-安卓-管理侧-资料审核】 经销商入驻，申请后，在管理侧审核查看，点击业务线经营区域，提示：暂无可选经营区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 349470,
+          "title": "【QA-安卓-管理侧-资料审核】家用销司的经销商资料审核也显示了业务线经营区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李成斌"
+        },
+        {
+          "id": 349448,
+          "title": "【QA-安卓-管理侧-客户管理】 家用经销商，查看经销商页，会显示业务线授权区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349359,
+          "title": "【QA-安卓-管理侧-客户管理】 查看经销商资料，业务线授权区域不显示",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
           "id": 352309,
           "title": "【QA-安卓-用户侧-专款专用】账户余额不足时，在支付界面未显示余额不足标识",
           "severity": 3,
@@ -2242,105 +2341,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "刘孝亮"
-        },
-        {
-          "id": 350037,
-          "title": "【QA-安卓-管理侧-经营信息变更】申请变更经营信息，底部业务线经营区域，没有自动勾选加载",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 349886,
-          "title": "【QA-安卓-管理侧-商用工程管理】代客申请项目单，选择业务线后没有显示经营区域",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349804,
-          "title": "【QA-安卓-管理侧-客户管理】 经销商资料查看页，业务线经营区域为空时，栏位不显示",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349796,
-          "title": "【QA-安卓-管理侧-商用工程管理】代客申请批价单，选择业务线弹窗业务类型显示错误",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349775,
-          "title": "【QA-安卓-管理侧-商用工程管理】项目单审批/查看详情页，项目预计设备金额显示多位小数",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349716,
-          "title": "【QA-安卓-管理侧-经营信息变更】申请变更经营信息，入驻资料审核，客户库编辑查看，等三个页面的三级地址选择，没有加载三",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 349644,
-          "title": "【QA-安卓-管理侧-商用工程】 项目单详情页，商品显示的不是型号",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349514,
-          "title": "【QA-安卓-管理侧-资料审核】 经销商入驻，申请后，在管理侧审核查看，点击业务线经营区域，提示：暂无可选经营区域",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 349470,
-          "title": "【QA-安卓-管理侧-资料审核】家用销司的经销商资料审核也显示了业务线经营区域",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李成斌"
-        },
-        {
-          "id": 349448,
-          "title": "【QA-安卓-管理侧-客户管理】 家用经销商，查看经销商页，会显示业务线授权区域",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349359,
-          "title": "【QA-安卓-管理侧-客户管理】 查看经销商资料，业务线授权区域不显示",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
         }
       ],
       "active_bugs": []
@@ -2736,66 +2736,6 @@
           "finished_date": "2026-12-20"
         },
         {
-          "id": 364458,
-          "name": "【后端】仓储费-资金账户流水明细生成",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-01",
-          "finished_by": "蒋志军",
-          "finished_date": "2026-12-21"
-        },
-        {
-          "id": 364212,
-          "name": "【后端】普通工程返利订单付尾款确认(资金变动及流水变动)",
-          "consumed": 2.0,
-          "estimate": 2.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-01",
-          "finished_by": "蒋志军",
-          "finished_date": "2026-12-21"
-        },
-        {
-          "id": 364203,
-          "name": "【后端】收银台(定金支付)(资金变动及流水变动)",
-          "consumed": 2.0,
-          "estimate": 2.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-01",
-          "finished_by": "蒋志军",
-          "finished_date": "2026-12-21"
-        },
-        {
-          "id": 364170,
-          "name": "【后端】零售下单页（一层订单）-普通、活动返利(资金变动及流水变动)",
-          "consumed": 2.0,
-          "estimate": 2.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-01",
-          "finished_by": "蒋志军",
-          "finished_date": "2026-12-21"
-        },
-        {
-          "id": 362526,
-          "name": "【后端】货款充值（FMS信用账户溢出）增加核算单位信息-提供核算单位入账接口",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-27",
-          "finished_by": "蒋志军",
-          "finished_date": "2026-12-21"
-        },
-        {
           "id": 373595,
           "name": "【7.4-36】CgCommoditySkuFreightRedisCompareDataBaseService.java:566 返回值校验",
           "consumed": 1.0,
@@ -2852,6 +2792,66 @@
           "platform": "网批2.0",
           "execution": "网批2.0_系统安全问题跟踪",
           "opened_date": "2026-12-18",
+          "finished_by": "蒋志军",
+          "finished_date": "2026-12-21"
+        },
+        {
+          "id": 364458,
+          "name": "【后端】仓储费-资金账户流水明细生成",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-01",
+          "finished_by": "蒋志军",
+          "finished_date": "2026-12-21"
+        },
+        {
+          "id": 364212,
+          "name": "【后端】普通工程返利订单付尾款确认(资金变动及流水变动)",
+          "consumed": 2.0,
+          "estimate": 2.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-01",
+          "finished_by": "蒋志军",
+          "finished_date": "2026-12-21"
+        },
+        {
+          "id": 364203,
+          "name": "【后端】收银台(定金支付)(资金变动及流水变动)",
+          "consumed": 2.0,
+          "estimate": 2.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-01",
+          "finished_by": "蒋志军",
+          "finished_date": "2026-12-21"
+        },
+        {
+          "id": 364170,
+          "name": "【后端】零售下单页（一层订单）-普通、活动返利(资金变动及流水变动)",
+          "consumed": 2.0,
+          "estimate": 2.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-01",
+          "finished_by": "蒋志军",
+          "finished_date": "2026-12-21"
+        },
+        {
+          "id": 362526,
+          "name": "【后端】货款充值（FMS信用账户溢出）增加核算单位信息-提供核算单位入账接口",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-27",
           "finished_by": "蒋志军",
           "finished_date": "2026-12-21"
         },
@@ -4009,96 +4009,6 @@
       ],
       "resolved_bugs": [
         {
-          "id": 352421,
-          "title": "【qa-pc-用户侧-合并支付】当合并支付订单核算单位为6个，第6个核算单位为小单合并支付计算免邮时，结果提示超过5个核",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "伍镓烨"
-        },
-        {
-          "id": 352381,
-          "title": "【QA-PC-用户侧-专款专用】工程返利一层订单支付尾款时未进入使用返利确认支付页，而是直接进入了收银台",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "刘孝亮"
-        },
-        {
-          "id": 352122,
-          "title": "【QA-PC-用户侧、管理侧-小单订单详情】小单订单详情显示了信用项的各核算单位信用金额",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 352056,
-          "title": "【qa-pc-用户侧、管理侧-小单订单详情】自提小单订单详情显示了各核算单位运费金额",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "伍镓烨"
-        },
-        {
-          "id": 351064,
-          "title": "【QA-PC-管理侧-商用专款专用售后单】售后详情页,商品没有显示核算单位展示;和退款金额展示",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 351052,
-          "title": "【QA-PC-用户侧-我的订单】工程订单一/二层售后单详情页，页面缺少 核算单位 标识",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 350847,
-          "title": "【QA-PC-用户侧-我的订单】二层订单合并支付，提示“订单金额错误，请检查订单金额”",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 350741,
-          "title": "【QA-PC-用户侧/管理侧-工程一层订单】售后单详情页没有展示核算单位标签",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李成斌"
-        },
-        {
-          "id": 350680,
-          "title": "【QA-PC-用户侧/管理侧-工程一层订单】申请退款弹窗和售后单页面都显示了多余的各核算单位退款金额",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李成斌"
-        },
-        {
-          "id": 350669,
-          "title": "【qa-pc-用户侧 管理侧-订单详情】查看订单详情信用款使用明细，结果使用信用款金额为0",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "伍镓烨"
-        },
-        {
           "id": 350100,
           "title": "【QA-PC-管理侧-中间层冻结采购单】冻结采购单有已退款数量时编辑确认价格时冻结金额计算错误",
           "severity": 3,
@@ -4288,22 +4198,94 @@
           "openedBy": "罗有文"
         },
         {
-          "id": 350654,
-          "title": "【qa-pc-用户侧-订单详情】查看订单详情，结果核算单位文案过长时超出范围",
-          "severity": 4,
-          "pri": 4,
+          "id": 352421,
+          "title": "【qa-pc-用户侧-合并支付】当合并支付订单核算单位为6个，第6个核算单位为小单合并支付计算免邮时，结果提示超过5个核",
+          "severity": 3,
+          "pri": 3,
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "伍镓烨"
         },
         {
-          "id": 350410,
-          "title": "【QA-PC-管理侧-商用专款专用售后单】售后详情页,商品没有显示核算单位字段",
-          "severity": 4,
-          "pri": 4,
+          "id": 352381,
+          "title": "【QA-PC-用户侧-专款专用】工程返利一层订单支付尾款时未进入使用返利确认支付页，而是直接进入了收银台",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
+          "id": 352122,
+          "title": "【QA-PC-用户侧、管理侧-小单订单详情】小单订单详情显示了信用项的各核算单位信用金额",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 352056,
+          "title": "【qa-pc-用户侧、管理侧-小单订单详情】自提小单订单详情显示了各核算单位运费金额",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "伍镓烨"
+        },
+        {
+          "id": 351064,
+          "title": "【QA-PC-管理侧-商用专款专用售后单】售后详情页,商品没有显示核算单位展示;和退款金额展示",
+          "severity": 3,
+          "pri": 3,
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "马腾"
+        },
+        {
+          "id": 351052,
+          "title": "【QA-PC-用户侧-我的订单】工程订单一/二层售后单详情页，页面缺少 核算单位 标识",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 350847,
+          "title": "【QA-PC-用户侧-我的订单】二层订单合并支付，提示“订单金额错误，请检查订单金额”",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 350741,
+          "title": "【QA-PC-用户侧/管理侧-工程一层订单】售后单详情页没有展示核算单位标签",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李成斌"
+        },
+        {
+          "id": 350680,
+          "title": "【QA-PC-用户侧/管理侧-工程一层订单】申请退款弹窗和售后单页面都显示了多余的各核算单位退款金额",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李成斌"
+        },
+        {
+          "id": 350669,
+          "title": "【qa-pc-用户侧 管理侧-订单详情】查看订单详情信用款使用明细，结果使用信用款金额为0",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "伍镓烨"
         },
         {
           "id": 349906,
@@ -4331,6 +4313,24 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "伍镓烨"
+        },
+        {
+          "id": 350654,
+          "title": "【qa-pc-用户侧-订单详情】查看订单详情，结果核算单位文案过长时超出范围",
+          "severity": 4,
+          "pri": 4,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "伍镓烨"
+        },
+        {
+          "id": 350410,
+          "title": "【QA-PC-管理侧-商用专款专用售后单】售后详情页,商品没有显示核算单位字段",
+          "severity": 4,
+          "pri": 4,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
         }
       ],
       "active_bugs": []
@@ -4881,6 +4881,24 @@
           "openedBy": "刘孝亮"
         },
         {
+          "id": 351326,
+          "title": "【QA-PC-用户侧-商用工程】当前处于新建/代客申请项目单页面，管理侧取消所选业务线后，项目单仍可以正常提交成功",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349607,
+          "title": "【QA-PC-用户侧-商用工程】当前处于新建项目单页面，管理侧修改业务线管理区域后，导致跨区类型不匹配仍可以正常提交成功",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
           "id": 352771,
           "title": "【QA-PC-管理侧-银行入账记录】确认充值提交提示“系统繁忙请联系业务系统运维管理员”",
           "severity": 3,
@@ -5005,24 +5023,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "龙泽英"
-        },
-        {
-          "id": 351326,
-          "title": "【QA-PC-用户侧-商用工程】当前处于新建/代客申请项目单页面，管理侧取消所选业务线后，项目单仍可以正常提交成功",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349607,
-          "title": "【QA-PC-用户侧-商用工程】当前处于新建项目单页面，管理侧修改业务线管理区域后，导致跨区类型不匹配仍可以正常提交成功",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
         }
       ],
       "active_bugs": []
@@ -5106,18 +5106,6 @@
           "finished_date": "2026-12-04"
         },
         {
-          "id": 367895,
-          "name": "【后端】员工导出删除商品类目和区域字段--后端生成",
-          "consumed": 2.0,
-          "estimate": 3.0,
-          "type": "a_dev4_control",
-          "platform": "集采",
-          "execution": "集采平台_V1.33.0（1201/集采dev4.3）【2026】",
-          "opened_date": "2026-12-07",
-          "finished_by": "阳超",
-          "finished_date": "2026-12-07"
-        },
-        {
           "id": 358263,
           "name": "【后端】两层小单中间层冻结采购单--放行",
           "consumed": 10.0,
@@ -5126,6 +5114,18 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
           "opened_date": "2026-11-17",
+          "finished_by": "阳超",
+          "finished_date": "2026-12-07"
+        },
+        {
+          "id": 367895,
+          "name": "【后端】员工导出删除商品类目和区域字段--后端生成",
+          "consumed": 2.0,
+          "estimate": 3.0,
+          "type": "a_dev4_control",
+          "platform": "集采",
+          "execution": "集采平台_V1.33.0（1201/集采dev4.3）【2026】",
+          "opened_date": "2026-12-07",
           "finished_by": "阳超",
           "finished_date": "2026-12-07"
         },
@@ -5876,33 +5876,6 @@
       ],
       "resolved_bugs": [
         {
-          "id": 351410,
-          "title": "【QA-PC-管理侧-专款专用仓储费】未启用专款专用的订单仓储费，在仓储费明细中，仓储费应扣款总额展示为空",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "匡军"
-        },
-        {
-          "id": 351208,
-          "title": "【QA-PC-用户侧-资金账户】查看定金单扣款流水详情，提示“订单已删除”",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 351186,
-          "title": "【QA-PC-用户侧-专款专用】分批发货提货订单，提交订单后，没有显示运费的核算",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
           "id": 350287,
           "title": "【QA-PC-管理侧-中间层冻结采购单】关联的经销商订单为工程类型，冻结采购单详情界面未显示价格类型标签",
           "severity": 3,
@@ -5946,6 +5919,33 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "匡军"
+        },
+        {
+          "id": 351410,
+          "title": "【QA-PC-管理侧-专款专用仓储费】未启用专款专用的订单仓储费，在仓储费明细中，仓储费应扣款总额展示为空",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "匡军"
+        },
+        {
+          "id": 351208,
+          "title": "【QA-PC-用户侧-资金账户】查看定金单扣款流水详情，提示“订单已删除”",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 351186,
+          "title": "【QA-PC-用户侧-专款专用】分批发货提货订单，提交订单后，没有显示运费的核算",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
         }
       ],
       "active_bugs": []
@@ -6291,33 +6291,6 @@
       ],
       "resolved_bugs": [
         {
-          "id": 348213,
-          "title": "【QA-PC-管理侧-第三方店铺分销政策】新增数据三方分销实时结算12期佣金周期，提交会提示佣金周期时间重复。但是设置的",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "分销",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 352288,
-          "title": "【QA-PC-用户侧-客户管理】无法提交主体变更申请",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "邹娟"
-        },
-        {
-          "id": 352270,
-          "title": "【QA-PC-用户侧-客户管理】有多个商家/多个核算单位欠款时，信用账户欠款金额未全部列出",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "邹娟"
-        },
-        {
           "id": 350211,
           "title": "【QA-PC-管理侧-资料审核】组织架构中取消销司管理区域后没有联动取消已经审核通过了一次的入驻审核单据业务线经营区域",
           "severity": 3,
@@ -6424,6 +6397,33 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "邹娟"
+        },
+        {
+          "id": 352288,
+          "title": "【QA-PC-用户侧-客户管理】无法提交主体变更申请",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "邹娟"
+        },
+        {
+          "id": 352270,
+          "title": "【QA-PC-用户侧-客户管理】有多个商家/多个核算单位欠款时，信用账户欠款金额未全部列出",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "邹娟"
+        },
+        {
+          "id": 348213,
+          "title": "【QA-PC-管理侧-第三方店铺分销政策】新增数据三方分销实时结算12期佣金周期，提交会提示佣金周期时间重复。但是设置的",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "分销",
+          "openedBy": "马腾"
         },
         {
           "id": 350000,
@@ -9542,6 +9542,33 @@
       ],
       "resolved_bugs": [
         {
+          "id": 350184,
+          "title": "【QA/PRD-PC-管理侧-工程管理】旧版关联项目单列表搜索安装地址无效，搜索结果仍是所有工程单",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李成斌"
+        },
+        {
+          "id": 352193,
+          "title": "【QA-PC-管理侧- 商用退款售后单】订单多次运费补差退款，提示“核算单位批量退款失败:核算单位批量退款金额不守恒(货",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 351537,
+          "title": "【QA-PC-管理侧-专款专用】工程订单支付了定金是0 ，申请退款，退款单审批通过失败",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
           "id": 349060,
           "title": "【QA-PC-管理侧-导入退款订单审批】审批没有导入由50条 增加到 200条",
           "severity": 3,
@@ -9567,33 +9594,6 @@
           "status": "closed",
           "platform": "分销",
           "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 352193,
-          "title": "【QA-PC-管理侧- 商用退款售后单】订单多次运费补差退款，提示“核算单位批量退款失败:核算单位批量退款金额不守恒(货",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 351537,
-          "title": "【QA-PC-管理侧-专款专用】工程订单支付了定金是0 ，申请退款，退款单审批通过失败",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 350184,
-          "title": "【QA/PRD-PC-管理侧-工程管理】旧版关联项目单列表搜索安装地址无效，搜索结果仍是所有工程单",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李成斌"
         }
       ],
       "active_bugs": []
@@ -9905,18 +9905,6 @@
           "finished_date": "2026-12-20"
         },
         {
-          "id": 367757,
-          "name": "【后端】活动方案接口优化",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "分销",
-          "execution": "分销平台_V1.42.0（1230分销/dev4.8）【2026】",
-          "opened_date": "2026-12-07",
-          "finished_by": "梁家槐",
-          "finished_date": "2026-12-22"
-        },
-        {
           "id": 367891,
           "name": "【后端】分销商、直营商数据导出、BI数据交互逻辑、邀请码数据初始化处理",
           "consumed": 8.0,
@@ -9948,6 +9936,18 @@
           "type": "a_dev4_control",
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "finished_by": "梁家槐",
+          "finished_date": "2026-12-22"
+        },
+        {
+          "id": 367757,
+          "name": "【后端】活动方案接口优化",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "分销",
+          "execution": "分销平台_V1.42.0（1230分销/dev4.8）【2026】",
           "opened_date": "2026-12-07",
           "finished_by": "梁家槐",
           "finished_date": "2026-12-22"
@@ -11567,6 +11567,24 @@
       ],
       "resolved_bugs": [
         {
+          "id": 349779,
+          "title": "【QA-PC-管理侧-中间层冻结采购单】冻结采购单已有售后单，详情界面售后单信息部分内容显示为空",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
+          "id": 349723,
+          "title": "【QA-PC-管理侧-中间层冻结采购单】已冻结的冻结采购单关联的经销商订单退款完成后，状态仍为已冻结",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
           "id": 352463,
           "title": "【qa-pc-用户侧-合并支付】订单合并支付，支付成功后查看，结果订单状态仍是待付款",
           "severity": 3,
@@ -11592,24 +11610,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "罗有文"
-        },
-        {
-          "id": 349779,
-          "title": "【QA-PC-管理侧-中间层冻结采购单】冻结采购单已有售后单，详情界面售后单信息部分内容显示为空",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "刘孝亮"
-        },
-        {
-          "id": 349723,
-          "title": "【QA-PC-管理侧-中间层冻结采购单】已冻结的冻结采购单关联的经销商订单退款完成后，状态仍为已冻结",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "刘孝亮"
         }
       ],
       "active_bugs": []
@@ -11777,6 +11777,18 @@
           "finished_date": "2026-12-20"
         },
         {
+          "id": 374631,
+          "name": "【产品】销司组合套餐及限时特价销售方案，调价时的逻辑调整需求的产品设计",
+          "consumed": 10.0,
+          "estimate": 10.0,
+          "type": "ab2_request_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-22",
+          "finished_by": "胡健",
+          "finished_date": "2026-12-23"
+        },
+        {
           "id": 373812,
           "name": "【产品】商品图片新增自定义模版及批量上传图片能力需求调研",
           "consumed": 12.0,
@@ -11797,18 +11809,6 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
           "opened_date": "2026-12-20",
-          "finished_by": "胡健",
-          "finished_date": "2026-12-23"
-        },
-        {
-          "id": 374631,
-          "name": "【产品】销司组合套餐及限时特价销售方案，调价时的逻辑调整需求的产品设计",
-          "consumed": 10.0,
-          "estimate": 10.0,
-          "type": "ab2_request_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-22",
           "finished_by": "胡健",
           "finished_date": "2026-12-23"
         }
@@ -12364,6 +12364,51 @@
           "openedBy": "刘孝亮"
         },
         {
+          "id": 350203,
+          "title": "【QA-iOS-管理侧-经营信息变更】申请变更经营信息，驳回重新提交页面重复显示绑定家装业务经理和需授权的业务经理",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 350174,
+          "title": "【QA-iOS-管理侧-经营信息变更】申请变更经营信息，点击查看和审核，已选择销售区域，没有显示展开按钮，绑定家装业务经",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 350134,
+          "title": "【QA-iOS-管理侧-资料审核】经销商资料审核业务线部分经营区域已选择了但没有在三级选择器中被勾选",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李成斌"
+        },
+        {
+          "id": 349893,
+          "title": "【QA-iOS-管理侧-经营信息变更】申请变更经营信息，重新提交界面，编辑业务线经营区域，点击提交，提示：业务线经营区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 349706,
+          "title": "【QA-iOS-管理侧-经营信息变更】申请变更经营信息，审核页面没有显示加载全部的业务线经营区域的按钮",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
           "id": 352286,
           "title": "【qa-iOS-用户侧-商品详情】商品库存充足，满减活动商品详情购买弹窗显示售罄",
           "severity": 3,
@@ -12479,51 +12524,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "李文清"
-        },
-        {
-          "id": 350203,
-          "title": "【QA-iOS-管理侧-经营信息变更】申请变更经营信息，驳回重新提交页面重复显示绑定家装业务经理和需授权的业务经理",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 350174,
-          "title": "【QA-iOS-管理侧-经营信息变更】申请变更经营信息，点击查看和审核，已选择销售区域，没有显示展开按钮，绑定家装业务经",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 350134,
-          "title": "【QA-iOS-管理侧-资料审核】经销商资料审核业务线部分经营区域已选择了但没有在三级选择器中被勾选",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李成斌"
-        },
-        {
-          "id": 349893,
-          "title": "【QA-iOS-管理侧-经营信息变更】申请变更经营信息，重新提交界面，编辑业务线经营区域，点击提交，提示：业务线经营区域",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 349706,
-          "title": "【QA-iOS-管理侧-经营信息变更】申请变更经营信息，审核页面没有显示加载全部的业务线经营区域的按钮",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
         }
       ],
       "active_bugs": []
@@ -13363,6 +13363,42 @@
       ],
       "resolved_bugs": [
         {
+          "id": 349790,
+          "title": "【QA-IOS-管理侧-商用订单管理】合并支付接单页-零售订单行修改总部履约及指定发货仓页中，缺少能够选择的标签",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "龙泽英"
+        },
+        {
+          "id": 349724,
+          "title": "【QA-IOS-管理侧-商用订单管理】大单小单接单页中，标签展示与需求不符",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "龙泽英"
+        },
+        {
+          "id": 349569,
+          "title": "【QA-IOS-管理侧-商用订单管理】订单详情页-商品信息弹窗中，字段名称应展示转总部类型，而非总部履约",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "龙泽英"
+        },
+        {
+          "id": 349474,
+          "title": "【QA-IOS-管理侧-零售发货单】零售普通订单接单页中，标签选择全部被选中，填写框置灰不可编辑",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "龙泽英"
+        },
+        {
           "id": 352451,
           "title": "【qa-iOS-用户侧-合并支付】当合并支付订单核算单位为6个，第6个核算单位为小单合并支付计算免邮时，结果提示超过5个",
           "severity": 3,
@@ -13541,42 +13577,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "李文清"
-        },
-        {
-          "id": 349790,
-          "title": "【QA-IOS-管理侧-商用订单管理】合并支付接单页-零售订单行修改总部履约及指定发货仓页中，缺少能够选择的标签",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "龙泽英"
-        },
-        {
-          "id": 349724,
-          "title": "【QA-IOS-管理侧-商用订单管理】大单小单接单页中，标签展示与需求不符",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "龙泽英"
-        },
-        {
-          "id": 349569,
-          "title": "【QA-IOS-管理侧-商用订单管理】订单详情页-商品信息弹窗中，字段名称应展示转总部类型，而非总部履约",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "龙泽英"
-        },
-        {
-          "id": 349474,
-          "title": "【QA-IOS-管理侧-零售发货单】零售普通订单接单页中，标签选择全部被选中，填写框置灰不可编辑",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "龙泽英"
         },
         {
           "id": 352409,
@@ -14457,6 +14457,96 @@
       ],
       "resolved_bugs": [
         {
+          "id": 350125,
+          "title": "【QA-安卓-管理侧-零售发货单】分批提货的情况下，大单应该只展示总部下单，小单展示总部发货。可用就可填，不可用就置灰",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 349868,
+          "title": "【QA-安卓-管理侧-零售发货单】普通工程订单支付定金但是未付尾款，二类非标商品可以选到总部发货",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 349865,
+          "title": "【QA-安卓-管理侧-零售发货单】普通零售订单，月计划商品可以选择总部下单",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 349800,
+          "title": "【QA-安卓-管理侧-零售发货单】普通工程订单支付定金但是未付尾款，履约却可以选到转总部发货",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 349720,
+          "title": "【QA-安卓-管理侧-零售发货单】分批提货订单接单页中，转总部下单可以填选数字，但是没有确认选择项是谁",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 349577,
+          "title": "【QA-安卓-管理侧-工程管理】新建项目单，选择业务线后，选择项目地址跨区类型显示错误",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349557,
+          "title": "【QA-安卓-管理侧-零售发货单】分批提货订单接单页中，转总部下单置灰不可点击修改。",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 349556,
+          "title": "【QA-安卓-管理侧-零售发货单】零售普通订单接单以后，商品显示的转总部履约显示有误",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 349553,
+          "title": "【QA-安卓-管理侧-零售发货单】零售普通订单接单页中，转总部下单置灰不可点击修改。",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 349388,
+          "title": "【QA-安卓-用户侧-商用工程】新建项目单，选择业务线时会展示 经营区域 内容",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
           "id": 352452,
           "title": "【qa-安卓-用户侧-合并支付】当合并支付订单核算单位为6个，第6个核算单位为小单合并支付计算免邮时，结果提示超过5个核",
           "severity": 3,
@@ -14608,96 +14698,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "江小芳"
-        },
-        {
-          "id": 350125,
-          "title": "【QA-安卓-管理侧-零售发货单】分批提货的情况下，大单应该只展示总部下单，小单展示总部发货。可用就可填，不可用就置灰",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 349868,
-          "title": "【QA-安卓-管理侧-零售发货单】普通工程订单支付定金但是未付尾款，二类非标商品可以选到总部发货",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 349865,
-          "title": "【QA-安卓-管理侧-零售发货单】普通零售订单，月计划商品可以选择总部下单",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 349800,
-          "title": "【QA-安卓-管理侧-零售发货单】普通工程订单支付定金但是未付尾款，履约却可以选到转总部发货",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 349720,
-          "title": "【QA-安卓-管理侧-零售发货单】分批提货订单接单页中，转总部下单可以填选数字，但是没有确认选择项是谁",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 349577,
-          "title": "【QA-安卓-管理侧-工程管理】新建项目单，选择业务线后，选择项目地址跨区类型显示错误",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349557,
-          "title": "【QA-安卓-管理侧-零售发货单】分批提货订单接单页中，转总部下单置灰不可点击修改。",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 349556,
-          "title": "【QA-安卓-管理侧-零售发货单】零售普通订单接单以后，商品显示的转总部履约显示有误",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 349553,
-          "title": "【QA-安卓-管理侧-零售发货单】零售普通订单接单页中，转总部下单置灰不可点击修改。",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 349388,
-          "title": "【QA-安卓-用户侧-商用工程】新建项目单，选择业务线时会展示 经营区域 内容",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
         },
         {
           "id": 351111,
@@ -16849,6 +16849,42 @@
       ],
       "resolved_bugs": [
         {
+          "id": 350009,
+          "title": "【QA-PC-管理侧-商用工程管理】代客申请新建项目单页面，更换经销商后经营区域仍显示修改前的经销商的经营区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349769,
+          "title": "【QA-PC-用户侧--工程机】工程单驳回重新提交时政策类型被置为空",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
+          "id": 349425,
+          "title": "【QA-PC-用户侧-商用工程】非跨区、省内跨区项目单详情/审批进度页，会显示跨区编号",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349360,
+          "title": "【QA-PC-用户侧-商用工程】新建项目单，选择业务线时会展示 经营区域 内容",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
           "id": 352156,
           "title": "【QA-PC-用户侧-资金账户】查看多退少补货款或者返利的流水详情，订单金额值计算错误",
           "severity": 3,
@@ -16946,42 +16982,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "江小芳"
-        },
-        {
-          "id": 350009,
-          "title": "【QA-PC-管理侧-商用工程管理】代客申请新建项目单页面，更换经销商后经营区域仍显示修改前的经销商的经营区域",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349769,
-          "title": "【QA-PC-用户侧--工程机】工程单驳回重新提交时政策类型被置为空",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "刘孝亮"
-        },
-        {
-          "id": 349425,
-          "title": "【QA-PC-用户侧-商用工程】非跨区、省内跨区项目单详情/审批进度页，会显示跨区编号",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349360,
-          "title": "【QA-PC-用户侧-商用工程】新建项目单，选择业务线时会展示 经营区域 内容",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
         },
         {
           "id": 352422,
@@ -17742,13 +17742,22 @@
       ],
       "resolved_bugs": [
         {
-          "id": 348852,
-          "title": "【QA-PC-用户侧-导入退款订单】导入限时特价订单，查看导入的退货，退款订单，同时搜索三方单号和三方单行号的时候，搜索",
+          "id": 349675,
+          "title": "【QA-PC-管理侧-商用工程】销司账号，工程审批，业务线不是根据当前账号所授权的业务线进行展示",
           "severity": 3,
           "pri": 3,
           "status": "closed",
-          "platform": "分销",
-          "openedBy": "陈嘉劲"
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349655,
+          "title": "【QA-PC-用户侧-商用工程】批价单审批进度页，预估价不显示",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
         },
         {
           "id": 352765,
@@ -17949,22 +17958,13 @@
           "openedBy": "江小芳"
         },
         {
-          "id": 349675,
-          "title": "【QA-PC-管理侧-商用工程】销司账号，工程审批，业务线不是根据当前账号所授权的业务线进行展示",
+          "id": 348852,
+          "title": "【QA-PC-用户侧-导入退款订单】导入限时特价订单，查看导入的退货，退款订单，同时搜索三方单号和三方单行号的时候，搜索",
           "severity": 3,
           "pri": 3,
           "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349655,
-          "title": "【QA-PC-用户侧-商用工程】批价单审批进度页，预估价不显示",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
+          "platform": "分销",
+          "openedBy": "陈嘉劲"
         },
         {
           "id": 352788,
@@ -18537,6 +18537,15 @@
       ],
       "resolved_bugs": [
         {
+          "id": 349486,
+          "title": "【QA-PC-管理侧-员工管理】账号类型缺少渠道稽查管理员",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "邹娟"
+        },
+        {
           "id": 352318,
           "title": "【QA-PC-用户侧-商用工程】非标商品关联正式商品且工程单审批通过完结，商品主图仍显示非标商品图片",
           "severity": 3,
@@ -18652,15 +18661,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "李学鹍"
-        },
-        {
-          "id": 349486,
-          "title": "【QA-PC-管理侧-员工管理】账号类型缺少渠道稽查管理员",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "邹娟"
         }
       ],
       "active_bugs": []
@@ -19178,6 +19178,159 @@
       ],
       "resolved_bugs": [
         {
+          "id": 349897,
+          "title": "【QA-IOS-管理侧-商用工程】 项目审批，筛选弹框输入内容后，再选择销售公司/业务线，已输入的内容会清空",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349884,
+          "title": "【QA-iOS-管理侧-商用工程管理】代客申请项目单，选择业务线后没有显示经营区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349881,
+          "title": "【QA-iOS-管理侧-商用工程管理】代客申请项目单，选择经销商后，经销商信息显示销售区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349812,
+          "title": "【QA-iOS-用户侧-商用工程】新建批价单，业务线弹窗业务线类型显示错误",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349729,
+          "title": "【QA-IOS-管理侧-商用工程】销司账号。项目审批，筛选页业务线不是根据当前账号所授权的业务线进行展示",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349687,
+          "title": "【QA-iOS-管理侧-商用工程管理】代客申请项目单，选择业务线和项目地址后跨区类型显示错误",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349683,
+          "title": "【QA-iOS-管理侧-商用工程管理】代客申请项目单，业务线弹窗业务线类型显示错误",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349674,
+          "title": "【QA-IOS-管理侧-商用工程】 项目审批，筛选弹框不显示“业务线”",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349660,
+          "title": "【QA-iOS-用户侧-商用工程】新建项目单，业提交时提示“业务线及其经营区域必填”",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349581,
+          "title": "【QA-iOS-用户侧-商用工程】新建项目单，业务线弹窗业务线类型显示错误",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349511,
+          "title": "【QA-IOS-管理侧-资料审核】 经销商入驻，申请后，在管理侧审核查看，没有显示业务线经营区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 349508,
+          "title": "【QA-IOS-管理侧-客户管理】 查看经销商资料，经销商标签显示异常",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349506,
+          "title": "【QA-iOS-用户侧-商用工程】新建/重新提交/重建项目单，添加非标商品，非标商品没有显示默认主图",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349491,
+          "title": "【QA-IOS-用户侧-商用工程】非跨区、省内跨区项目单详情/审批进度页，会显示跨区编号",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349458,
+          "title": "【QA-IOS-管理侧-客户管理】 查看经销商资料，业务线授权区域显示不全",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349391,
+          "title": "【QA-iOS-管理侧-工程管理】新建项目单，选择项目地址时提示”服务器异常，请稍后再试！”",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "李文清"
+        },
+        {
+          "id": 349351,
+          "title": "【QA-IOS-管理侧-客户管理】 查看经销商资料，不显示业务经理、业务线授权区域",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
           "id": 352281,
           "title": "【QA-IOS-用户侧-专款专用仓储费】专款专用订单的仓储费扣款流水详情中，仓储费计算及扣款明细数据展示不全",
           "severity": 3,
@@ -19387,159 +19540,6 @@
         {
           "id": 350296,
           "title": "【QA-IOS-用户侧-商用工程】新建批价单，提交，提示未能获取核算单位，请联系管理员配置",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349897,
-          "title": "【QA-IOS-管理侧-商用工程】 项目审批，筛选弹框输入内容后，再选择销售公司/业务线，已输入的内容会清空",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349884,
-          "title": "【QA-iOS-管理侧-商用工程管理】代客申请项目单，选择业务线后没有显示经营区域",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349881,
-          "title": "【QA-iOS-管理侧-商用工程管理】代客申请项目单，选择经销商后，经销商信息显示销售区域",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349812,
-          "title": "【QA-iOS-用户侧-商用工程】新建批价单，业务线弹窗业务线类型显示错误",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349729,
-          "title": "【QA-IOS-管理侧-商用工程】销司账号。项目审批，筛选页业务线不是根据当前账号所授权的业务线进行展示",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349687,
-          "title": "【QA-iOS-管理侧-商用工程管理】代客申请项目单，选择业务线和项目地址后跨区类型显示错误",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349683,
-          "title": "【QA-iOS-管理侧-商用工程管理】代客申请项目单，业务线弹窗业务线类型显示错误",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349674,
-          "title": "【QA-IOS-管理侧-商用工程】 项目审批，筛选弹框不显示“业务线”",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349660,
-          "title": "【QA-iOS-用户侧-商用工程】新建项目单，业提交时提示“业务线及其经营区域必填”",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349581,
-          "title": "【QA-iOS-用户侧-商用工程】新建项目单，业务线弹窗业务线类型显示错误",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349511,
-          "title": "【QA-IOS-管理侧-资料审核】 经销商入驻，申请后，在管理侧审核查看，没有显示业务线经营区域",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 349508,
-          "title": "【QA-IOS-管理侧-客户管理】 查看经销商资料，经销商标签显示异常",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349506,
-          "title": "【QA-iOS-用户侧-商用工程】新建/重新提交/重建项目单，添加非标商品，非标商品没有显示默认主图",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349491,
-          "title": "【QA-IOS-用户侧-商用工程】非跨区、省内跨区项目单详情/审批进度页，会显示跨区编号",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349458,
-          "title": "【QA-IOS-管理侧-客户管理】 查看经销商资料，业务线授权区域显示不全",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 349391,
-          "title": "【QA-iOS-管理侧-工程管理】新建项目单，选择项目地址时提示”服务器异常，请稍后再试！”",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "李文清"
-        },
-        {
-          "id": 349351,
-          "title": "【QA-IOS-管理侧-客户管理】 查看经销商资料，不显示业务经理、业务线授权区域",
           "severity": 3,
           "pri": 3,
           "status": "closed",
@@ -19790,18 +19790,6 @@
       "overdue": 0,
       "done_tasks": [
         {
-          "id": 360162,
-          "name": "【测试】分销一件代发-正向订单部分K",
-          "consumed": 50.0,
-          "estimate": 50.0,
-          "type": "ae2_test",
-          "platform": "分销",
-          "execution": "分销平台_V1.41.0（1130分销/dev4.7）【2026】",
-          "opened_date": "2026-11-20",
-          "finished_by": "匡军",
-          "finished_date": "2026-12-01"
-        },
-        {
           "id": 365599,
           "name": "【测试设计】商用多层级订单转总部履约-营销一体化、OMS、金蝶对接--匡军（营销一体化）",
           "consumed": 4.0,
@@ -19810,6 +19798,18 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
           "opened_date": "2026-12-02",
+          "finished_by": "匡军",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 360162,
+          "name": "【测试】分销一件代发-正向订单部分K",
+          "consumed": 50.0,
+          "estimate": 50.0,
+          "type": "ae2_test",
+          "platform": "分销",
+          "execution": "分销平台_V1.41.0（1130分销/dev4.7）【2026】",
+          "opened_date": "2026-11-20",
           "finished_by": "匡军",
           "finished_date": "2026-12-01"
         },
@@ -20040,6 +20040,168 @@
       "active_bugs": []
     },
     {
+      "name": "李文清",
+      "role": "测试",
+      "type_counts": {
+        "产品": 0,
+        "后端": 0,
+        "前端": 0,
+        "移动端": 0,
+        "测试": 10,
+        "其他": 0
+      },
+      "type_backend_hrs": 0.0,
+      "type_frontend_hrs": 0.0,
+      "type_mobile_hrs": 0.0,
+      "type_product_hrs": 0.0,
+      "type_test_hrs": 158.0,
+      "done_count": 7,
+      "done_estimate": 168.0,
+      "done_consumed": 158.0,
+      "month_done_hours": 158.0,
+      "active_count": 3,
+      "active_estimate": 32.0,
+      "active_consumed": 0.0,
+      "active_left": 32.0,
+      "total_tasks": 10,
+      "total_estimate": 200.0,
+      "completion_rate": 70.0,
+      "efficiency": 70.0,
+      "overdue": 0,
+      "done_tasks": [
+        {
+          "id": 365643,
+          "name": "【测试设计】商用省内跨区-工程版本 SY01~06--李文清（ SY01/02/06）",
+          "consumed": 9.0,
+          "estimate": 9.0,
+          "type": "ae1_test_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 360156,
+          "name": "【测试】【家用工程优化】GC01~GC09",
+          "consumed": 40.0,
+          "estimate": 40.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-20",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 360144,
+          "name": "【测试】商用工程-审批流展示第三个页签",
+          "consumed": 15.0,
+          "estimate": 16.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-20",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 360142,
+          "name": "【测试】【商用】管理端-新建二次批价-移动端-zrj",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-20",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 371371,
+          "name": "【测试设计】商用专款专用-工程两层订单售后",
+          "consumed": 7.0,
+          "estimate": 16.0,
+          "type": "ae1_test_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-14",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-09"
+        },
+        {
+          "id": 365645,
+          "name": "【测试】商用省内跨区-工程版本 SY01~06--李文清（ SY01/02/06）",
+          "consumed": 35.0,
+          "estimate": 35.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-16"
+        },
+        {
+          "id": 371372,
+          "name": "【测试】商用专款专用-工程两层订单售后",
+          "consumed": 48.0,
+          "estimate": 48.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-14",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-20"
+        }
+      ],
+      "active_tasks": [
+        {
+          "id": 375236,
+          "name": "【测试设计】商用优化--SY19-工商校验优化",
+          "status": "wait",
+          "pri": 3,
+          "type": "ae1_test_des",
+          "estimate": 3.0,
+          "consumed": 0.0,
+          "left": 3.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-24",
+          "deadline": "2026-12-28"
+        },
+        {
+          "id": 375239,
+          "name": "【测试】商用优化--SY14、19IOS",
+          "status": "wait",
+          "pri": 3,
+          "type": "ae2_test",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-24",
+          "deadline": "2026-12-28"
+        },
+        {
+          "id": 375222,
+          "name": "【测试】集采安全测试--web端",
+          "status": "wait",
+          "pri": 3,
+          "type": "ae2_test",
+          "estimate": 21.0,
+          "consumed": 0.0,
+          "left": 21.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-24",
+          "deadline": "2026-12-30"
+        }
+      ],
+      "resolved_bugs": [],
+      "active_bugs": []
+    },
+    {
       "name": "陈嘉劲",
       "role": "测试",
       "type_counts": {
@@ -20180,18 +20342,6 @@
       "overdue": 0,
       "done_tasks": [
         {
-          "id": 360134,
-          "name": "【测试】自由组合政策-迭代实时分账类型政策",
-          "consumed": 42.0,
-          "estimate": 45.0,
-          "type": "ae2_test",
-          "platform": "分销",
-          "execution": "分销平台_V1.41.0（1130分销/dev4.7）【2026】",
-          "opened_date": "2026-11-20",
-          "finished_by": "马腾",
-          "finished_date": "2026-12-01"
-        },
-        {
           "id": 360154,
           "name": "【测试】经销商奖罚单新增批量导单逻辑",
           "consumed": 4.0,
@@ -20199,6 +20349,18 @@
           "type": "ae2_test",
           "platform": "网批2.0",
           "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-20",
+          "finished_by": "马腾",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 360134,
+          "name": "【测试】自由组合政策-迭代实时分账类型政策",
+          "consumed": 42.0,
+          "estimate": 45.0,
+          "type": "ae2_test",
+          "platform": "分销",
+          "execution": "分销平台_V1.41.0（1130分销/dev4.7）【2026】",
           "opened_date": "2026-11-20",
           "finished_by": "马腾",
           "finished_date": "2026-12-01"
@@ -20308,168 +20470,6 @@
         {
           "id": 375218,
           "name": "【测试】网批安全测试--web端经销商订单列表",
-          "status": "wait",
-          "pri": 3,
-          "type": "ae2_test",
-          "estimate": 21.0,
-          "consumed": 0.0,
-          "left": 21.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-24",
-          "deadline": "2026-12-30"
-        }
-      ],
-      "resolved_bugs": [],
-      "active_bugs": []
-    },
-    {
-      "name": "李文清",
-      "role": "测试",
-      "type_counts": {
-        "产品": 0,
-        "后端": 0,
-        "前端": 0,
-        "移动端": 0,
-        "测试": 10,
-        "其他": 0
-      },
-      "type_backend_hrs": 0.0,
-      "type_frontend_hrs": 0.0,
-      "type_mobile_hrs": 0.0,
-      "type_product_hrs": 0.0,
-      "type_test_hrs": 158.0,
-      "done_count": 7,
-      "done_estimate": 168.0,
-      "done_consumed": 158.0,
-      "month_done_hours": 158.0,
-      "active_count": 3,
-      "active_estimate": 32.0,
-      "active_consumed": 0.0,
-      "active_left": 32.0,
-      "total_tasks": 10,
-      "total_estimate": 200.0,
-      "completion_rate": 70.0,
-      "efficiency": 70.0,
-      "overdue": 0,
-      "done_tasks": [
-        {
-          "id": 360156,
-          "name": "【测试】【家用工程优化】GC01~GC09",
-          "consumed": 40.0,
-          "estimate": 40.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
-          "opened_date": "2026-11-20",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 360144,
-          "name": "【测试】商用工程-审批流展示第三个页签",
-          "consumed": 15.0,
-          "estimate": 16.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
-          "opened_date": "2026-11-20",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 360142,
-          "name": "【测试】【商用】管理端-新建二次批价-移动端-zrj",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
-          "opened_date": "2026-11-20",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 365643,
-          "name": "【测试设计】商用省内跨区-工程版本 SY01~06--李文清（ SY01/02/06）",
-          "consumed": 9.0,
-          "estimate": 9.0,
-          "type": "ae1_test_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-02",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 371371,
-          "name": "【测试设计】商用专款专用-工程两层订单售后",
-          "consumed": 7.0,
-          "estimate": 16.0,
-          "type": "ae1_test_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-14",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-09"
-        },
-        {
-          "id": 365645,
-          "name": "【测试】商用省内跨区-工程版本 SY01~06--李文清（ SY01/02/06）",
-          "consumed": 35.0,
-          "estimate": 35.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-02",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-16"
-        },
-        {
-          "id": 371372,
-          "name": "【测试】商用专款专用-工程两层订单售后",
-          "consumed": 48.0,
-          "estimate": 48.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-14",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-20"
-        }
-      ],
-      "active_tasks": [
-        {
-          "id": 375236,
-          "name": "【测试设计】商用优化--SY19-工商校验优化",
-          "status": "wait",
-          "pri": 3,
-          "type": "ae1_test_des",
-          "estimate": 3.0,
-          "consumed": 0.0,
-          "left": 3.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-24",
-          "deadline": "2026-12-28"
-        },
-        {
-          "id": 375239,
-          "name": "【测试】商用优化--SY14、19IOS",
-          "status": "wait",
-          "pri": 3,
-          "type": "ae2_test",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-24",
-          "deadline": "2026-12-28"
-        },
-        {
-          "id": 375222,
-          "name": "【测试】集采安全测试--web端",
           "status": "wait",
           "pri": 3,
           "type": "ae2_test",
@@ -20685,30 +20685,6 @@
       "overdue": 0,
       "done_tasks": [
         {
-          "id": 362755,
-          "name": "【产品】赠品模式需求调研",
-          "consumed": 4.0,
-          "estimate": 10.0,
-          "type": "ab1_needs_research",
-          "platform": "分销",
-          "execution": "分销平台_V1.41.0（1130分销/dev4.7）【2026】",
-          "opened_date": "2026-11-27",
-          "finished_by": "王也",
-          "finished_date": "2026-12-04"
-        },
-        {
-          "id": 362617,
-          "name": "【产品】机电公司需求调研",
-          "consumed": 4.0,
-          "estimate": 8.0,
-          "type": "ab1_needs_research",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
-          "opened_date": "2026-11-27",
-          "finished_by": "王也",
-          "finished_date": "2026-12-04"
-        },
-        {
           "id": 366629,
           "name": "【产品】权限稽查数据盘点梳理",
           "consumed": 5.0,
@@ -20741,6 +20717,30 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
           "opened_date": "2026-12-04",
+          "finished_by": "王也",
+          "finished_date": "2026-12-04"
+        },
+        {
+          "id": 362617,
+          "name": "【产品】机电公司需求调研",
+          "consumed": 4.0,
+          "estimate": 8.0,
+          "type": "ab1_needs_research",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-27",
+          "finished_by": "王也",
+          "finished_date": "2026-12-04"
+        },
+        {
+          "id": 362755,
+          "name": "【产品】赠品模式需求调研",
+          "consumed": 4.0,
+          "estimate": 10.0,
+          "type": "ab1_needs_research",
+          "platform": "分销",
+          "execution": "分销平台_V1.41.0（1130分销/dev4.7）【2026】",
+          "opened_date": "2026-11-27",
           "finished_by": "王也",
           "finished_date": "2026-12-04"
         },
@@ -20791,6 +20791,18 @@
           "opened_date": "2026-12-11",
           "finished_by": "王也",
           "finished_date": "2026-12-16"
+        },
+        {
+          "id": 374976,
+          "name": "【产品】专款专用用户侧入驻改造需求调研需求设计",
+          "consumed": 6.0,
+          "estimate": 6.0,
+          "type": "ab2_request_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-23",
+          "finished_by": "王也",
+          "finished_date": "2026-12-23"
         },
         {
           "id": 374955,
@@ -20851,30 +20863,27 @@
           "opened_date": "2026-12-23",
           "finished_by": "王也",
           "finished_date": "2026-12-23"
-        },
-        {
-          "id": 374976,
-          "name": "【产品】专款专用用户侧入驻改造需求调研需求设计",
-          "consumed": 6.0,
-          "estimate": 6.0,
-          "type": "ab2_request_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-23",
-          "finished_by": "王也",
-          "finished_date": "2026-12-23"
         }
       ],
       "active_tasks": [],
       "resolved_bugs": [
         {
-          "id": 348397,
-          "title": "【QA-PC-管理侧-限时特价】方案列表页的售卖商品数量显示成了已售商品数量",
+          "id": 349678,
+          "title": "【QA-PC-管理侧-资料审核】审核通过一个节点后驳回重新提交没有保存第一次的业务线设置",
           "severity": 3,
           "pri": 3,
           "status": "closed",
-          "platform": "分销",
+          "platform": "网批2.0",
           "openedBy": "李成斌"
+        },
+        {
+          "id": 349583,
+          "title": "【QA-PC-管理侧-多层级定价方案】批复价为0时仍能导入成功/提交成功",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "邹娟"
         },
         {
           "id": 351246,
@@ -20949,22 +20958,13 @@
           "openedBy": "邹娟"
         },
         {
-          "id": 349678,
-          "title": "【QA-PC-管理侧-资料审核】审核通过一个节点后驳回重新提交没有保存第一次的业务线设置",
+          "id": 348397,
+          "title": "【QA-PC-管理侧-限时特价】方案列表页的售卖商品数量显示成了已售商品数量",
           "severity": 3,
           "pri": 3,
           "status": "closed",
-          "platform": "网批2.0",
+          "platform": "分销",
           "openedBy": "李成斌"
-        },
-        {
-          "id": 349583,
-          "title": "【QA-PC-管理侧-多层级定价方案】批复价为0时仍能导入成功/提交成功",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "邹娟"
         }
       ],
       "active_bugs": []
@@ -21554,6 +21554,15 @@
       ],
       "resolved_bugs": [
         {
+          "id": 349549,
+          "title": "【QA-PC-用户侧-商用工程】项目单审批进度页，商品信息显示的商品不是审批通过时的商品",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
           "id": 352625,
           "title": "【QA-PC-用户侧-商用工程】项目单列表，导出文件，登录顺序缺少编号显示",
           "severity": 3,
@@ -21579,15 +21588,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "罗有文"
-        },
-        {
-          "id": 349549,
-          "title": "【QA-PC-用户侧-商用工程】项目单审批进度页，商品信息显示的商品不是审批通过时的商品",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
         }
       ],
       "active_bugs": []
@@ -21623,30 +21623,6 @@
       "overdue": 0,
       "done_tasks": [
         {
-          "id": 360164,
-          "name": "【测试】分销一件代发-正向订单部分L",
-          "consumed": 30.0,
-          "estimate": 30.0,
-          "type": "ae2_test",
-          "platform": "分销",
-          "execution": "分销平台_V1.41.0（1130分销/dev4.7）【2026】",
-          "opened_date": "2026-11-20",
-          "finished_by": "李成斌",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 360152,
-          "name": "【测试】一件代发-限时方案建设-客户库增加导单标识-店铺增加履约标识-L",
-          "consumed": 15.0,
-          "estimate": 15.0,
-          "type": "ae2_test",
-          "platform": "分销",
-          "execution": "分销平台_V1.41.0（1130分销/dev4.7）【2026】",
-          "opened_date": "2026-11-20",
-          "finished_by": "李成斌",
-          "finished_date": "2026-12-01"
-        },
-        {
           "id": 360160,
           "name": "【测试】当前账号没有财务单据审批的审核按钮权限仍能通过待办事项点击跳转到审核页面",
           "consumed": 4.0,
@@ -21666,6 +21642,30 @@
           "type": "ae2_test",
           "platform": "网批2.0",
           "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-20",
+          "finished_by": "李成斌",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 360164,
+          "name": "【测试】分销一件代发-正向订单部分L",
+          "consumed": 30.0,
+          "estimate": 30.0,
+          "type": "ae2_test",
+          "platform": "分销",
+          "execution": "分销平台_V1.41.0（1130分销/dev4.7）【2026】",
+          "opened_date": "2026-11-20",
+          "finished_by": "李成斌",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 360152,
+          "name": "【测试】一件代发-限时方案建设-客户库增加导单标识-店铺增加履约标识-L",
+          "consumed": 15.0,
+          "estimate": 15.0,
+          "type": "ae2_test",
+          "platform": "分销",
+          "execution": "分销平台_V1.41.0（1130分销/dev4.7）【2026】",
           "opened_date": "2026-11-20",
           "finished_by": "李成斌",
           "finished_date": "2026-12-01"
@@ -22968,18 +22968,6 @@
           "finished_date": "2026-12-18"
         },
         {
-          "id": 372080,
-          "name": "【产品】供应链金融资金板块专款专用",
-          "consumed": 17.0,
-          "estimate": 18.0,
-          "type": "ab2_request_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-16",
-          "finished_by": "周志杰",
-          "finished_date": "2026-12-23"
-        },
-        {
           "id": 374242,
           "name": "【产品】专款专用资金调拨逻辑优化",
           "consumed": 4.0,
@@ -22988,6 +22976,18 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
           "opened_date": "2026-12-21",
+          "finished_by": "周志杰",
+          "finished_date": "2026-12-23"
+        },
+        {
+          "id": 372080,
+          "name": "【产品】供应链金融资金板块专款专用",
+          "consumed": 17.0,
+          "estimate": 18.0,
+          "type": "ab2_request_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-16",
           "finished_by": "周志杰",
           "finished_date": "2026-12-23"
         }
