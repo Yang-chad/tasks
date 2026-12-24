@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>需求漏拆端巡检 · 2026-12-24</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Microsoft YaHei',-apple-system,sans-serif; background:#f0f2f5; color:#1f2937; padding:20px; }
+.wrap { max-width:1400px; margin:0 auto; }
+.back { display:inline-block; margin-bottom:12px; color:#1a73e8; text-decoration:none; font-size:13px; }
+.back:hover { text-decoration:underline; }
+.head { background:#fff; border-radius:14px; padding:22px 26px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.05); border-left:5px solid #1a73e8; }
+.head h1 { font-size:21px; font-weight:700; color:#111827; margin-bottom:6px; }
+.head .sub { font-size:13px; color:#6b7280; display:flex; flex-wrap:wrap; gap:16px; }
+.cards { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-bottom:16px; }
+.card { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 2px 8px rgba(0,0,0,.05); border-left:4px solid #1a73e8; }
+.card .label { font-size:12px; color:#6b7280; margin-bottom:4px; }
+.card .val { font-size:24px; font-weight:700; color:#1f2937; }
+.card .val.red { color:#ef4444; } .card .val.orange { color:#f59e0b; } .card .val.green { color:#10b981; } .card .val.gray { color:#64748b; } .card .val.blue { color:#1a73e8; }
+.card .hint { font-size:11px; color:#9ca3af; margin-top:2px; }
+.sec { background:#fff; border-radius:12px; padding:18px 22px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+.sec h2 { font-size:15px; font-weight:700; margin-bottom:12px; padding-left:10px; border-left:4px solid #1a73e8; display:flex; align-items:center; gap:8px; }
+.sec h2 .cnt { font-size:12px; font-weight:600; color:#6b7280; background:#f1f5f9; border-radius:20px; padding:2px 10px; }
+table { width:100%; border-collapse:collapse; font-size:12.5px; }
+th { background:#f8fafc; color:#475569; text-align:left; padding:9px 10px; font-weight:600; border-bottom:2px solid #e5e7eb; white-space:nowrap; }
+td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:middle; }
+tr:hover td { background:#f8fafc; }
+tr.row-high td { background:#fff5f5; }
+tr.row-high:hover td { background:#feecec; }
+tr.row-mid td { background:#fffdf5; }
+td.mono { font-family:Consolas,monospace; font-size:12px; color:#475569; white-space:nowrap; }
+td.url { color:#1a73e8; font-weight:600; }
+.name { max-width:430px; line-height:1.45; }
+.tag { display:inline-block; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600; white-space:nowrap; margin:1px 3px 1px 0; }
+.t-be { background:#dcfce7; color:#15803d; }
+.t-fe { background:#fce7f3; color:#be185d; }
+.t-mb { background:#fff7ed; color:#c2410c; }
+.t-ts { background:#e0f2fe; color:#0369a1; }
+.t-pd { background:#ede9fe; color:#6d28d9; }
+.t-ui { background:#fef3c7; color:#b45309; }
+.t-miss { background:#fee2e2; color:#b91c1c; display:inline-block; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:700; }
+.lv { display:inline-block; padding:3px 9px; border-radius:12px; font-size:11px; font-weight:700; white-space:nowrap; }
+.lv-high { background:#fee2e2; color:#b91c1c; }
+.lv-mid { background:#fef3c7; color:#b45309; }
+.lv-exempt { background:#f1f5f9; color:#64748b; }
+.lv-nodev { background:#e0f2fe; color:#0369a1; }
+.reason { color:#6b7280; font-size:11.5px; line-height:1.45; }
+.dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; }
+details > summary { cursor:pointer; list-style:none; font-size:13.5px; font-weight:700; padding:8px 0; color:#1f2937; user-select:none; }
+details > summary::-webkit-details-marker { display:none; }
+details > summary::before { content:'▸ '; color:#1a73e8; }
+details[open] > summary::before { content:'▾ '; }
+.note { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 16px; font-size:12.5px; color:#475569; line-height:1.7; }
+.note b { color:#1f2937; }
+.footer { text-align:center; color:#9ca3af; font-size:12px; margin:20px 0 6px; }
+@media (max-width:1100px){ .cards{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:700px){ .cards{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回报告中心</a>
+  <div class="head">
+    <h1>需求漏拆端巡检 · 2026-12-24</h1>
+    <div class="sub">
+      <span>扫描活跃迭代：<b>7</b> 个</span>
+      <span>未关闭需求：<b>72</b> 个</span>
+      <span>数据来源：禅道三平台（网批2.0 / 集采 / 分销）</span>
+      <span>生成时间：2026-12-24 14:11</span>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="label">未关闭需求</div><div class="val blue">72</div><div class="hint">三平台活跃迭代</div></div>
+    <div class="card"><div class="label">已拆开发任务</div><div class="val">44</div><div class="hint">含后端/前端/移动端任一</div></div>
+    <div class="card"><div class="label">🔴 高嫌疑漏拆</div><div class="val red">4</div><div class="hint">明确端信号却无对应任务</div></div>
+    <div class="card"><div class="label">🟡 待确认</div><div class="val orange">12</div><div class="hint">缺一端，无明确信号</div></div>
+    <div class="card"><div class="label">⚪ 合理豁免</div><div class="val gray">14</div><div class="hint">工时/接口/数据/调研类</div></div>
+    <div class="card"><div class="label">端覆盖率</div><div class="val green">56.8%</div><div class="hint">应拆端需求 37 个中齐备 21 个（已剔除豁免）</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>巡检清单 <span class="cnt">共 51 条</span></h2>
+    <details open><summary><span style="color:#ef4444">🔴 高嫌疑漏拆（4）</span><span class="cnt" style="margin-left:8px;font-size:12px;color:#6b7280;font-weight:400">标题/任务名含明确端信号，缺失对应端任务</span></summary><div style="margin-top:8px"><table><thead><tr><th>迭代</th><th>需求ID</th><th>需求标题</th><th>已拆角色</th><th>缺失端</th><th>产品</th><th>任务/预估</th><th>判定</th><th>建议动作</th></tr></thead><tbody><tr class="row-high"><td class="mono">4940</td><td class="url">73506</td><td class="name">专款专用经销商各类销售方案兼容改造</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span><span class="tag t-ts">测试</span></td><td><span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">48个/860h</td><td><span class="lv lv-high">🔴 高嫌疑</span></td><td class="reason">请产品/、移动端负责人确认并补建任务；若确实不涉及，在该需求下备注豁免原因</td></tr>
+<tr class="row-high"><td class="mono">4940</td><td class="url">73509</td><td class="name">专款专用新增资金调拨管理及流水类型逻辑</td><td><span class="tag t-pd">产品</span><span class="tag t-be">后端</span><span class="tag t-ts">测试</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">22个/433h</td><td><span class="lv lv-high">🔴 高嫌疑</span></td><td class="reason">请产品/前端、移动端负责人确认并补建任务；若确实不涉及，在该需求下备注豁免原因</td></tr>
+<tr class="row-high"><td class="mono">4964</td><td class="url">73995</td><td class="name">【大客户优化】GD01~12，工程单-选择销司优化与大盘关联工程单</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>钟日健</td><td class="mono">32个/472h</td><td><span class="lv lv-high">🔴 高嫌疑</span></td><td class="reason">请产品/、移动端负责人确认并补建任务；若确实不涉及，在该需求下备注豁免原因</td></tr>
+<tr class="row-high"><td class="mono">4964</td><td class="url">74241</td><td class="name">全局【审批流程】按钮-审批人员数据过滤逻辑迭代</td><td><span class="tag t-pd">产品</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>王也</td><td class="mono">57个/336h</td><td><span class="lv lv-high">🔴 高嫌疑</span></td><td class="reason">请产品/前端、移动端负责人确认并补建任务；若确实不涉及，在该需求下备注豁免原因</td></tr></tbody></table></div></details>
+<details open><summary><span style="color:#f59e0b">🟡 待确认（12）</span><span class="cnt" style="margin-left:8px;font-size:12px;color:#6b7280;font-weight:400">有开发任务但缺一端，需产品确认是否涉及</span></summary><div style="margin-top:8px"><table><thead><tr><th>迭代</th><th>需求ID</th><th>需求标题</th><th>已拆角色</th><th>缺失端</th><th>产品</th><th>任务/预估</th><th>判定</th><th>建议动作</th></tr></thead><tbody><tr class="row-mid"><td class="mono">4940</td><td class="url">73354</td><td class="name">2026 年12月UIUX优化</td><td><span class="tag t-fe">前端</span></td><td><span class="t-miss">缺移动端</span> </td><td>钟爽</td><td class="mono">3个/56h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4940</td><td class="url">73496</td><td class="name">专款专用资金账户管理-销司和商家维度</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span><span class="tag t-ts">测试</span></td><td><span class="t-miss">缺移动端</span> </td><td>王也</td><td class="mono">41个/868h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4940</td><td class="url">73511</td><td class="name">专款专用现有资金管理能力兼容改造</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span><span class="tag t-ts">测试</span></td><td><span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">71个/1166h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4940</td><td class="url">74896</td><td class="name">家用商用分批发货自提小单保存仓储费方案规则</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span><span class="tag t-ts">测试</span></td><td><span class="t-miss">缺移动端</span> </td><td>梁庆芬</td><td class="mono">6个/26h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4964</td><td class="url">69142</td><td class="name">货款账户和返利账户流水明细行业隔离改造</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">13个/208h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4964</td><td class="url">72943</td><td class="name">【违规跨区管理】审核举报单时不受理的流程及结果调整</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>胡健</td><td class="mono">5个/92h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4964</td><td class="url">73672</td><td class="name">３.0模式经销商销售方案新增销售标签及前端展示</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">48个/844h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4964</td><td class="url">73730</td><td class="name">经销商组合套餐数量限制优化</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">7个/68h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4964</td><td class="url">73731</td><td class="name">经销商日销方案复制逻辑优化</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">7个/56h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4964</td><td class="url">73782</td><td class="name">经销商优惠券新增核减功能逻辑</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">36个/492h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4964</td><td class="url">74093</td><td class="name">信用额度设置支持编辑额度生效日期</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">5个/64h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr>
+<tr class="row-mid"><td class="mono">4964</td><td class="url">74767</td><td class="name">商用预约自提配送规则配置</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>王也</td><td class="mono">8个/135h</td><td><span class="lv lv-mid">🟡 待确认</span></td><td class="reason">请产品经理确认是否涉及移动端：涉及则补拆任务，不涉及标记豁免</td></tr></tbody></table></div></details>
+<details ><summary><span style="color:#64748b">⚪ 合理豁免（14）</span><span class="cnt" style="margin-left:8px;font-size:12px;color:#6b7280;font-weight:400">命中豁免白名单（工时/接口/数据/调研），不要求拆端</span></summary><div style="margin-top:8px"><table><thead><tr><th>迭代</th><th>需求ID</th><th>需求标题</th><th>已拆角色</th><th>缺失端</th><th>产品</th><th>任务/预估</th><th>判定</th><th>建议动作</th></tr></thead><tbody><tr class="row-exempt"><td class="mono">4940</td><td class="url">74588</td><td class="name">商用修改订单接入OMS新接口</td><td><span class="tag t-pd">产品</span><span class="tag t-be">后端</span><span class="tag t-ts">测试</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>梁庆芬</td><td class="mono">5个/50h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">4964</td><td class="url">72938</td><td class="name">12月份实施日常运维需求</td><td><span class="reason">-</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>李兆杰</td><td class="mono">4个/360h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">4964</td><td class="url">72939</td><td class="name">26年12月研发测试其他任务工时（推广协助）</td><td><span class="tag t-be">后端</span><span class="tag t-ts">测试</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>李兆杰</td><td class="mono">14个/182h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">4964</td><td class="url">72940</td><td class="name">26年12月研发测试其他任务工时（工单处理与数据处理）</td><td><span class="tag t-be">后端</span><span class="tag t-ts">测试</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>李兆杰</td><td class="mono">22个/798h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">4964</td><td class="url">72941</td><td class="name">26年12月产品经理其他任务工时（业务模式调研、推广协助、材料准备与汇报、生产问题协助）</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>李兆杰</td><td class="mono">13个/295h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">4964</td><td class="url">73934</td><td class="name">【商用工程常规单不需要推送RMS】对接R和OMS接口均逻辑调整</td><td><span class="tag t-be">后端</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>钟日健</td><td class="mono">4个/73h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">4964</td><td class="url">73948</td><td class="name">【RMS与SMS的项目结果交互】SY16~18</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>钟日健</td><td class="mono">2个/16h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">4964</td><td class="url">74371</td><td class="name">活动商品回显主图接口性能优化</td><td><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>李兆杰</td><td class="mono">13个/104h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">4964</td><td class="url">74743</td><td class="name">【家用机电】机电公司上线，数据隔离逻辑处理 GD20</td><td><span class="tag t-pd">产品</span><span class="tag t-fe">前端</span><span class="tag t-be">后端</span></td><td><span class="t-miss">缺移动端</span> </td><td>钟日健</td><td class="mono">11个/124h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">4966</td><td class="url">73704</td><td class="name">活动商品回显主图接口性能优化</td><td><span class="tag t-be">后端</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>李兆杰</td><td class="mono">2个/16h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">5035</td><td class="url">74821</td><td class="name">1月份实施日常运维需求</td><td><span class="reason">-</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>李兆杰</td><td class="mono">1个/1h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">5035</td><td class="url">74822</td><td class="name">27年1月研发测试其他任务工时（推广协助）</td><td><span class="reason">-</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>李兆杰</td><td class="mono">1个/1h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">5035</td><td class="url">74823</td><td class="name">27年1月研发测试其他任务工时（工单处理与数据处理）</td><td><span class="reason">-</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>李兆杰</td><td class="mono">1个/1h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr>
+<tr class="row-exempt"><td class="mono">5035</td><td class="url">74824</td><td class="name">27年1月产品经理其他任务工时（业务模式调研、推广协助、材料准备与汇报、生产问题协助）</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>李兆杰</td><td class="mono">9个/160h</td><td><span class="lv lv-exempt">⚪ 豁免</span></td><td class="reason">仅提示，无需处理；若后续涉及界面/端上改动请补拆</td></tr></tbody></table></div></details>
+<details ><summary><span style="color:#64748b">⚪ 未拆开发任务（21）</span><span class="cnt" style="margin-left:8px;font-size:12px;color:#6b7280;font-weight:400">尚未拆任何开发任务，可能刚立项，单独列出供跟进</span></summary><div style="margin-top:8px"><table><thead><tr><th>迭代</th><th>需求ID</th><th>需求标题</th><th>已拆角色</th><th>缺失端</th><th>产品</th><th>任务/预估</th><th>判定</th><th>建议动作</th></tr></thead><tbody><tr class="row-nodev"><td class="mono">4940</td><td class="url">74437</td><td class="name">邀请码登录信息脱敏等保安全优化</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>王也</td><td class="mono">2个/4h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">4964</td><td class="url">75063</td><td class="name">销司组合套餐及限时特价销售方案，调价时的逻辑调整</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>胡健</td><td class="mono">2个/20h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">4964</td><td class="url">75106</td><td class="name">专款专用用户侧入驻改造</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>王也</td><td class="mono">2个/12h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">4964</td><td class="url">75145</td><td class="name">核算单位移动端资金账户侧改造</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">2个/8h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">4964</td><td class="url">75149</td><td class="name">商用转总部履约第三版多审批节点接单优化</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>梁庆芬</td><td class="mono">2个/16h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">4966</td><td class="url">73710</td><td class="name">奖罚单管理列表新增导出功能</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">2个/6h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5018</td><td class="url">75025</td><td class="name">专款专用资金调拨逻辑优化</td><td><span class="tag t-pd">产品</span><span class="tag t-ts">测试</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">3个/20h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5018</td><td class="url">75148</td><td class="name">商用转总部履约第三版月计划商品优化</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>梁庆芬</td><td class="mono">2个/16h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5022</td><td class="url">75064</td><td class="name">限时特价销售方案，调价时的逻辑调整，支持未购买商品的SKU删除</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>胡健</td><td class="mono">2个/8h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5023</td><td class="url">74834</td><td class="name">新增扣款模式佣金兑付功能</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">2个/66h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">74826</td><td class="name">供应链金融资金板块专款专用改造</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">2个/36h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">74828</td><td class="name">信用额度新增额度调整功能</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">2个/34h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">74830</td><td class="name">销司市场保证金奖罚管理页数据权限改造</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">2个/6h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">74832</td><td class="name">经销商返利专区商品展示逻辑改造</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>周志杰</td><td class="mono">2个/6h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">75003</td><td class="name">商品图片新增自定义模版及批量上传图片能力</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>胡健</td><td class="mono">3个/56h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">75058</td><td class="name">【家用迭代】字数拓宽/区分关联工程/上传条码逻辑规范/增加审批流弹层</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>钟日健</td><td class="mono">2个/16h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">75068</td><td class="name">商用供应链金融专款专用-贷款订单</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>梁庆芬</td><td class="mono">2个/16h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">75105</td><td class="name">需求计划规则优化迭代</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>王也</td><td class="mono">2个/150h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">75130</td><td class="name">商用供应链金融专款专用-解押发货单</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>梁庆芬</td><td class="mono">2个/16h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">75131</td><td class="name">商用供应链金融专款专用-贷款售后单</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>梁庆芬</td><td class="mono">2个/16h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr>
+<tr class="row-nodev"><td class="mono">5035</td><td class="url">75132</td><td class="name">商用供应链金融专款专用-解押售后单</td><td><span class="tag t-pd">产品</span></td><td><span class="t-miss">缺前端</span> <span class="t-miss">缺移动端</span> </td><td>梁庆芬</td><td class="mono">2个/16h</td><td><span class="lv lv-nodev">⚪ 豁免</span></td><td class="reason">确认需求是否已进入拆任务阶段；未拆则补建后端/前端/移动端任务</td></tr></tbody></table></div></details>
+  </div>
+
+  <div class="sec">
+    <h2>按迭代统计</h2>
+    <table><thead><tr><th>迭代ID</th><th>迭代名称</th><th>平台</th><th>未关闭需求</th><th>已拆开发</th><th>缺端(高+待)</th><th>高嫌疑</th><th>待确认</th></tr></thead>
+    <tbody><tr><td class="mono">4964</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>网批2.0</td><td class="num">30</td><td class="num">23</td><td class="num">10</td><td class="num" style="color:#ef4444;font-weight:700">2</td><td class="num">8</td></tr><tr><td class="mono">4940</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td>网批2.0</td><td class="num">19</td><td class="num">18</td><td class="num">6</td><td class="num" style="color:#ef4444;font-weight:700">2</td><td class="num">4</td></tr><tr><td class="mono">4966</td><td>分销平台_V1.42.0（1230分销/dev4.8）【2026】</td><td>分销</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num" style="color:#ef4444;font-weight:700">0</td><td class="num">0</td></tr><tr><td class="mono">5018</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>网批2.0</td><td class="num">4</td><td class="num">2</td><td class="num">0</td><td class="num" style="color:#ef4444;font-weight:700">0</td><td class="num">0</td></tr><tr><td class="mono">5022</td><td>集采平台_V1.34.0（0115/集采dev4.4）【2027】</td><td>集采</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num" style="color:#ef4444;font-weight:700">0</td><td class="num">0</td></tr><tr><td class="mono">5023</td><td>分销平台_V1.43.0（0115分销/dev4.9）【2027】</td><td>分销</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num" style="color:#ef4444;font-weight:700">0</td><td class="num">0</td></tr><tr><td class="mono">5035</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td>网批2.0</td><td class="num">15</td><td class="num">0</td><td class="num">0</td><td class="num" style="color:#ef4444;font-weight:700">0</td><td class="num">0</td></tr></tbody></table>
+  </div>
+
+  <div class="sec">
+    <h2>按产品负责人统计（仅列缺端）</h2>
+    <table><thead><tr><th>产品</th><th>未关闭需求</th><th>已拆开发任务</th><th>缺端</th><th>高嫌疑</th><th>待确认</th></tr></thead>
+    <tbody><tr><td>周志杰</td><td class="num">19</td><td class="num">11</td><td class="num">9</td><td class="num" style="color:#ef4444;font-weight:700">2</td><td class="num">7</td></tr><tr><td>王也</td><td class="num">6</td><td class="num">3</td><td class="num">3</td><td class="num" style="color:#ef4444;font-weight:700">1</td><td class="num">2</td></tr><tr><td>钟日健</td><td class="num">8</td><td class="num">6</td><td class="num">1</td><td class="num" style="color:#ef4444;font-weight:700">1</td><td class="num">0</td></tr><tr><td>梁庆芬</td><td class="num">22</td><td class="num">16</td><td class="num">1</td><td class="num" style="color:#ef4444;font-weight:700">0</td><td class="num">1</td></tr><tr><td>胡健</td><td class="num">5</td><td class="num">2</td><td class="num">1</td><td class="num" style="color:#ef4444;font-weight:700">0</td><td class="num">1</td></tr><tr><td>钟爽</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num" style="color:#ef4444;font-weight:700">0</td><td class="num">1</td></tr></tbody></table>
+  </div>
+
+  <div class="sec">
+    <h2>判定规则（透明可解释）</h2>
+    <div class="note">
+      <b>高嫌疑 🔴</b>：需求标题或关联任务名含前端界面词（前端/页面/界面/展示/列表/弹窗/按钮/表单/回显…）或存在 UI 设计任务，却无 <b>前端</b> 任务；或含移动端词（APP/移动端/手机/iOS/Android/小程序/H5…）却无 <b>移动端</b> 任务。<br>
+      <b>待确认 🟡</b>：有开发任务但缺前端或移动端，且无明确端信号，需产品确认是否涉及。<br>
+      <b>合理豁免 ⚪</b>：标题命中豁免白名单（工时归集 / 纯接口·集成 / 纯数据·配置 / 调研方案），且未出现明确的「前端/页面/APP」等强端信号。<br>
+      <b>未拆开发任务 ⚪</b>：仅有产品/测试/事务任务或尚无任务，可能刚立项，不纳入缺端率统计。<br>
+      端覆盖率 = 齐备需求 / (有开发任务需求 − 豁免需求)，豁免需求不要求拆前端/移动端，从分母剔除。<br>
+      角色口径：后端 = a_dev4_control / a_dev / dev / devel / control_dev / design；前端 = a_dev2_front；移动端 = a_dev6_mobile / mobile_dev；测试 = ae2_test / ae1_test_des。
+    </div>
+  </div>
+
+  <div class="footer">数据来源：禅道 ztpm.gree.com · 脚本 _missing_role_scan.py v1.0 · 生成时间 2026-12-24 14:11</div>
+</div>
+</body>
+</html>
