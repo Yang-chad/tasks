@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>未完成移动端开发任务明细</title>
+<script src="../assets/chart.umd.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; background: #f0f2f5; color: #333; padding: 20px; }
+.header { text-align: center; padding: 20px 0; }
+.header h1 { font-size: 24px; color: #1a1a2e; }
+.header p { color: #888; margin-top: 4px; }
+.cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.card { flex: 1; min-width: 120px; background: #fff; border-radius: 10px; padding: 16px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.card .num { font-size: 28px; font-weight: 700; }
+.card .label { font-size: 12px; color: #888; margin-top: 4px; }
+.card-total .num { color: #667eea; }
+.card-wait .num { color: #f5576c; }
+.card-doing .num { color: #43e97b; }
+.card-overdue .num { color: #ffa726; }
+.card-people .num { color: #4facfe; }
+.charts { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.chart-box { flex: 1; min-width: 320px; background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.chart-box h3 { font-size: 14px; color: #555; margin-bottom: 10px; text-align: center; }
+.chart-container { position: relative; height: 300px; }
+.chart-container canvas { max-height: 300px; }
+details { background: #fff; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; }
+summary { padding: 12px 16px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; user-select: none; overflow-x: auto; }
+summary::-webkit-details-marker { display: none; }
+.assignee-name { font-size: 15px; }
+.assignee-stats { display: flex; gap: 6px; flex-wrap: nowrap; margin-left: auto; flex-shrink: 0; }
+.stat-badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #eee; color: #555; font-weight: normal; }
+.stat-wait { background: #fde8e8; color: #c62828; }
+.stat-doing { background: #e8f5e9; color: #2e7d32; }
+.stat-overdue { background: #fff3e0; color: #e65100; }
+.stat-h { background: #e3f2fd; color: #1565c0; }
+.table-wrapper { overflow-x: auto; padding: 0 16px 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { background: #f5f6f8; padding: 8px 6px; text-align: left; font-weight: 600; white-space: nowrap; position: sticky; top: 0; }
+td { padding: 6px; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
+tr:hover { background: #fafbfc; }
+.badge-wait { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #fde8e8; color: #c62828; }
+.badge-doing { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #e8f5e9; color: #2e7d32; }
+.badge-pause { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #f5f5f5; color: #666; }
+.badge-overdue { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #fff3e0; color: #e65100; }
+.badge-mismatch { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; background: #fff7e6; color: #c77700; border: 1px solid #ffb84d; margin-left: 4px; }
+tr.row-mismatch { background: #fff7e6 !important; }
+tr.row-mismatch td:first-child { border-left: 3px solid #ffa726; }
+tr.row-mismatch:hover { background: #ffe7ba !important; }
+tr.row-overdue { background: #fff5f5 !important; }
+tr.row-overdue td:first-child { border-left: 3px solid #ef4444; }
+tr.row-overdue:hover { background: #fee2e2 !important; }
+.back-link { text-align: center; margin-bottom: 16px; }
+.back-link a { color: #667eea; text-decoration: none; font-size: 13px; padding: 6px 16px; border-radius: 16px; background: #e8ecf4; border: 1px solid #d0d5e0; display: inline-block; transition: background 0.2s; }
+.back-link a:hover { background: #d0d5e0; }
+.footer { text-align: center; color: #aaa; font-size: 12px; padding: 20px; }
+</style>
+</head>
+<body>
+<div class="header"><h1>未完成移动端开发任务明细</h1>
+<p>统计日期: 2026-12-24 | 总计: 80 个未完成任务 | 涉及 6 人 | 类型: 移动端开发(80)</p></div>
+<div class="back-link"><a href="index.html">← 返回报告中心</a></div>
+<div class="cards">
+<div class="card card-total"><div class="num">80</div><div class="label">任务总数</div></div>
+<div class="card card-wait"><div class="num">52</div><div class="label">待处理</div></div>
+<div class="card card-doing"><div class="num">28</div><div class="label">进行中</div></div>
+<div class="card card-overdue"><div class="num">0</div><div class="label">延期</div></div>
+<div class="card card-people"><div class="num">6</div><div class="label">负责人</div></div>
+</div>
+<div class="charts">
+<div class="chart-box"><h3>负责人任务分布 (Top6)</h3><div class="chart-container"><canvas id="barChart"></canvas></div></div>
+<div class="chart-box"><h3>任务状态分布</h3><div class="chart-container"><canvas id="statusPie"></canvas></div></div>
+<div class="chart-box"><h3>优先级分布</h3><div class="chart-container"><canvas id="priPie"></canvas></div></div>
+</div>
+<div class="details">
+<h3 style="margin-bottom:10px;">按负责人明细（点击展开）</h3>
+    <details open>
+        <summary style="background:#667eea15; border-left:4px solid #667eea;">
+            <span class="assignee-name">徐良侦</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共28个</span>
+                <span class="stat-badge stat-wait">待处理28</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估140h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余140h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>372829</td><td title="iOS管理侧订单详情页">iOS管理侧订单详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372828</td><td title="iOS用户侧订单详情页">iOS用户侧订单详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372813</td><td title="iOS用户侧订单详情">iOS用户侧订单详情</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372809</td><td title="iOS管理侧订单详情页">iOS管理侧订单详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372808</td><td title="iOS管理侧售后详情页">iOS管理侧售后详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372807</td><td title="iOS用户侧售后详情页">iOS用户侧售后详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372806</td><td title="iOS用户侧订单详情页">iOS用户侧订单详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372711</td><td title="iOS用户侧普通工程单退定金详情页">iOS用户侧普通工程单退定金详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372710</td><td title="iOS用户侧普通工程单退款详情页">iOS用户侧普通工程单退款详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372709</td><td title="iOS用户侧工程小单退款（尾款）详情页">iOS用户侧工程小单退款（尾款）详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372708</td><td title="iOS用户侧工程大单退款（定金）详情页">iOS用户侧工程大单退款（定金）详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372707</td><td title="iOS用户侧普通工程单订单详情页">iOS用户侧普通工程单订单详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372706</td><td title="iOS用户侧工程小单订单详情页">iOS用户侧工程小单订单详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372705</td><td title="iOS用户侧工程大单订单详情页">iOS用户侧工程大单订单详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372694</td><td title="iOS管理侧工程普通订单退款详情页">iOS管理侧工程普通订单退款详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372693</td><td title="iOS管理侧工程普通订单退定金详情页">iOS管理侧工程普通订单退定金详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372692</td><td title="iOS管理侧工程大单退款（尾款）详情页">iOS管理侧工程大单退款（尾款）详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372691</td><td title="iOS管理侧工程大单退款（定金）详情页">iOS管理侧工程大单退款（定金）详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372690</td><td title="iOS管理侧普通工程单订单详情页">iOS管理侧普通工程单订单详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372689</td><td title="iOS管理侧工程小单订单详情页">iOS管理侧工程小单订单详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372688</td><td title="iOS管理侧工程大单订单详情页">iOS管理侧工程大单订单详情页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372676</td><td title="iOS管理侧商用退款详情界面支持数据隔离">iOS管理侧商用退款详情界面支持数据隔离</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372675</td><td title="iOS管理侧商用订单详情界面支持数据隔离">iOS管理侧商用订单详情界面支持数据隔离</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372666</td><td title="iOS用户侧退款详情页支持运费规则修改">iOS用户侧退款详情页支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372664</td><td title="iOS用户侧待付款页支持运费规则修改">iOS用户侧待付款页支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372661</td><td title="iOS用户侧订单详情支持运费规则修改">iOS用户侧订单详情支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372654</td><td title="iOS管理侧退款详情支持运费规则修改">iOS管理侧退款详情支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372652</td><td title="iOS订单管理详情支持运费规则修改">iOS订单管理详情支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#f093fb15; border-left:4px solid #f093fb;">
+            <span class="assignee-name">张其辉</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共26个</span>
+                <span class="stat-badge stat-wait">待处理0</span>
+                <span class="stat-badge stat-doing">进行中26</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估128h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余128h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>372826</td><td title="Android管理侧订单详情页">Android管理侧订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372825</td><td title="Android用户侧订单详情页">Android用户侧订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372803</td><td title="Android管理侧订单详情页">Android管理侧订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372802</td><td title="Android管理侧售后详情页">Android管理侧售后详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372801</td><td title="Android用户侧售后详情页">Android用户侧售后详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372800</td><td title="Android用户侧订单详情页">Android用户侧订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372704</td><td title="Android用户侧普通工程单退定金详情页">Android用户侧普通工程单退定金详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372703</td><td title="Android用户侧普通工程单退款详情页">Android用户侧普通工程单退款详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372702</td><td title="Android用户侧工程小单退款（尾款）详情页">Android用户侧工程小单退款（尾款）详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372701</td><td title="Android用户侧工程大单退款（定金）详情页">Android用户侧工程大单退款（定金）详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372700</td><td title="Android用户侧普通工程单订单详情页">Android用户侧普通工程单订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372699</td><td title="Android用户侧工程小单订单详情页">Android用户侧工程小单订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372698</td><td title="Android用户侧工程大单订单详情页">Android用户侧工程大单订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372687</td><td title="Android管理侧工程普通订单退款详情页">Android管理侧工程普通订单退款详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372686</td><td title="Android管理侧工程普通订单退定金详情页">Android管理侧工程普通订单退定金详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372685</td><td title="Android管理侧工程大单退款（尾款）详情页">Android管理侧工程大单退款（尾款）详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372684</td><td title="Android管理侧工程大单退款（定金）详情页">Android管理侧工程大单退款（定金）详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372683</td><td title="Android管理侧普通工程单订单详情页">Android管理侧普通工程单订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372682</td><td title="Android管理侧工程小单订单详情页">Android管理侧工程小单订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372681</td><td title="Android管理侧工程大单订单详情页">Android管理侧工程大单订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372674</td><td title="Android管理侧商用退款详情界面支持数据隔离">Android管理侧商用退款详情界面支持数据隔离</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372673</td><td title="Android管理侧商用订单详情界面支持数据隔离">Android管理侧商用订单详情界面支持数据隔离</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372660</td><td title="Android用户侧退款详情页支持运费规则修改">Android用户侧退款详情页支持运费规则修改</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372655</td><td title="Android用户侧订单详情支持运费规则修改">Android用户侧订单详情支持运费规则修改</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372653</td><td title="Android管理侧退款详情支持运费规则修改">Android管理侧退款详情支持运费规则修改</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372651</td><td title="Android订单管理详情支持运费规则修改">Android订单管理详情支持运费规则修改</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#4facfe15; border-left:4px solid #4facfe;">
+            <span class="assignee-name">张春杰</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共11个</span>
+                <span class="stat-badge stat-wait">待处理11</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估82h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余82h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>372451</td><td title="【iOS - 商用优化】SY19 ：绑定真实商品获取阶梯价与工商校验优化">【iOS - 商用优化】SY19 ：绑定真实商品获取阶梯价与工商校验优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>372450</td><td title="【iOS - 商用优化】SY14 ： 绑定真实商品获取阶梯价与工商校验优化">【iOS - 商用优化】SY14 ： 绑定真实商品获取阶梯价与工商校验优化</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>374927</td><td title="[ios] 【GC27】工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏！">[ios] 【GC27】工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏！</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>374926</td><td title="[ios]【GC22】管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息">[ios]【GC22】管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>15</td><td>0</td><td>15</td></tr>
+<tr><td>374925</td><td title="[ios]【GC20】管理端“待提货”工程单，新增功能“提货异常终止">[ios]【GC20】管理端“待提货”工程单，新增功能“提货异常终止</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>15</td><td>0</td><td>15</td></tr>
+<tr><td>372830</td><td title="iOS用户侧下单页">iOS用户侧下单页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372812</td><td title="iOS用户侧下单页">iOS用户侧下单页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372805</td><td title="iOS用户侧下单页">iOS用户侧下单页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372804</td><td title="iOS用户侧购物车">iOS用户侧购物车</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372663</td><td title="iOS用户侧下小单页支持运费规则修改">iOS用户侧下小单页支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372662</td><td title="iOS用户侧下单页支持运费规则修改">iOS用户侧下单页支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#43e97b15; border-left:4px solid #43e97b;">
+            <span class="assignee-name">陈灿茂</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共11个</span>
+                <span class="stat-badge stat-wait">待处理9</span>
+                <span class="stat-badge stat-doing">进行中2</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估82h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余82h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>372811</td><td title="Android用户侧订单详情页">Android用户侧订单详情页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372810</td><td title="Android用户侧下单页">Android用户侧下单页</td><td><span class="badge-doing">进行中</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>374924</td><td title="[android] 【GC27】工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏！">[android] 【GC27】工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏！</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>374923</td><td title="[android]【GC22】管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息">[android]【GC22】管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>15</td><td>0</td><td>15</td></tr>
+<tr><td>374921</td><td title="[android]【GC20】管理端“待提货”工程单，新增功能“提货异常终止">[android]【GC20】管理端“待提货”工程单，新增功能“提货异常终止</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>15</td><td>0</td><td>15</td></tr>
+<tr><td>374897</td><td title="【Android】11月份ui走查">【Android】11月份ui走查</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372827</td><td title="Android用户侧下单页">Android用户侧下单页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372799</td><td title="Android用户侧下单页">Android用户侧下单页</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372658</td><td title="Android用户侧待付款页支持运费规则修改">Android用户侧待付款页支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372657</td><td title="Android用户侧下小单页支持运费规则修改">Android用户侧下小单页支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372656</td><td title="Android用户侧下单页支持运费规则修改">Android用户侧下单页支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#f5576c15; border-left:4px solid #f5576c;">
+            <span class="assignee-name">吴炜欣</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共2个</span>
+                <span class="stat-badge stat-wait">待处理2</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估16h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余16h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>372131</td><td title="【iOS】我的账户核算单位维度收款卡号展示">【iOS】我的账户核算单位维度收款卡号展示</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td>2026-12-25</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>372665</td><td title="iOS用户侧申请退款页支持运费规则修改">iOS用户侧申请退款页支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+    <details>
+        <summary style="background:#ffa72615; border-left:4px solid #ffa726;">
+            <span class="assignee-name">黄宇安</span>
+            <span class="assignee-stats">
+                <span class="stat-badge">共2个</span>
+                <span class="stat-badge stat-wait">待处理2</span>
+                <span class="stat-badge stat-doing">进行中0</span>
+                <span class="stat-badge stat-overdue">延期0</span>
+                <span class="stat-badge stat-h">预估12h</span>
+                <span class="stat-badge stat-h">消耗0h</span>
+                <span class="stat-badge stat-h">剩余12h</span>
+            </span>
+        </summary>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>任务名称</th><th>状态</th><th>优先级</th><th>类型</th><th>执行</th><th>截止日期</th><th>延期</th><th>预估h</th><th>消耗h</th><th>剩余h</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>372798</td><td title="Android用户侧购物车">Android用户侧购物车</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>372659</td><td title="Android用户侧申请退款页支持运费规则修改">Android用户侧申请退款页支持运费规则修改</td><td><span class="badge-wait">待处理</span></td><td>3-中</td><td>移动端开发</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td>2027-01-07</td><td></td><td>8</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+<div class="footer">禅道项目管理系统 · 自动生成于 2026-12-24</div>
+<script>
+new Chart(document.getElementById('barChart'),{type:'bar',data:{labels:["\u5f90\u826f\u4fa6", "\u5f20\u5176\u8f89", "\u5f20\u6625\u6770", "\u9648\u707f\u8302", "\u5434\u709c\u6b23", "\u9ec4\u5b87\u5b89"],datasets:[{label:'未完成任务数',data:[28, 26, 11, 11, 2, 2],backgroundColor:["#667eea", "#f093fb", "#4facfe", "#43e97b", "#f5576c", "#ffa726"],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+new Chart(document.getElementById('statusPie'),{type:'pie',data:{labels:["\u5f85\u5904\u7406", "\u8fdb\u884c\u4e2d"],datasets:[{data:[52, 28],backgroundColor:["#f5576c", "#43e97b"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+new Chart(document.getElementById('priPie'),{type:'pie',data:{labels:["3-\u4e2d"],datasets:[{data:[80],backgroundColor:["#4facfe"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+</script>
+</body>
+</html>
