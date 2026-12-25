@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>近5日新增任务明细 — 2026-12-25</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Microsoft YaHei','微软雅黑',sans-serif; background:#f0f2f5; color:#333; padding:20px; }
+.header { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); color:#fff; padding:28px 32px; border-radius:12px; margin-bottom:20px; }
+.header h1 { font-size:22px; margin-bottom:6px; }
+.header .sub { font-size:13px; opacity:0.75; }
+.summary { display:flex; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
+.summary .card { background:#fff; border-radius:10px; padding:16px 20px; min-width:100px; text-align:center; box-shadow:0 1px 4px rgba(0,0,0,0.06); flex:1; }
+.summary .card .num { font-size:26px; font-weight:700; }
+.summary .card .label { font-size:12px; color:#888; margin-top:4px; }
+.section { background:#fff; border-radius:10px; padding:20px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+details.day-details { background:#fff; border-radius:10px; margin-bottom:12px; box-shadow:0 1px 4px rgba(0,0,0,0.06); overflow:hidden; }
+details.day-details summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px; padding:14px 20px; font-size:15px; font-weight:600; color:#333; border-left:4px solid #667eea; user-select:none; }
+details.day-details summary::-webkit-details-marker { display:none; }
+details.day-details summary::before { content:"▸"; color:#667eea; font-size:12px; transition:transform 0.2s; flex-shrink:0; }
+details.day-details[open] > summary::before { transform:rotate(90deg); }
+details.day-details summary .day-week { font-weight:400; color:#888; font-size:13px; }
+details.day-details summary .day-count { margin-left:auto; font-weight:600; color:#667eea; font-size:13px; }
+.day-content { padding:0 20px 20px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:8px 10px; text-align:left; border-bottom:1px solid #f0f0f0; }
+th { background:#f8f9fa; color:#555; font-weight:600; white-space:nowrap; }
+tr:hover { background:#f8f9ff; }
+.badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; }
+.badge-wait { background:#fff3e0; color:#e65100; }
+.badge-doing { background:#e8f5e9; color:#2e7d32; }
+.badge-done { background:#e3f2fd; color:#1565c0; }
+.badge-pause { background:#fce4ec; color:#c62828; }
+.pri-1 { color:#f5576c; font-weight:700; }
+.pri-2 { color:#ffa726; font-weight:600; }
+.pri-3 { color:#888; }
+.back-btn { display:inline-block; margin-bottom:16px; color:#667eea; text-decoration:none; font-size:13px; }
+.back-btn:hover { text-decoration:underline; }
+.role-bar { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+.platform-tag { display:inline-block; padding:1px 6px; border-radius:4px; font-size:10px; background:#f0f0f0; color:#666; }
+.empty { color:#999; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-btn">← 返回报告中心</a>
+<div class="header">
+  <h1>📋 近5日新增任务明细</h1>
+  <div class="sub">2026-12-25 | 近5天共 87 个新增任务</div>
+</div>
+
+<div class="summary">
+  <div class="card"><div class="num">0</div><div class="label">12-25</div></div>
+  <div class="card"><div class="num">50</div><div class="label">12-24</div></div>
+  <div class="card"><div class="num">24</div><div class="label">12-23</div></div>
+  <div class="card"><div class="num">3</div><div class="label">12-22</div></div>
+  <div class="card"><div class="num">10</div><div class="label">12-21</div></div>
+</div>
+<details class="day-details"><summary><span class="day-date">2026-12-25</span><span class="day-week">周五</span><span class="day-count">0 个</span></summary><div class="day-content"><p class="empty">当日无新建任务</p></div></details>
+<details class="day-details"><summary><span class="day-date">2026-12-24</span><span class="day-week">周四</span><span class="day-count">50 个</span></summary><div class="day-content">
+  <table>
+    <thead><tr><th>ID</th><th>任务名称</th><th>角色</th><th>优先级</th><th>负责人</th><th>状态</th><th>预估</th><th>所属迭代</th><th>平台</th></tr></thead>
+    <tbody>
+      <tr><td>375212</td><td>【测试】网批安全测试--web端修改密码、验证码、系统安全checklist</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>邹娟</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375213</td><td>【测试】网批安全测试--web端收货地址</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>江小芳</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375214</td><td>【测试】网批安全测试--web端业务审批流程</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>龙泽英</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375215</td><td>【测试】网批安全测试--web端销司订单</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>伍镓烨</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375216</td><td>【测试】网批安全测试--web端3.0经销商订单</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>刘孝亮</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375217</td><td>【测试】网批安全测试--web端4.0经销商订单</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>李成斌</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375218</td><td>【测试】网批安全测试--web端经销商订单列表</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>马腾</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375219</td><td>【测试】网批安全测试--App和系统权限设计规范</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>陈嘉劲</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375220</td><td>【测试】分销安全测试--App和web端</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>罗有文</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375221</td><td>【测试】分销安全测试--web端、系统权限设计规范和系统安全checklist</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>匡军</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375222</td><td>【测试】集采安全测试--web端</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>李文清</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375223</td><td>【测试】集采安全测试--系统权限设计规范和系统安全checklist</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>李学鹍</td><td><span class="badge badge-wait">待处理</span></td><td>21h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375230</td><td>【测试】专款专用资金调拨逻辑优化后全功能回归</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>7h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375234</td><td>【测试设计】商用优化--SY11、12-报表导出</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>李学鹍</td><td><span class="badge badge-done">已完成</span></td><td>3h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375235</td><td>【测试设计】商用优化--SY13、14-工程参数配置与绑定真实商品获取阶梯价</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>刘孝亮</td><td><span class="badge badge-wait">待处理</span></td><td>3h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375236</td><td>【测试设计】商用优化--SY19-工商校验优化</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>李文清</td><td><span class="badge badge-wait">待处理</span></td><td>3h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375237</td><td>【测试】商用优化--SY11、12、13、14、19PC端</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>江小芳</td><td><span class="badge badge-doing">进行中</span></td><td>8h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375238</td><td>【测试】商用优化--SY19、14安卓+H5</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>刘孝亮</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375239</td><td>【测试】商用优化--SY14、19IOS</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>李文清</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375275</td><td>【测试设计】现汇维护管理列表和检验PC+APP</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>马腾</td><td><span class="badge badge-wait">待处理</span></td><td>4h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375276</td><td>【测试】现汇维护管理列表和检验PC+APP</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>马腾</td><td><span class="badge badge-wait">待处理</span></td><td>16h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375277</td><td>【测试设计】现汇入账记录的功能，确认充值、关闭充值的功能</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>李成斌</td><td><span class="badge badge-wait">待处理</span></td><td>4h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375278</td><td>【测试】现汇入账记录的功能，确认充值、关闭充值的功能</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>李成斌</td><td><span class="badge badge-wait">待处理</span></td><td>16h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375279</td><td>【测试设计】跟FMS联调进行核算单位充值，是否充值成功，流水是否正确，验证关系图的按核算单位维度现汇认款场景</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>4h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375280</td><td>【测试】跟FMS联调进行核算单位充值，是否充值成功，流水是否正确，验证关系图的按核算单位维度现汇认款场景</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>罗有文</td><td><span class="badge badge-wait">待处理</span></td><td>16h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375281</td><td>【总任务】商用供应链金融专款专用-解押售后单</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375282</td><td>【总任务】商用供应链金融专款专用-贷款售后单</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375283</td><td>【总任务】商用供应链金融专款专用-解押发货单</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375284</td><td>【产品】商用供应链金融专款专用-解押售后单</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>梁庆芬</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375285</td><td>【产品】商用供应链金融专款专用-贷款售后单</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>梁庆芬</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375286</td><td>【产品】商用供应链金融专款专用-解押发货单</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>梁庆芬</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375359</td><td>【总任务】商用转总部履约第三版月计划商品优化</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-wait">待处理</span></td><td>14h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375360</td><td>【产品】商用转总部履约第三版月计划商品优化</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>梁庆芬</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375361</td><td>【总任务】商用转总部履约第三版多审批节点接单优化</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375362</td><td>【总任务】核算单位移动端资金账户侧改造</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-doing">进行中</span></td><td>4h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375363</td><td>【产品】商用转总部履约第三版多审批节点接单优化</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>梁庆芬</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375364</td><td>【产品】核算单位移动端资金账户侧改造</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>周志杰</td><td><span class="badge badge-doing">进行中</span></td><td>4h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375382</td><td>【后端】销司组合套餐【项目申请】类型迭代</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>卢鑫</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375383</td><td>【后端】销司限时特价【项目申请】类型迭代</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>何嘉宝</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375384</td><td>【后端】网批销司限时特价和销司限时特价订单SKUID下单情况（通过该销售方案ID+SKU可以找到对应的有效订单，且该订单对应的该SKU订单行没有全部退款）接口提供</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>孙元通</td><td><span class="badge badge-doing">进行中</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375387</td><td>【后端】集采限时特价订单SKUID下单情况（通过该销售方案ID+SKU可以找到对应的有效订单，且该订单对应的该SKU订单行没有全部退款）接口提供</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>孙元通</td><td><span class="badge badge-doing">进行中</span></td><td>8h</td><td>集采平台_V1.34.0（0115/集采dev4.4）【2027】</td><td><span class="platform-tag">集采</span></td></tr>
+      <tr><td>375388</td><td>【后端】集采限时特价【项目申请】迭代</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>何嘉宝</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>集采平台_V1.34.0（0115/集采dev4.4）【2027】</td><td><span class="platform-tag">集采</span></td></tr>
+      <tr><td>375389</td><td>【pc管理】销司组合套餐方案调价时定价类型为‘’项目申请‘’商品逻辑调整</td><td><span class="role-bar" style="background:#db2777"></span>前端</td><td class="pri-3">3-中</td><td>范文玉</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375390</td><td>【pc管理】销司限时特价活动方案调价时定价类型为‘’项目申请‘’商品逻辑调整</td><td><span class="role-bar" style="background:#db2777"></span>前端</td><td class="pri-3">3-中</td><td>范文玉</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375391</td><td>【pc管理】限时特价活动方案调价时定价类型为‘项目申请’的商品逻辑调整</td><td><span class="role-bar" style="background:#db2777"></span>前端</td><td class="pri-3">3-中</td><td>范文玉</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>集采平台_V1.34.0（0115/集采dev4.4）【2027】</td><td><span class="platform-tag">集采</span></td></tr>
+      <tr><td>375401</td><td>限时特价方案-调价-删除场景逻辑优化 需求设计</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>王也</td><td><span class="badge badge-done">已完成</span></td><td>1h</td><td>分销平台_V1.43.0（0115分销/dev4.9）【2027】</td><td><span class="platform-tag">分销</span></td></tr>
+      <tr><td>375402</td><td>【总任务】 限时特价方案-调价-删除场景逻辑优化</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>李兆杰</td><td><span class="badge badge-doing">进行中</span></td><td>17h</td><td>分销平台_V1.43.0（0115分销/dev4.9）【2027】</td><td><span class="platform-tag">分销</span></td></tr>
+      <tr><td>375403</td><td>【后端】分销一件代发（限时特价）订单SKUID下单情况（通过该销售方案ID+SKU可以找到对应的有效订单，且该订单对应的该SKU订单行没有全部退款）接口提供</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>孙元通</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>分销平台_V1.43.0（0115分销/dev4.9）【2027】</td><td><span class="platform-tag">分销</span></td></tr>
+      <tr><td>375404</td><td>【后端】分销一件代发（限时特价）【项目申请】迭代</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>何嘉宝</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>分销平台_V1.43.0（0115分销/dev4.9）【2027】</td><td><span class="platform-tag">分销</span></td></tr>
+      <tr><td>375411</td><td>【测试】商用转总部履约第三版月计划商品优化</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>匡军</td><td><span class="badge badge-wait">待处理</span></td><td>6h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+    </tbody>
+  </table>
+</div>
+</details>
+<details class="day-details"><summary><span class="day-date">2026-12-23</span><span class="day-week">周三</span><span class="day-count">24 个</span></summary><div class="day-content">
+  <table>
+    <thead><tr><th>ID</th><th>任务名称</th><th>角色</th><th>优先级</th><th>负责人</th><th>状态</th><th>预估</th><th>所属迭代</th><th>平台</th></tr></thead>
+    <tbody>
+      <tr><td>374879</td><td>【后端】oms--rms传输技术方案对接-技术方案设计</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>孙元通</td><td><span class="badge badge-doing">进行中</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374880</td><td>【后端】rms对接--商用工程订单接单推送对接</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>孙元通</td><td><span class="badge badge-doing">进行中</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374881</td><td>【后端】oms对接--商用工程订单接单推送对接</td><td><span class="role-bar" style="background:#10b981"></span>后端</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374897</td><td>【Android】11月份ui走查</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>陈灿茂</td><td><span class="badge badge-wait">待处理</span></td><td>4h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374921</td><td>[android]【GC20】管理端“待提货”工程单，新增功能“提货异常终止</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>陈灿茂</td><td><span class="badge badge-wait">待处理</span></td><td>15h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374923</td><td>[android]【GC22】管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>陈灿茂</td><td><span class="badge badge-wait">待处理</span></td><td>15h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374924</td><td>[android] 【GC27】工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏！</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>陈灿茂</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374925</td><td>[ios]【GC20】管理端“待提货”工程单，新增功能“提货异常终止</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>张春杰</td><td><span class="badge badge-wait">待处理</span></td><td>15h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374926</td><td>[ios]【GC22】管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>张春杰</td><td><span class="badge badge-wait">待处理</span></td><td>15h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374927</td><td>[ios] 【GC27】工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏！</td><td><span class="role-bar" style="background:#ea580c"></span>移动端</td><td class="pri-3">3-中</td><td>张春杰</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374938</td><td>【产品】需求计划规则优化迭代需求调研需求设计</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>王也</td><td><span class="badge badge-done">已完成</span></td><td>75h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374939</td><td>【产品】商用业务经理办事处和部长任务统计方案沟通会</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>王也</td><td><span class="badge badge-done">已完成</span></td><td>5h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374948</td><td>【产品】商家行为切片看板(系统)需求调研</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>王也</td><td><span class="badge badge-done">已完成</span></td><td>2h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374949</td><td>【产品】商用业务经理办事处和部长任务统计方案沟通会</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>王也</td><td><span class="badge badge-done">已完成</span></td><td>3h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374955</td><td>【产品】京东供销逆向扣款流程调研</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>王也</td><td><span class="badge badge-done">已完成</span></td><td>4h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374976</td><td>【产品】专款专用用户侧入驻改造需求调研需求设计</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>王也</td><td><span class="badge badge-done">已完成</span></td><td>6h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375001</td><td>【总任务】需求计划规则优化迭代</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>杨除德</td><td><span class="badge badge-done">已完成</span></td><td>75h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375002</td><td>【总任务】商用供应链金融专款专用-贷款订单</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375003</td><td>【总任务】【家用迭代】字数拓宽/区分关联工程/上传条码逻辑规范/增加审批流弹层</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375004</td><td>【产品】商用供应链金融专款专用-贷款订单</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>梁庆芬</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375005</td><td>【产品】【家用迭代】字数拓宽/区分关联工程/上传条码逻辑规范/增加审批流弹层</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>钟日健</td><td><span class="badge badge-wait">待处理</span></td><td>8h</td><td>网批模式_V2.93.0（0125/feature_27.11.v2）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375006</td><td>【总任务】专款专用用户侧入驻改造</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>杨除德</td><td><span class="badge badge-done">已完成</span></td><td>6h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375007</td><td>【总任务】销司组合套餐及限时特价销售方案，调价时的逻辑调整</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>杨除德</td><td><span class="badge badge-doing">进行中</span></td><td>50h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>375008</td><td>【总任务】限时特价销售方案，调价时的逻辑调整，支持未购买商品的SKU删除</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-doing">进行中</span></td><td>28h</td><td>集采平台_V1.34.0（0115/集采dev4.4）【2027】</td><td><span class="platform-tag">集采</span></td></tr>
+    </tbody>
+  </table>
+</div>
+</details>
+<details class="day-details"><summary><span class="day-date">2026-12-22</span><span class="day-week">周二</span><span class="day-count">3 个</span></summary><div class="day-content">
+  <table>
+    <thead><tr><th>ID</th><th>任务名称</th><th>角色</th><th>优先级</th><th>负责人</th><th>状态</th><th>预估</th><th>所属迭代</th><th>平台</th></tr></thead>
+    <tbody>
+      <tr><td>374433</td><td>【总任务】专款专用资金调拨逻辑优化</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>10h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374631</td><td>【产品】销司组合套餐及限时特价销售方案，调价时的逻辑调整需求的产品设计</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>10h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374632</td><td>【产品】限时特价销售方案，调价时的逻辑调整需求的产品设计</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>胡健</td><td><span class="badge badge-doing">进行中</span></td><td>4h</td><td>集采平台_V1.34.0（0115/集采dev4.4）【2027】</td><td><span class="platform-tag">集采</span></td></tr>
+    </tbody>
+  </table>
+</div>
+</details>
+<details class="day-details"><summary><span class="day-date">2026-12-21</span><span class="day-week">周一</span><span class="day-count">10 个</span></summary><div class="day-content">
+  <table>
+    <thead><tr><th>ID</th><th>任务名称</th><th>角色</th><th>优先级</th><th>负责人</th><th>状态</th><th>预估</th><th>所属迭代</th><th>平台</th></tr></thead>
+    <tbody>
+      <tr><td>373925</td><td>【测试设计】网批1215版本测试计划整理和测试任务分配及测试进度跟进</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>32h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>373926</td><td>【测试设计】网批1220版本测试计划整理和测试任务分配及测试进度跟进</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>42h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>373927</td><td>【测试设计】网批1225版本测试计划整理和测试任务分配及测试进度跟进</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>李学鹍</td><td><span class="badge badge-wait">待处理</span></td><td>15h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>373928</td><td>【测试设计】网批0107版本测试计划整理和测试任务分配及测试进度跟进</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>李学鹍</td><td><span class="badge badge-wait">待处理</span></td><td>32h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>373949</td><td>【测试设计】专款专用发版前的准备及问题协调工作</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>25h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>373952</td><td>【测试】专款专用整个功能主流程验证测试</td><td><span class="role-bar" style="background:#0284c7"></span>测试</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>25h</td><td>网批模式_V2.91.0（1220/feature_26.12.v2）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>373958</td><td>商用订单展示业务经理-APP</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>钟爽</td><td><span class="badge badge-wait">待处理</span></td><td>10h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>373959</td><td>商用订单展示业务经理-协同</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>钟爽</td><td><span class="badge badge-wait">待处理</span></td><td>10h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>373960</td><td>商用订单展示业务经理-PC</td><td><span class="role-bar" style="background:#64748b"></span>其他</td><td class="pri-3">3-中</td><td>钟爽</td><td><span class="badge badge-wait">待处理</span></td><td>10h</td><td>网批模式_V2.92.0（0107/feature_27.11.v1）【2027】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+      <tr><td>374242</td><td>【产品】专款专用资金调拨逻辑优化</td><td><span class="role-bar" style="background:#7c3aed"></span>产品</td><td class="pri-3">3-中</td><td>-</td><td><span class="badge badge-done">已关闭</span></td><td>3h</td><td>网批模式_V2.91.1（1225/feature_26.12.v3）【2026】</td><td><span class="platform-tag">网批2.0</span></td></tr>
+    </tbody>
+  </table>
+</div>
+</details>
+</body>
+</html>
