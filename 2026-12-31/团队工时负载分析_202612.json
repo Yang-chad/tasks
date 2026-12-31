@@ -1,13 +1,13 @@
 {
   "summary": {
-    "total_done": 1138,
-    "total_active": 570,
-    "total_month_hours": 9135.7,
-    "total_estimate": 14168.0,
+    "total_done": 1144,
+    "total_active": 565,
+    "total_month_hours": 9323.7,
+    "total_estimate": 14176.0,
     "total_members": 53,
-    "total_overdue": 15,
+    "total_overdue": 10,
     "reference_hours": 184,
-    "report_time": "2026-12-31 11:17:29",
+    "report_time": "2026-12-31 14:23:04",
     "month": "2026年12月"
   },
   "members": [
@@ -2705,6 +2705,15 @@
       ],
       "resolved_bugs": [
         {
+          "id": 354594,
+          "title": "【QA-安卓-管理侧-商用转总部履约多审批节点优化】一个大单的可发货数量全部小于3个小单的订购数量，再第一个节点所有小单",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "匡军"
+        },
+        {
           "id": 354461,
           "title": "【QA-安卓-管理侧-商用改总部履约多节点优化】商用一层订单第一个节点修改了总部发货数量，第二个节点没有加载展示第一个节",
           "severity": 3,
@@ -2993,7 +3002,16 @@
           "openedBy": "刘孝亮"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 354605,
+          "title": "【QA-安卓-管理侧-商用工程订单】售后详情页-工程信息中，查看按钮展示不全，且工程信息数据应靠右展示",
+          "severity": 4,
+          "pri": 4,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "黄宇安",
@@ -3565,6 +3583,15 @@
           "openedBy": "刘孝亮"
         },
         {
+          "id": 353336,
+          "title": "【QA-安卓-安全-界面切换保护-输入支付密码】界面切出再切入，重复2-8次会出现系统发生异常，停止运行",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
           "id": 350037,
           "title": "【QA-安卓-管理侧-经营信息变更】申请变更经营信息，底部业务线经营区域，没有自动勾选加载",
           "severity": 3,
@@ -3662,15 +3689,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "江小芳"
-        },
-        {
-          "id": 353336,
-          "title": "【QA-安卓-安全-界面切换保护-输入支付密码】界面切出再切入，重复2-8次会出现系统发生异常，停止运行",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
         },
         {
           "id": 352309,
@@ -5835,6 +5853,24 @@
           "openedBy": "陈嘉劲"
         },
         {
+          "id": 354555,
+          "title": "【QA-H5-管理侧-家用工程】未提交提货异常终止信息，会展示卡片信息",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 354552,
+          "title": "【QA-PC-用户侧-家用工程】”待提交资料”状态，全订单退款，到了资料有效期时间，工程单失效，详情页提示文案错误",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
           "id": 354519,
           "title": "【QA-PC-管理侧-家用工程】未提交提货异常终止信息，会展示卡片信息",
           "severity": 3,
@@ -6114,32 +6150,15 @@
           "openedBy": "刘孝亮"
         }
       ],
-      "active_bugs": [
-        {
-          "id": 354555,
-          "title": "【QA-H5-管理侧-家用工程】未提交提货异常终止信息，会展示卡片信息",
-          "severity": 3,
-          "pri": 3,
-          "status": "active",
-          "platform": "网批2.0"
-        },
-        {
-          "id": 354552,
-          "title": "【QA-PC-用户侧-家用工程】”待提交资料”状态，全订单退款，到了资料有效期时间，工程单失效，详情页提示文案错误",
-          "severity": 3,
-          "pri": 3,
-          "status": "active",
-          "platform": "网批2.0"
-        }
-      ]
+      "active_bugs": []
     },
     {
       "name": "艾思芹",
       "role": "前端",
       "type_counts": {
         "产品": 0,
-        "后端": 3,
-        "前端": 65,
+        "后端": 0,
+        "前端": 68,
         "移动端": 0,
         "测试": 0,
         "其他": 0
@@ -6840,7 +6859,7 @@
           "name": "【PC用户】家用订单详情",
           "status": "wait",
           "pri": 3,
-          "type": "devel",
+          "type": "a_dev2_front",
           "estimate": 4.0,
           "consumed": 0.0,
           "left": 4.0,
@@ -6854,7 +6873,7 @@
           "name": "【PC管理】商用订单接单页（零售和工程的一层、二层）",
           "status": "wait",
           "pri": 3,
-          "type": "devel",
+          "type": "a_dev2_front",
           "estimate": 8.0,
           "consumed": 0.0,
           "left": 8.0,
@@ -6868,7 +6887,7 @@
           "name": "【H5管理】商用订单接单页（零售和工程的一层、二层）",
           "status": "wait",
           "pri": 3,
-          "type": "devel",
+          "type": "a_dev2_front",
           "estimate": 8.0,
           "consumed": 0.0,
           "left": 8.0,
@@ -7412,7 +7431,24 @@
           "openedBy": "马腾"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 354610,
+          "title": "【QA-安卓-用户侧-商用预约发货日期配置】零售配送，先修改可截止修改日期时间为0，然后再点击修改日期，别选择时间，点击",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 354589,
+          "title": "【QA-PC-管理侧-商用转总部履约多审批节点优化】一个大单的可发货数量全部小于3个小单的订购数量，再第一个节点所有小单",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "罗有文",
@@ -8769,7 +8805,7 @@
           "title": "【QA-IOS-用户侧-商用预约发货日期配置】零售的配送，修改了可修改时间范围。没有实时更新",
           "severity": 3,
           "pri": 3,
-          "status": "resolved",
+          "status": "closed",
           "platform": "网批2.0",
           "openedBy": "马腾"
         },
@@ -9044,7 +9080,24 @@
           "openedBy": "伍镓烨"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 354613,
+          "title": "【QA-IOS-用户侧-商用工程订单】订单详情页-商品行中，仍展示工程基本信息",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
+        {
+          "id": 354596,
+          "title": "【QA-安卓-管理侧-商用转总部履约多审批节点优化】一个大单的可发货数量全部小于3个小单的订购数量，再第一个节点所有小单",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "卢鑫",
@@ -9889,6 +9942,18 @@
           "finished_date": "2026-12-19"
         },
         {
+          "id": 371767,
+          "name": "【PC用户】个人中心-申请退款配送运费明细表格&amp;&amp;运费规则弹窗",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev2_front",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-15",
+          "finished_by": "李漫嘉",
+          "finished_date": "2026-12-20"
+        },
+        {
           "id": 365411,
           "name": "【PC用户】经销商下单页面自提订单记录专款专用和核算单位",
           "consumed": 8.0,
@@ -9909,18 +9974,6 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
           "opened_date": "2026-12-02",
-          "finished_by": "李漫嘉",
-          "finished_date": "2026-12-20"
-        },
-        {
-          "id": 371767,
-          "name": "【PC用户】个人中心-申请退款配送运费明细表格&amp;&amp;运费规则弹窗",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev2_front",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-15",
           "finished_by": "李漫嘉",
           "finished_date": "2026-12-20"
         },
@@ -11329,6 +11382,15 @@
           "openedBy": "李成斌"
         },
         {
+          "id": 353121,
+          "title": "【QA-PC-管理侧-安全-经销商信用额度】审核不属于该员工管理的单据，能够审核成功",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "龙泽英"
+        },
+        {
           "id": 351326,
           "title": "【QA-PC-用户侧-商用工程】当前处于新建/代客申请项目单页面，管理侧取消所选业务线后，项目单仍可以正常提交成功",
           "severity": 3,
@@ -11345,15 +11407,6 @@
           "status": "closed",
           "platform": "网批2.0",
           "openedBy": "李文清"
-        },
-        {
-          "id": 353121,
-          "title": "【QA-PC-管理侧-安全-经销商信用额度】审核不属于该员工管理的单据，能够审核成功",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "龙泽英"
         },
         {
           "id": 352280,
@@ -11465,6 +11518,14 @@
         }
       ],
       "active_bugs": [
+        {
+          "id": 354598,
+          "title": "【QA-PC-管理侧-运费配置】运费配置，指定商家类型切换到全部商家通用，勾选上启用最低计费方量，没有生效启用最低计量，",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        },
         {
           "id": 354535,
           "title": "【QA-PC-管理侧-信用额度新增编辑时间】审核页待我审批过滤，没有过滤掉编辑时间的数据",
@@ -12586,7 +12647,16 @@
           "openedBy": "李文清"
         }
       ],
-      "active_bugs": []
+      "active_bugs": [
+        {
+          "id": 354606,
+          "title": "【QA-PC-管理侧-销司工程特批方案】新建方案是关联年度任务，方案开始时间等于结束时间时 奖励核算时间范围 没有显示时",
+          "severity": 3,
+          "pri": 3,
+          "status": "active",
+          "platform": "网批2.0"
+        }
+      ]
     },
     {
       "name": "龙泽英",
@@ -13745,7 +13815,7 @@
       "name": "胡健",
       "role": "产品",
       "type_counts": {
-        "产品": 20,
+        "产品": 21,
         "后端": 0,
         "前端": 0,
         "移动端": 0,
@@ -13761,14 +13831,14 @@
       "done_estimate": 201.0,
       "done_consumed": 162.0,
       "month_done_hours": 197.0,
-      "active_count": 6,
-      "active_estimate": 90.0,
+      "active_count": 7,
+      "active_estimate": 98.0,
       "active_consumed": 35.0,
-      "active_left": 55.0,
-      "total_tasks": 20,
-      "total_estimate": 291.0,
-      "completion_rate": 70.0,
-      "efficiency": 70.0,
+      "active_left": 63.0,
+      "total_tasks": 21,
+      "total_estimate": 299.0,
+      "completion_rate": 66.7,
+      "efficiency": 66.7,
       "overdue": 0,
       "done_tasks": [
         {
@@ -13820,18 +13890,6 @@
           "finished_date": "2026-12-14"
         },
         {
-          "id": 358608,
-          "name": "【产品】商用专款专用仓储费模块需求调研及设计",
-          "consumed": 25.0,
-          "estimate": 25.0,
-          "type": "ab2_request_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-17",
-          "finished_by": "胡健",
-          "finished_date": "2026-12-15"
-        },
-        {
           "id": 371634,
           "name": "【产品】ERP提出升级后销售订单价格要求为不含税价，需要传不含税价、税码等信息给ERP开单，需求分析和调研",
           "consumed": 2.0,
@@ -13852,6 +13910,18 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
           "opened_date": "2026-11-30",
+          "finished_by": "胡健",
+          "finished_date": "2026-12-15"
+        },
+        {
+          "id": 358608,
+          "name": "【产品】商用专款专用仓储费模块需求调研及设计",
+          "consumed": 25.0,
+          "estimate": 25.0,
+          "type": "ab2_request_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-17",
           "finished_by": "胡健",
           "finished_date": "2026-12-15"
         },
@@ -14024,6 +14094,20 @@
           "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
           "opened_date": "2026-12-18",
           "deadline": "2027-01-29"
+        },
+        {
+          "id": 379390,
+          "name": "【产品】广州弘格订单接驳",
+          "status": "wait",
+          "pri": 2,
+          "type": "ab2_request_des",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.94.0（0218/feature_27.02.v1）【2027】",
+          "opened_date": "2026-12-31",
+          "deadline": "2027-02-18"
         }
       ],
       "resolved_bugs": [],
@@ -14571,15 +14655,6 @@
           "openedBy": "刘孝亮"
         },
         {
-          "id": 354447,
-          "title": "【QA-IOS-用户侧-商用预约发货日期配置】零售的配送，工程的提货单，配送，没有去拿到设置的时间。",
-          "severity": 3,
-          "pri": 3,
-          "status": "resolved",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
           "id": 354369,
           "title": "【QA-iOS-用户侧-运费规则】勾选启用最低计费方量，顶部有展示低于多少方计费为多少后，下方表格应该不展示这个区间运费",
           "severity": 3,
@@ -14587,6 +14662,15 @@
           "status": "resolved",
           "platform": "网批2.0",
           "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 354447,
+          "title": "【QA-IOS-用户侧-商用预约发货日期配置】零售的配送，工程的提货单，配送，没有去拿到设置的时间。",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
         },
         {
           "id": 354368,
@@ -17491,7 +17575,7 @@
         {
           "id": 367843,
           "name": "【后端】工程单列表审批进度\t审批流程",
-          "status": "wait",
+          "status": "doing",
           "pri": 3,
           "type": "a_dev4_control",
           "estimate": 2.0,
@@ -19318,6 +19402,161 @@
       ]
     },
     {
+      "name": "李文清",
+      "role": "测试",
+      "type_counts": {
+        "产品": 0,
+        "后端": 0,
+        "前端": 0,
+        "移动端": 0,
+        "测试": 10,
+        "其他": 0
+      },
+      "type_backend_hrs": 0.0,
+      "type_frontend_hrs": 0.0,
+      "type_mobile_hrs": 0.0,
+      "type_product_hrs": 0.0,
+      "type_test_hrs": 190.0,
+      "done_count": 10,
+      "done_estimate": 200.0,
+      "done_consumed": 190.0,
+      "month_done_hours": 190.0,
+      "active_count": 0,
+      "active_estimate": 0.0,
+      "active_consumed": 0.0,
+      "active_left": 0.0,
+      "total_tasks": 10,
+      "total_estimate": 200.0,
+      "completion_rate": 100.0,
+      "efficiency": 100.0,
+      "overdue": 0,
+      "done_tasks": [
+        {
+          "id": 360156,
+          "name": "【测试】【家用工程优化】GC01~GC09",
+          "consumed": 40.0,
+          "estimate": 40.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-20",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 360144,
+          "name": "【测试】商用工程-审批流展示第三个页签",
+          "consumed": 15.0,
+          "estimate": 16.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-20",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 360142,
+          "name": "【测试】【商用】管理端-新建二次批价-移动端-zrj",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-20",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 365643,
+          "name": "【测试设计】商用省内跨区-工程版本 SY01~06--李文清（ SY01/02/06）",
+          "consumed": 9.0,
+          "estimate": 9.0,
+          "type": "ae1_test_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-01"
+        },
+        {
+          "id": 371371,
+          "name": "【测试设计】商用专款专用-工程两层订单售后",
+          "consumed": 7.0,
+          "estimate": 16.0,
+          "type": "ae1_test_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-14",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-09"
+        },
+        {
+          "id": 365645,
+          "name": "【测试】商用省内跨区-工程版本 SY01~06--李文清（ SY01/02/06）",
+          "consumed": 35.0,
+          "estimate": 35.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-16"
+        },
+        {
+          "id": 371372,
+          "name": "【测试】商用专款专用-工程两层订单售后",
+          "consumed": 48.0,
+          "estimate": 48.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-14",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-20"
+        },
+        {
+          "id": 375239,
+          "name": "【测试】商用优化--SY14、19IOS",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-24",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-24"
+        },
+        {
+          "id": 375236,
+          "name": "【测试设计】商用优化--SY19-工商校验优化",
+          "consumed": 3.0,
+          "estimate": 3.0,
+          "type": "ae1_test_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-24",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-24"
+        },
+        {
+          "id": 375222,
+          "name": "【测试】集采安全测试--web端",
+          "consumed": 21.0,
+          "estimate": 21.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-24",
+          "finished_by": "李文清",
+          "finished_date": "2026-12-28"
+        }
+      ],
+      "active_tasks": [],
+      "resolved_bugs": [],
+      "active_bugs": []
+    },
+    {
       "name": "谢婉扬",
       "role": "后端",
       "type_counts": {
@@ -19900,161 +20139,6 @@
           "openedBy": "罗有文"
         }
       ],
-      "active_bugs": []
-    },
-    {
-      "name": "李文清",
-      "role": "测试",
-      "type_counts": {
-        "产品": 0,
-        "后端": 0,
-        "前端": 0,
-        "移动端": 0,
-        "测试": 10,
-        "其他": 0
-      },
-      "type_backend_hrs": 0.0,
-      "type_frontend_hrs": 0.0,
-      "type_mobile_hrs": 0.0,
-      "type_product_hrs": 0.0,
-      "type_test_hrs": 190.0,
-      "done_count": 10,
-      "done_estimate": 200.0,
-      "done_consumed": 190.0,
-      "month_done_hours": 190.0,
-      "active_count": 0,
-      "active_estimate": 0.0,
-      "active_consumed": 0.0,
-      "active_left": 0.0,
-      "total_tasks": 10,
-      "total_estimate": 200.0,
-      "completion_rate": 100.0,
-      "efficiency": 100.0,
-      "overdue": 0,
-      "done_tasks": [
-        {
-          "id": 365643,
-          "name": "【测试设计】商用省内跨区-工程版本 SY01~06--李文清（ SY01/02/06）",
-          "consumed": 9.0,
-          "estimate": 9.0,
-          "type": "ae1_test_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-02",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 360156,
-          "name": "【测试】【家用工程优化】GC01~GC09",
-          "consumed": 40.0,
-          "estimate": 40.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
-          "opened_date": "2026-11-20",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 360144,
-          "name": "【测试】商用工程-审批流展示第三个页签",
-          "consumed": 15.0,
-          "estimate": 16.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
-          "opened_date": "2026-11-20",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 360142,
-          "name": "【测试】【商用】管理端-新建二次批价-移动端-zrj",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
-          "opened_date": "2026-11-20",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-01"
-        },
-        {
-          "id": 371371,
-          "name": "【测试设计】商用专款专用-工程两层订单售后",
-          "consumed": 7.0,
-          "estimate": 16.0,
-          "type": "ae1_test_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-14",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-09"
-        },
-        {
-          "id": 365645,
-          "name": "【测试】商用省内跨区-工程版本 SY01~06--李文清（ SY01/02/06）",
-          "consumed": 35.0,
-          "estimate": 35.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-02",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-16"
-        },
-        {
-          "id": 371372,
-          "name": "【测试】商用专款专用-工程两层订单售后",
-          "consumed": 48.0,
-          "estimate": 48.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-14",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-20"
-        },
-        {
-          "id": 375239,
-          "name": "【测试】商用优化--SY14、19IOS",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-24",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-24"
-        },
-        {
-          "id": 375236,
-          "name": "【测试设计】商用优化--SY19-工商校验优化",
-          "consumed": 3.0,
-          "estimate": 3.0,
-          "type": "ae1_test_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-24",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-24"
-        },
-        {
-          "id": 375222,
-          "name": "【测试】集采安全测试--web端",
-          "consumed": 21.0,
-          "estimate": 21.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-24",
-          "finished_by": "李文清",
-          "finished_date": "2026-12-28"
-        }
-      ],
-      "active_tasks": [],
-      "resolved_bugs": [],
       "active_bugs": []
     },
     {
@@ -20799,18 +20883,6 @@
           "finished_date": "2026-12-14"
         },
         {
-          "id": 371102,
-          "name": "【测试】商用修改订单接入OMS新接口",
-          "consumed": 10.0,
-          "estimate": 10.0,
-          "type": "ae2_test",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-14",
-          "finished_by": "李学鹍",
-          "finished_date": "2026-12-15"
-        },
-        {
           "id": 373925,
           "name": "【测试设计】网批1215版本测试计划整理和测试任务分配及测试进度跟进",
           "consumed": 28.0,
@@ -20819,6 +20891,18 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
           "opened_date": "2026-12-21",
+          "finished_by": "李学鹍",
+          "finished_date": "2026-12-15"
+        },
+        {
+          "id": 371102,
+          "name": "【测试】商用修改订单接入OMS新接口",
+          "consumed": 10.0,
+          "estimate": 10.0,
+          "type": "ae2_test",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-14",
           "finished_by": "李学鹍",
           "finished_date": "2026-12-15"
         },
@@ -20893,578 +20977,169 @@
       "active_bugs": []
     },
     {
-      "name": "冯澈",
-      "role": "后端",
+      "name": "张敏琪",
+      "role": "其他",
       "type_counts": {
         "产品": 0,
-        "后端": 40,
+        "后端": 0,
         "前端": 0,
         "移动端": 0,
         "测试": 0,
-        "其他": 0
+        "其他": 5
       },
-      "type_backend_hrs": 180.0,
+      "type_backend_hrs": 0.0,
       "type_frontend_hrs": 0.0,
       "type_mobile_hrs": 0.0,
       "type_product_hrs": 0.0,
       "type_test_hrs": 0.0,
-      "done_count": 29,
+      "done_count": 5,
       "done_estimate": 180.0,
       "done_consumed": 180.0,
       "month_done_hours": 180.0,
-      "active_count": 11,
-      "active_estimate": 112.0,
+      "active_count": 0,
+      "active_estimate": 0.0,
       "active_consumed": 0.0,
-      "active_left": 112.0,
-      "total_tasks": 40,
-      "total_estimate": 292.0,
-      "completion_rate": 72.5,
-      "efficiency": 72.5,
+      "active_left": 0.0,
+      "total_tasks": 5,
+      "total_estimate": 180.0,
+      "completion_rate": 100.0,
+      "efficiency": 100.0,
       "overdue": 0,
       "done_tasks": [
         {
-          "id": 360560,
-          "name": "【后端】市场保证金单据管理-查看罚款单",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
+          "id": 379317,
+          "name": "【商用1.0】河北商用网批系统培训",
+          "consumed": 29.0,
+          "estimate": 29.0,
+          "type": "x_extension",
           "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-04"
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-31",
+          "finished_by": "张敏琪",
+          "finished_date": "2026-12-24"
         },
         {
-          "id": 360559,
-          "name": "【后端】市场保证金单据管理-查看罚款单",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
+          "id": 379316,
+          "name": "张敏琪操作手册及培训材料更新",
+          "consumed": 50.0,
+          "estimate": 50.0,
+          "type": "x_extension",
           "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-04"
-        },
-        {
-          "id": 360558,
-          "name": "【后端】市场保证金单据管理-创建",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-04"
-        },
-        {
-          "id": 360557,
-          "name": "【后端】市场保证金单据管理-列表",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-04"
-        },
-        {
-          "id": 367226,
-          "name": "【后端】返利方案ES同步销司ID",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-04",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-04"
-        },
-        {
-          "id": 367231,
-          "name": "【后端】返利售罄搜索条件修改",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-04",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-08"
-        },
-        {
-          "id": 367230,
-          "name": "【后端】销司库存修改同步返利ES",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-04",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-08"
-        },
-        {
-          "id": 367229,
-          "name": "【后端】返利方案销司库存历史数据处理",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-04",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-08"
-        },
-        {
-          "id": 367228,
-          "name": "【后端】返利方案ES同步销司库存",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-04",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-08"
-        },
-        {
-          "id": 367227,
-          "name": "【后端】返利方案销司ID历史数据处理",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-04",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-08"
-        },
-        {
-          "id": 360563,
-          "name": "【后端】市场保证金单据-对接核算单位资金变动(出入账)",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-09"
-        },
-        {
-          "id": 360562,
-          "name": "【后端】市场保证金单据审核-查看",
-          "consumed": 2.0,
-          "estimate": 2.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-09"
-        },
-        {
-          "id": 360561,
-          "name": "【后端】市场保证金单据审核-审核",
-          "consumed": 2.0,
-          "estimate": 2.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-09"
-        },
-        {
-          "id": 360695,
-          "name": "【后端】经销商资金账户（用户侧PC+APP）-红字发票信息表（核算单位）",
-          "consumed": 6.0,
-          "estimate": 6.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-10"
-        },
-        {
-          "id": 360670,
-          "name": "【后端】经销商日销方案-列表-支持选择该方案所归属的核算单位",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-10"
-        },
-        {
-          "id": 371433,
-          "name": "【后端】工程项目单作废/放弃登录，关联批价单需关闭",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-14",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-14"
-        },
-        {
-          "id": 371412,
-          "name": "【后端】项目单审批进度页，商品信息显示的商品修改为查询审批通过时的商品",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-14",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-14"
-        },
-        {
-          "id": 367386,
-          "name": "【QA-PC-用户侧-商用工程】项目单审批进度页，商品信息显示的商品不是审批通过时的商品",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "devel",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-12-04",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-14"
-        },
-        {
-          "id": 360671,
-          "name": "【后端】经销商日销方案-新建-支持选择该方案所归属的核算单位",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-16"
-        },
-        {
-          "id": 360673,
-          "name": "【后端】经销商日销方案-调价-支持选择该方案所归属的核算单位",
-          "consumed": 6.0,
-          "estimate": 6.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-17"
-        },
-        {
-          "id": 360672,
-          "name": "【后端】经销商日销方案-编辑-支持选择该方案所归属的核算单位",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-17"
-        },
-        {
-          "id": 360676,
-          "name": "【后端】经销商日销方案审核-查看-支持选择该方案所归属的核算单位",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-18"
-        },
-        {
-          "id": 360675,
-          "name": "【后端】经销商日销方案审核-列表-支持选择该方案所归属的核算单位",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-18"
-        },
-        {
-          "id": 360674,
-          "name": "【后端】经销商日销方案-查看-支持选择该方案所归属的核算单位",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-23",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-18"
-        },
-        {
-          "id": 370505,
-          "name": "【后端】【SY19】1、工程单-非/省内/省外 审批页，“项目状态”若是已签单时，合同客户默认按照提交的数据，不需要再次工商校验；",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-11",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-21"
-        },
-        {
-          "id": 370501,
-          "name": "【后端】【SY16】1、管理端-工程单详情页-基本信息，新增字段”售后跨区结果“：跨区自装、委托",
-          "consumed": 16.0,
-          "estimate": 16.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-11",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-21"
-        },
-        {
-          "id": 370500,
-          "name": "【后端】【SY11】1、管理端-项目单列表，新增导出功能",
-          "consumed": 16.0,
-          "estimate": 16.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-11",
-          "finished_by": "冯澈",
-          "finished_date": "2026-12-21"
-        },
-        {
-          "id": 370503,
-          "name": "【后端】【SY18】没原型1、RMS开单，需要最新的项目结果，配合RMS获取 2、接收SMS返回以“工程单号”维度的项目结果，需要同步推送给RMS",
-          "consumed": 16.0,
-          "estimate": 16.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-11",
-          "finished_by": "冯澈",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-31",
+          "finished_by": "张敏琪",
           "finished_date": "2026-12-25"
         },
         {
-          "id": 370502,
-          "name": "【后端】【SY17】没原型1、省外跨区工程单，提送单据信息并与SMS对接 2、接收SMS返回以“工程单号”维度的项目结果",
-          "consumed": 16.0,
-          "estimate": 16.0,
-          "type": "a_dev4_control",
+          "id": 379315,
+          "name": "新上线地区系统基础配置及协助测试工作",
+          "consumed": 3.0,
+          "estimate": 3.0,
+          "type": "x_extension",
           "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-11",
-          "finished_by": "冯澈",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-31",
+          "finished_by": "张敏琪",
           "finished_date": "2026-12-25"
-        }
-      ],
-      "active_tasks": [
+        },
         {
-          "id": 372645,
-          "name": "【后端】商品所属日销、返利、工程销售方案配置了销售标签，则在活动专区/返利专区/商详页/搜索结果页进行展示",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 16.0,
-          "consumed": 0.0,
-          "left": 16.0,
+          "id": 379314,
+          "name": "张敏琪日常问题处理",
+          "consumed": 69.0,
+          "estimate": 69.0,
+          "type": "x_extension",
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-17",
-          "deadline": "2027-01-07"
+          "opened_date": "2026-12-31",
+          "finished_by": "张敏琪",
+          "finished_date": "2026-12-25"
         },
         {
-          "id": 372646,
-          "name": "【后端】商品所属包括限时特价及返利限时特价、组合套餐及返利限时特价、满减件、满金额减、买赠、优惠券销售方案配置了销售标签，则在活动专区/返利专区/商详页/搜索结果页进行展示",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 16.0,
-          "consumed": 0.0,
-          "left": 16.0,
+          "id": 379318,
+          "name": "【商用1.0】北京商用网批系统培训",
+          "consumed": 29.0,
+          "estimate": 29.0,
+          "type": "x_extension",
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-17",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 379006,
-          "name": "【后端】商品图片-使用模版",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-30",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 379007,
-          "name": "【后端】商品图片-自定义模板-列表&查询",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-30",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 379008,
-          "name": "【后端】商品图片-自定义模板-新增",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-30",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 379009,
-          "name": "【后端】商品图片-自定义模板-编辑",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-30",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 379010,
-          "name": "【后端】商品图片-自定义模板-删除&图片上传",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-30",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 379011,
-          "name": "【后端】商品图片-自定义模板-列表",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-30",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 379012,
-          "name": "【后端】商品图片-批量上传图片-选择模板",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-30",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 379013,
-          "name": "【后端】商品图片-批量上传图片-批量导入",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-30",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 379014,
-          "name": "【后端】商品图片-批量上传图片-批量导入-提交",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev4_control",
-          "estimate": 16.0,
-          "consumed": 0.0,
-          "left": 16.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-30",
-          "deadline": "2027-01-25"
+          "opened_date": "2026-12-31",
+          "finished_by": "张敏琪",
+          "finished_date": "2026-12-28"
         }
       ],
-      "resolved_bugs": [
+      "active_tasks": [],
+      "resolved_bugs": [],
+      "active_bugs": []
+    },
+    {
+      "name": "王子木",
+      "role": "其他",
+      "type_counts": {
+        "产品": 0,
+        "后端": 0,
+        "前端": 0,
+        "移动端": 0,
+        "测试": 0,
+        "其他": 3
+      },
+      "type_backend_hrs": 0.0,
+      "type_frontend_hrs": 0.0,
+      "type_mobile_hrs": 0.0,
+      "type_product_hrs": 0.0,
+      "type_test_hrs": 0.0,
+      "done_count": 3,
+      "done_estimate": 180.0,
+      "done_consumed": 180.0,
+      "month_done_hours": 180.0,
+      "active_count": 0,
+      "active_estimate": 0.0,
+      "active_consumed": 0.0,
+      "active_left": 0.0,
+      "total_tasks": 3,
+      "total_estimate": 180.0,
+      "completion_rate": 100.0,
+      "efficiency": 100.0,
+      "overdue": 0,
+      "done_tasks": [
         {
-          "id": 352625,
-          "title": "【QA-PC-用户侧-商用工程】项目单列表，导出文件，登录顺序缺少编号显示",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
+          "id": 373017,
+          "name": "发版材料表以及发版公告撰写-王子木",
+          "consumed": 50.0,
+          "estimate": 50.0,
+          "type": "x_extension",
           "platform": "网批2.0",
-          "openedBy": "江小芳"
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-18",
+          "finished_by": "王子木",
+          "finished_date": "2026-12-31"
         },
         {
-          "id": 352624,
-          "title": "【QA-PC-用户侧-商用工程】项目单列表，导出字段与已应用的自定义列设置不一致",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
+          "id": 373013,
+          "name": "总部操作手册更新-王子木",
+          "consumed": 50.0,
+          "estimate": 50.0,
+          "type": "x_extension",
           "platform": "网批2.0",
-          "openedBy": "江小芳"
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-18",
+          "finished_by": "王子木",
+          "finished_date": "2026-12-31"
         },
         {
-          "id": 349549,
-          "title": "【QA-PC-用户侧-商用工程】项目单审批进度页，商品信息显示的商品不是审批通过时的商品",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
+          "id": 373012,
+          "name": "日常问题处理-王子木",
+          "consumed": 80.0,
+          "estimate": 80.0,
+          "type": "x_extension",
           "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 350688,
-          "title": "【QA-PC-管理侧-市场保证金奖罚单据审批】在市场保证金奖罚单据审批页面，选择任意提交时间进行查询，提示系统发生异常，",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "罗有文"
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-18",
+          "finished_by": "王子木",
+          "finished_date": "2026-12-31"
         }
       ],
+      "active_tasks": [],
+      "resolved_bugs": [],
       "active_bugs": []
     },
     {
@@ -22352,74 +22027,578 @@
       ]
     },
     {
-      "name": "王子木",
-      "role": "其他",
+      "name": "冯澈",
+      "role": "后端",
       "type_counts": {
         "产品": 0,
-        "后端": 0,
+        "后端": 40,
         "前端": 0,
         "移动端": 0,
         "测试": 0,
-        "其他": 3
+        "其他": 0
       },
-      "type_backend_hrs": 0.0,
+      "type_backend_hrs": 180.0,
       "type_frontend_hrs": 0.0,
       "type_mobile_hrs": 0.0,
       "type_product_hrs": 0.0,
       "type_test_hrs": 0.0,
-      "done_count": 3,
+      "done_count": 29,
       "done_estimate": 180.0,
       "done_consumed": 180.0,
       "month_done_hours": 180.0,
-      "active_count": 0,
-      "active_estimate": 0.0,
+      "active_count": 11,
+      "active_estimate": 112.0,
       "active_consumed": 0.0,
-      "active_left": 0.0,
-      "total_tasks": 3,
-      "total_estimate": 180.0,
-      "completion_rate": 100.0,
-      "efficiency": 100.0,
+      "active_left": 112.0,
+      "total_tasks": 40,
+      "total_estimate": 292.0,
+      "completion_rate": 72.5,
+      "efficiency": 72.5,
       "overdue": 0,
       "done_tasks": [
         {
-          "id": 373017,
-          "name": "发版材料表以及发版公告撰写-王子木",
-          "consumed": 50.0,
-          "estimate": 50.0,
-          "type": "x_extension",
+          "id": 360560,
+          "name": "【后端】市场保证金单据管理-查看罚款单",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
           "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-18",
-          "finished_by": "王子木",
-          "finished_date": "2026-12-31"
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-04"
         },
         {
-          "id": 373013,
-          "name": "总部操作手册更新-王子木",
-          "consumed": 50.0,
-          "estimate": 50.0,
-          "type": "x_extension",
+          "id": 360559,
+          "name": "【后端】市场保证金单据管理-查看罚款单",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
           "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-18",
-          "finished_by": "王子木",
-          "finished_date": "2026-12-31"
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-04"
         },
         {
-          "id": 373012,
-          "name": "日常问题处理-王子木",
-          "consumed": 80.0,
-          "estimate": 80.0,
-          "type": "x_extension",
+          "id": 360558,
+          "name": "【后端】市场保证金单据管理-创建",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
           "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-18",
-          "finished_by": "王子木",
-          "finished_date": "2026-12-31"
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-04"
+        },
+        {
+          "id": 360557,
+          "name": "【后端】市场保证金单据管理-列表",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-04"
+        },
+        {
+          "id": 367226,
+          "name": "【后端】返利方案ES同步销司ID",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-04",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-04"
+        },
+        {
+          "id": 367231,
+          "name": "【后端】返利售罄搜索条件修改",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-04",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-08"
+        },
+        {
+          "id": 367230,
+          "name": "【后端】销司库存修改同步返利ES",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-04",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-08"
+        },
+        {
+          "id": 367229,
+          "name": "【后端】返利方案销司库存历史数据处理",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-04",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-08"
+        },
+        {
+          "id": 367228,
+          "name": "【后端】返利方案ES同步销司库存",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-04",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-08"
+        },
+        {
+          "id": 367227,
+          "name": "【后端】返利方案销司ID历史数据处理",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-04",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-08"
+        },
+        {
+          "id": 360563,
+          "name": "【后端】市场保证金单据-对接核算单位资金变动(出入账)",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-09"
+        },
+        {
+          "id": 360562,
+          "name": "【后端】市场保证金单据审核-查看",
+          "consumed": 2.0,
+          "estimate": 2.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-09"
+        },
+        {
+          "id": 360561,
+          "name": "【后端】市场保证金单据审核-审核",
+          "consumed": 2.0,
+          "estimate": 2.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-09"
+        },
+        {
+          "id": 360695,
+          "name": "【后端】经销商资金账户（用户侧PC+APP）-红字发票信息表（核算单位）",
+          "consumed": 6.0,
+          "estimate": 6.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-10"
+        },
+        {
+          "id": 360670,
+          "name": "【后端】经销商日销方案-列表-支持选择该方案所归属的核算单位",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-10"
+        },
+        {
+          "id": 371433,
+          "name": "【后端】工程项目单作废/放弃登录，关联批价单需关闭",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-14",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-14"
+        },
+        {
+          "id": 371412,
+          "name": "【后端】项目单审批进度页，商品信息显示的商品修改为查询审批通过时的商品",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-14",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-14"
+        },
+        {
+          "id": 367386,
+          "name": "【QA-PC-用户侧-商用工程】项目单审批进度页，商品信息显示的商品不是审批通过时的商品",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "devel",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-12-04",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-14"
+        },
+        {
+          "id": 360671,
+          "name": "【后端】经销商日销方案-新建-支持选择该方案所归属的核算单位",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-16"
+        },
+        {
+          "id": 360673,
+          "name": "【后端】经销商日销方案-调价-支持选择该方案所归属的核算单位",
+          "consumed": 6.0,
+          "estimate": 6.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-17"
+        },
+        {
+          "id": 360672,
+          "name": "【后端】经销商日销方案-编辑-支持选择该方案所归属的核算单位",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-17"
+        },
+        {
+          "id": 360676,
+          "name": "【后端】经销商日销方案审核-查看-支持选择该方案所归属的核算单位",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-18"
+        },
+        {
+          "id": 360675,
+          "name": "【后端】经销商日销方案审核-列表-支持选择该方案所归属的核算单位",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-18"
+        },
+        {
+          "id": 360674,
+          "name": "【后端】经销商日销方案-查看-支持选择该方案所归属的核算单位",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-23",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-18"
+        },
+        {
+          "id": 370505,
+          "name": "【后端】【SY19】1、工程单-非/省内/省外 审批页，“项目状态”若是已签单时，合同客户默认按照提交的数据，不需要再次工商校验；",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-11",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-21"
+        },
+        {
+          "id": 370501,
+          "name": "【后端】【SY16】1、管理端-工程单详情页-基本信息，新增字段”售后跨区结果“：跨区自装、委托",
+          "consumed": 16.0,
+          "estimate": 16.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-11",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-21"
+        },
+        {
+          "id": 370500,
+          "name": "【后端】【SY11】1、管理端-项目单列表，新增导出功能",
+          "consumed": 16.0,
+          "estimate": 16.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-11",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-21"
+        },
+        {
+          "id": 370503,
+          "name": "【后端】【SY18】没原型1、RMS开单，需要最新的项目结果，配合RMS获取 2、接收SMS返回以“工程单号”维度的项目结果，需要同步推送给RMS",
+          "consumed": 16.0,
+          "estimate": 16.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-11",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-25"
+        },
+        {
+          "id": 370502,
+          "name": "【后端】【SY17】没原型1、省外跨区工程单，提送单据信息并与SMS对接 2、接收SMS返回以“工程单号”维度的项目结果",
+          "consumed": 16.0,
+          "estimate": 16.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-11",
+          "finished_by": "冯澈",
+          "finished_date": "2026-12-25"
         }
       ],
-      "active_tasks": [],
-      "resolved_bugs": [],
+      "active_tasks": [
+        {
+          "id": 372645,
+          "name": "【后端】商品所属日销、返利、工程销售方案配置了销售标签，则在活动专区/返利专区/商详页/搜索结果页进行展示",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 16.0,
+          "consumed": 0.0,
+          "left": 16.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-17",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 372646,
+          "name": "【后端】商品所属包括限时特价及返利限时特价、组合套餐及返利限时特价、满减件、满金额减、买赠、优惠券销售方案配置了销售标签，则在活动专区/返利专区/商详页/搜索结果页进行展示",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 16.0,
+          "consumed": 0.0,
+          "left": 16.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-17",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 379006,
+          "name": "【后端】商品图片-使用模版",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-30",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 379007,
+          "name": "【后端】商品图片-自定义模板-列表&查询",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-30",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 379008,
+          "name": "【后端】商品图片-自定义模板-新增",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-30",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 379009,
+          "name": "【后端】商品图片-自定义模板-编辑",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-30",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 379010,
+          "name": "【后端】商品图片-自定义模板-删除&图片上传",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-30",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 379011,
+          "name": "【后端】商品图片-自定义模板-列表",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-30",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 379012,
+          "name": "【后端】商品图片-批量上传图片-选择模板",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-30",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 379013,
+          "name": "【后端】商品图片-批量上传图片-批量导入",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-30",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 379014,
+          "name": "【后端】商品图片-批量上传图片-批量导入-提交",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev4_control",
+          "estimate": 16.0,
+          "consumed": 0.0,
+          "left": 16.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-30",
+          "deadline": "2027-01-25"
+        }
+      ],
+      "resolved_bugs": [
+        {
+          "id": 352625,
+          "title": "【QA-PC-用户侧-商用工程】项目单列表，导出文件，登录顺序缺少编号显示",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 352624,
+          "title": "【QA-PC-用户侧-商用工程】项目单列表，导出字段与已应用的自定义列设置不一致",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 349549,
+          "title": "【QA-PC-用户侧-商用工程】项目单审批进度页，商品信息显示的商品不是审批通过时的商品",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 350688,
+          "title": "【QA-PC-管理侧-市场保证金奖罚单据审批】在市场保证金奖罚单据审批页面，选择任意提交时间进行查询，提示系统发生异常，",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "罗有文"
+        }
+      ],
       "active_bugs": []
     },
     {
@@ -22530,6 +22709,706 @@
       "active_bugs": []
     },
     {
+      "name": "陈灿茂",
+      "role": "移动端",
+      "type_counts": {
+        "产品": 0,
+        "后端": 0,
+        "前端": 0,
+        "移动端": 36,
+        "测试": 0,
+        "其他": 0
+      },
+      "type_backend_hrs": 0.0,
+      "type_frontend_hrs": 0.0,
+      "type_mobile_hrs": 179.0,
+      "type_product_hrs": 0.0,
+      "type_test_hrs": 0.0,
+      "done_count": 24,
+      "done_estimate": 179.0,
+      "done_consumed": 179.0,
+      "month_done_hours": 179.0,
+      "active_count": 12,
+      "active_estimate": 141.0,
+      "active_consumed": 0.0,
+      "active_left": 141.0,
+      "total_tasks": 36,
+      "total_estimate": 320.0,
+      "completion_rate": 66.7,
+      "efficiency": 66.7,
+      "overdue": 0,
+      "done_tasks": [
+        {
+          "id": 363049,
+          "name": "【Android】商用专款专用-零售一层订单下单",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-28",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-16"
+        },
+        {
+          "id": 361888,
+          "name": "[android] 管理端，工程批价审批-查看页，增加“核算单位”展示SY10-1",
+          "consumed": 15.0,
+          "estimate": 15.0,
+          "type": "mobile_dev",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-25",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-16"
+        },
+        {
+          "id": 361887,
+          "name": "[android] 管理端，工程批价审批-审批页，增加“核算单位”展示SY10",
+          "consumed": 15.0,
+          "estimate": 15.0,
+          "type": "mobile_dev",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-25",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-16"
+        },
+        {
+          "id": 358485,
+          "name": "【Android-管理侧】商用省内跨区-工程版本 SY03(审批详情)",
+          "consumed": 6.0,
+          "estimate": 6.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-11-17",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-16"
+        },
+        {
+          "id": 358484,
+          "name": "【iOS-管理侧】商用省内跨区-工程版本 SY03(审批列表)",
+          "consumed": 6.0,
+          "estimate": 6.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-11-17",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-16"
+        },
+        {
+          "id": 358483,
+          "name": "【Android-管理侧】商用省内跨区-工程版本 SY03(审批列表)",
+          "consumed": 6.0,
+          "estimate": 6.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-11-17",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-16"
+        },
+        {
+          "id": 358480,
+          "name": "【Android-管理侧】商用省内跨区-工程版本 SY02",
+          "consumed": 6.0,
+          "estimate": 6.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-11-17",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-16"
+        },
+        {
+          "id": 363068,
+          "name": "【Android】商用专款专用-工程大单",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-28",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-17"
+        },
+        {
+          "id": 363058,
+          "name": "【Android】商用专款专用-零售大单",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-28",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-17"
+        },
+        {
+          "id": 363056,
+          "name": "【Android】商用专款专用-零售大单",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-28",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-17"
+        },
+        {
+          "id": 365191,
+          "name": "【Android-用户侧】商用专款专用 - 订单付尾款确认页",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-18"
+        },
+        {
+          "id": 365190,
+          "name": "【Android-用户侧】商用专款专用 - 待付款列表合并支付",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-12-02",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-18"
+        },
+        {
+          "id": 363070,
+          "name": "【Android】商用专款专用-工程小单",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-28",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-18"
+        },
+        {
+          "id": 363062,
+          "name": "【Android】商用专款专用-工程一层订单",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-28",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-18"
+        },
+        {
+          "id": 372453,
+          "name": "【Android - 商用优化】SY19 ： 绑定真实商品获取阶梯价与工商校验优化",
+          "consumed": 6.0,
+          "estimate": 6.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-16",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-21"
+        },
+        {
+          "id": 372452,
+          "name": "【Android - 商用优化】SY14 ： 绑定真实商品获取阶梯价与工商校验优化",
+          "consumed": 6.0,
+          "estimate": 6.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
+          "opened_date": "2026-12-16",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-21"
+        },
+        {
+          "id": 378456,
+          "name": "【Android-用户侧】订单详情",
+          "consumed": 2.0,
+          "estimate": 2.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-30",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-30"
+        },
+        {
+          "id": 374897,
+          "name": "【Android】11月份ui走查",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-23",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-30"
+        },
+        {
+          "id": 372811,
+          "name": "Android用户侧订单详情页",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-17",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-30"
+        },
+        {
+          "id": 372810,
+          "name": "Android用户侧下单页",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-17",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-30"
+        },
+        {
+          "id": 372799,
+          "name": "Android用户侧下单页",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-17",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-30"
+        },
+        {
+          "id": 372656,
+          "name": "Android用户侧下单页支持运费规则修改",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-17",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-30"
+        },
+        {
+          "id": 378550,
+          "name": "【Android-用户侧】卡券中心",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-30",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-31"
+        },
+        {
+          "id": 374921,
+          "name": "[android]【GC20】管理端“待提货”工程单，新增功能“提货异常终止",
+          "consumed": 15.0,
+          "estimate": 15.0,
+          "type": "a_dev6_mobile",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-23",
+          "finished_by": "陈灿茂",
+          "finished_date": "2026-12-31"
+        }
+      ],
+      "active_tasks": [
+        {
+          "id": 372657,
+          "name": "Android用户侧下小单页支持运费规则修改",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-17",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 372658,
+          "name": "Android用户侧待付款页支持运费规则修改",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-17",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 372827,
+          "name": "Android用户侧下单页",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 4.0,
+          "consumed": 0.0,
+          "left": 4.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-17",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 374923,
+          "name": "[android]【GC22】管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 15.0,
+          "consumed": 0.0,
+          "left": 15.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-23",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 374924,
+          "name": "[android] 【GC27】工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏！",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-23",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 375774,
+          "name": "【Android】入住流程绑定账户添加核算账户",
+          "status": "wait",
+          "pri": 3,
+          "type": "mobile_dev",
+          "estimate": 8.0,
+          "consumed": 0.0,
+          "left": 8.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-25",
+          "deadline": "2027-01-07"
+        },
+        {
+          "id": 377812,
+          "name": "【Android】供应链金融 零售小单下单页",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 15.0,
+          "consumed": 0.0,
+          "left": 15.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-28",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 377814,
+          "name": "【Android】用户侧 - 供应链金融 零售小单详情页",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 15.0,
+          "consumed": 0.0,
+          "left": 15.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-28",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 377816,
+          "name": "【android】用户侧- 供应链金融 订单列表",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 15.0,
+          "consumed": 0.0,
+          "left": 15.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-28",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 377817,
+          "name": "【android】用户侧- 供应链金融 合并支付",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 15.0,
+          "consumed": 0.0,
+          "left": 15.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-28",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 377823,
+          "name": "【Android】用户侧 - 零售大单下单页- 普通、活动商品",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 15.0,
+          "consumed": 0.0,
+          "left": 15.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-28",
+          "deadline": "2027-01-25"
+        },
+        {
+          "id": 377825,
+          "name": "【Android】用户侧 零售大单详情页- 普通 、活动商品",
+          "status": "wait",
+          "pri": 3,
+          "type": "a_dev6_mobile",
+          "estimate": 15.0,
+          "consumed": 0.0,
+          "left": 15.0,
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-28",
+          "deadline": "2027-01-25"
+        }
+      ],
+      "resolved_bugs": [
+        {
+          "id": 354577,
+          "title": "【QA-安卓-管理侧-家用工程】工程单已关联特批方案，且“关联工程单批价流程简化”开启，价格审批页，不显示批价流程字段",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 354477,
+          "title": "【QA-安卓-用户侧-商用预约发货日期配置】分批提货的自提零售单，自提时间显示多了一天",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 354458,
+          "title": "【QA-安卓-用户侧-商用预约发货日期配置】工程发货单自提，会弹回到列表页",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 354367,
+          "title": "【QA-安卓-用户侧-运费规则】勾选启用最低计费方量，顶部有展示低于多少方计费为多少后，下方表格应该不展示这个区间运费",
+          "severity": 3,
+          "pri": 3,
+          "status": "resolved",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 354427,
+          "title": "【QA-安卓-用户侧-合并支付运费明细】合并支付的订单运费明细，缺少字段跟原型不一致",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "罗有文"
+        },
+        {
+          "id": 354410,
+          "title": "【QA-安卓-用户侧-商用预约发货日期配置】配送的零售预约发货日期前N天不允许修改，没有拿到实时数据",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 354277,
+          "title": "【QA-安卓-用户侧-商用预约发货日期配置】自提的修改时间显示的可修改日期，和设置的日期不一样",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 354248,
+          "title": "【QA-安卓-用户侧-商用预约发货日期配置】自提的显示时间没有显示当天的时间",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 354241,
+          "title": "【QA-安卓-用户侧-商用预约发货日期配置】修改预约发货日期有显示要去掉的样式",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "马腾"
+        },
+        {
+          "id": 354109,
+          "title": "【QA-安卓-管理侧-家用工程】账号未授权，会展示“提货异常终止”按钮及提货异常终止卡片信息",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 354104,
+          "title": "【QA-安卓-用户侧-我的订单】点击工程返利的再来一单，结果提示参数异常",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "罗有文"
+        },
+        {
+          "id": 353891,
+          "title": "【QA-安卓-管理侧-家用工程】提货异常终止弹框，填写备注，上传附件后，点击确定，报404",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "江小芳"
+        },
+        {
+          "id": 353189,
+          "title": "【QA-安卓--管理侧-工程审批】项目状态为已签单，审批时修改了合同客户，审批通过时未提示要校验合同客户",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
+          "id": 352345,
+          "title": "【qa-安卓-用户侧-小单下单】小单下单选择前置仓，结果显示运费字段",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "伍镓烨"
+        },
+        {
+          "id": 352096,
+          "title": "【QA-安卓-用户侧-专款专用】工程小单提货提交订单跳转收银台后提示订单金额错误，请检查订单金额",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
+          "id": 352086,
+          "title": "【qa-安卓-用户侧-专款专用】工程大单定金单，在列表和详情点击支付定金提示订单已取消，无法继续支付",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
+          "id": 352044,
+          "title": "【qa-安卓-用户侧-自提小单】自提配送方式的小单提交订单后进入收银台提示订单已取消",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "伍镓烨"
+        },
+        {
+          "id": 351546,
+          "title": "【qa-安卓-用户侧-合并支付】多个订单合并支付且核算单位数量为6个金额都大于0，结果能合并进入收银台",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "伍镓烨"
+        },
+        {
+          "id": 351425,
+          "title": "【QA-安卓-用户侧-专款专用】分批发货小单订单，为我发货界面，没有显示商品的单价",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "陈嘉劲"
+        },
+        {
+          "id": 351187,
+          "title": "【qa-安卓-用户侧-待付款合并支付】合并支付订单，结果核算单位超过5个仍进入收银台",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "伍镓烨"
+        },
+        {
+          "id": 351182,
+          "title": "【QA-安卓-管理侧-专款专用】工程一层订单定金金额为0时，提交后仍会跳转收银台",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "刘孝亮"
+        },
+        {
+          "id": 351119,
+          "title": "【qa-安卓-用户侧-下单页】返利订单下单页，各核算单位应付金额未显示余额",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "伍镓烨"
+        }
+      ],
+      "active_bugs": [
+        {
+          "id": 354499,
+          "title": "【QA-安卓-用户侧-商用预约发货日期配置】所有的订单，在更改日期时，去修改可修改截止时间和修改天数范围。会提示修改失败",
+          "severity": 3,
+          "pri": 3,
+          "status": "confirmed",
+          "platform": "网批2.0"
+        }
+      ]
+    },
+    {
       "name": "孙元通",
       "role": "后端",
       "type_counts": {
@@ -22560,18 +23439,6 @@
       "overdue": 0,
       "done_tasks": [
         {
-          "id": 358400,
-          "name": "【后端】冻结采购单fms，网批系统，技术方案设计，脚本设计",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-11-17",
-          "finished_by": "孙元通",
-          "finished_date": "2026-12-01"
-        },
-        {
           "id": 363663,
           "name": "【后端】四川商用推广工程备货批价流程图变更版本第四次",
           "consumed": 2.0,
@@ -22584,8 +23451,8 @@
           "finished_date": "2026-12-01"
         },
         {
-          "id": 358255,
-          "name": "【后端】天津多模式订单二三期接单功能技术方案设计",
+          "id": 358400,
+          "name": "【后端】冻结采购单fms，网批系统，技术方案设计，脚本设计",
           "consumed": 8.0,
           "estimate": 8.0,
           "type": "a_dev4_control",
@@ -22593,7 +23460,7 @@
           "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
           "opened_date": "2026-11-17",
           "finished_by": "孙元通",
-          "finished_date": "2026-12-02"
+          "finished_date": "2026-12-01"
         },
         {
           "id": 364728,
@@ -22604,6 +23471,18 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
           "opened_date": "2026-12-01",
+          "finished_by": "孙元通",
+          "finished_date": "2026-12-02"
+        },
+        {
+          "id": 358255,
+          "name": "【后端】天津多模式订单二三期接单功能技术方案设计",
+          "consumed": 8.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
+          "opened_date": "2026-11-17",
           "finished_by": "孙元通",
           "finished_date": "2026-12-02"
         },
@@ -22692,18 +23571,6 @@
           "finished_date": "2026-12-07"
         },
         {
-          "id": 363291,
-          "name": "【后端】用户侧-工程两层订单大单下单定金支付-支付成功订单信息更新",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-30",
-          "finished_by": "孙元通",
-          "finished_date": "2026-12-08"
-        },
-        {
           "id": 368440,
           "name": "【后端】1208工单处理，受理编号:14403629，受理编号:144170883，受理编号:144147405，受理编号:144145910，受理编号:144178842，受理编号: 144155750，企业微信：审批编号202612040246，",
           "consumed": 4.0,
@@ -22712,6 +23579,18 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
           "opened_date": "2026-12-08",
+          "finished_by": "孙元通",
+          "finished_date": "2026-12-08"
+        },
+        {
+          "id": 363291,
+          "name": "【后端】用户侧-工程两层订单大单下单定金支付-支付成功订单信息更新",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
+          "opened_date": "2026-11-30",
           "finished_by": "孙元通",
           "finished_date": "2026-12-08"
         },
@@ -22788,6 +23667,30 @@
           "finished_date": "2026-12-16"
         },
         {
+          "id": 372106,
+          "name": "【后端】业务诉求，河北家用销司 - 工程板块需要删减“产品总监”和“销司副总经理”的审批节点，涉及常规工程、周转机（一次批价、二次批价，周转机一次、二次）7个图绘制",
+          "consumed": 2.0,
+          "estimate": 2.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-16",
+          "finished_by": "孙元通",
+          "finished_date": "2026-12-17"
+        },
+        {
+          "id": 372068,
+          "name": "【后端】1216工单：经销商订单退款13条，销司订单退款2条",
+          "consumed": 4.0,
+          "estimate": 4.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-16",
+          "finished_by": "孙元通",
+          "finished_date": "2026-12-17"
+        },
+        {
           "id": 363268,
           "name": "【后端】用户侧零售一层订单发起支付开通信用支付成功更新",
           "consumed": 8.0,
@@ -22832,30 +23735,6 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
           "opened_date": "2026-11-26",
-          "finished_by": "孙元通",
-          "finished_date": "2026-12-17"
-        },
-        {
-          "id": 372106,
-          "name": "【后端】业务诉求，河北家用销司 - 工程板块需要删减“产品总监”和“销司副总经理”的审批节点，涉及常规工程、周转机（一次批价、二次批价，周转机一次、二次）7个图绘制",
-          "consumed": 2.0,
-          "estimate": 2.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-16",
-          "finished_by": "孙元通",
-          "finished_date": "2026-12-17"
-        },
-        {
-          "id": 372068,
-          "name": "【后端】1216工单：经销商订单退款13条，销司订单退款2条",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-16",
           "finished_by": "孙元通",
           "finished_date": "2026-12-17"
         },
@@ -25058,18 +25937,6 @@
           "finished_date": "2026-12-18"
         },
         {
-          "id": 372080,
-          "name": "【产品】供应链金融资金板块专款专用",
-          "consumed": 17.0,
-          "estimate": 18.0,
-          "type": "ab2_request_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-16",
-          "finished_by": "周志杰",
-          "finished_date": "2026-12-23"
-        },
-        {
           "id": 374242,
           "name": "【产品】专款专用资金调拨逻辑优化",
           "consumed": 4.0,
@@ -25082,16 +25949,16 @@
           "finished_date": "2026-12-23"
         },
         {
-          "id": 362319,
-          "name": "【产品】奖罚单管理i列表新增导出功能",
-          "consumed": 3.0,
-          "estimate": 3.0,
+          "id": 372080,
+          "name": "【产品】供应链金融资金板块专款专用",
+          "consumed": 17.0,
+          "estimate": 18.0,
           "type": "ab2_request_des",
-          "platform": "分销",
-          "execution": "分销平台_V1.42.0（1230分销/dev4.8）【2026】",
-          "opened_date": "2026-11-26",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
+          "opened_date": "2026-12-16",
           "finished_by": "周志杰",
-          "finished_date": "2026-12-25"
+          "finished_date": "2026-12-23"
         },
         {
           "id": 372069,
@@ -25102,6 +25969,18 @@
           "platform": "分销",
           "execution": "分销平台_V1.43.0（0115分销/dev4.9）【2027】",
           "opened_date": "2026-12-16",
+          "finished_by": "周志杰",
+          "finished_date": "2026-12-25"
+        },
+        {
+          "id": 362319,
+          "name": "【产品】奖罚单管理i列表新增导出功能",
+          "consumed": 3.0,
+          "estimate": 3.0,
+          "type": "ab2_request_des",
+          "platform": "分销",
+          "execution": "分销平台_V1.42.0（1230分销/dev4.8）【2026】",
+          "opened_date": "2026-11-26",
           "finished_by": "周志杰",
           "finished_date": "2026-12-25"
         },
@@ -25224,708 +26103,6 @@
       ]
     },
     {
-      "name": "陈灿茂",
-      "role": "移动端",
-      "type_counts": {
-        "产品": 0,
-        "后端": 0,
-        "前端": 0,
-        "移动端": 36,
-        "测试": 0,
-        "其他": 0
-      },
-      "type_backend_hrs": 0.0,
-      "type_frontend_hrs": 0.0,
-      "type_mobile_hrs": 171.0,
-      "type_product_hrs": 0.0,
-      "type_test_hrs": 0.0,
-      "done_count": 23,
-      "done_estimate": 171.0,
-      "done_consumed": 171.0,
-      "month_done_hours": 171.0,
-      "active_count": 13,
-      "active_estimate": 149.0,
-      "active_consumed": 0.0,
-      "active_left": 149.0,
-      "total_tasks": 36,
-      "total_estimate": 320.0,
-      "completion_rate": 63.9,
-      "efficiency": 63.9,
-      "overdue": 0,
-      "done_tasks": [
-        {
-          "id": 363049,
-          "name": "【Android】商用专款专用-零售一层订单下单",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-28",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-16"
-        },
-        {
-          "id": 361888,
-          "name": "[android] 管理端，工程批价审批-查看页，增加“核算单位”展示SY10-1",
-          "consumed": 15.0,
-          "estimate": 15.0,
-          "type": "mobile_dev",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-25",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-16"
-        },
-        {
-          "id": 361887,
-          "name": "[android] 管理端，工程批价审批-审批页，增加“核算单位”展示SY10",
-          "consumed": 15.0,
-          "estimate": 15.0,
-          "type": "mobile_dev",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-25",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-16"
-        },
-        {
-          "id": 358485,
-          "name": "【Android-管理侧】商用省内跨区-工程版本 SY03(审批详情)",
-          "consumed": 6.0,
-          "estimate": 6.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-11-17",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-16"
-        },
-        {
-          "id": 358484,
-          "name": "【iOS-管理侧】商用省内跨区-工程版本 SY03(审批列表)",
-          "consumed": 6.0,
-          "estimate": 6.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-11-17",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-16"
-        },
-        {
-          "id": 358483,
-          "name": "【Android-管理侧】商用省内跨区-工程版本 SY03(审批列表)",
-          "consumed": 6.0,
-          "estimate": 6.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-11-17",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-16"
-        },
-        {
-          "id": 358480,
-          "name": "【Android-管理侧】商用省内跨区-工程版本 SY02",
-          "consumed": 6.0,
-          "estimate": 6.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
-          "opened_date": "2026-11-17",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-16"
-        },
-        {
-          "id": 363068,
-          "name": "【Android】商用专款专用-工程大单",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-28",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-17"
-        },
-        {
-          "id": 363058,
-          "name": "【Android】商用专款专用-零售大单",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-28",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-17"
-        },
-        {
-          "id": 363056,
-          "name": "【Android】商用专款专用-零售大单",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-28",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-17"
-        },
-        {
-          "id": 365191,
-          "name": "【Android-用户侧】商用专款专用 - 订单付尾款确认页",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-02",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-18"
-        },
-        {
-          "id": 365190,
-          "name": "【Android-用户侧】商用专款专用 - 待付款列表合并支付",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-12-02",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-18"
-        },
-        {
-          "id": 363070,
-          "name": "【Android】商用专款专用-工程小单",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-28",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-18"
-        },
-        {
-          "id": 363062,
-          "name": "【Android】商用专款专用-工程一层订单",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
-          "opened_date": "2026-11-28",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-18"
-        },
-        {
-          "id": 372453,
-          "name": "【Android - 商用优化】SY19 ： 绑定真实商品获取阶梯价与工商校验优化",
-          "consumed": 6.0,
-          "estimate": 6.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-16",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-21"
-        },
-        {
-          "id": 372452,
-          "name": "【Android - 商用优化】SY14 ： 绑定真实商品获取阶梯价与工商校验优化",
-          "consumed": 6.0,
-          "estimate": 6.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.91.1（1225/feature_26.12.v3）【2026】",
-          "opened_date": "2026-12-16",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-21"
-        },
-        {
-          "id": 378456,
-          "name": "【Android-用户侧】订单详情",
-          "consumed": 2.0,
-          "estimate": 2.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-30",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-30"
-        },
-        {
-          "id": 374897,
-          "name": "【Android】11月份ui走查",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-23",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-30"
-        },
-        {
-          "id": 372811,
-          "name": "Android用户侧订单详情页",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-17",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-30"
-        },
-        {
-          "id": 372810,
-          "name": "Android用户侧下单页",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-17",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-30"
-        },
-        {
-          "id": 372799,
-          "name": "Android用户侧下单页",
-          "consumed": 4.0,
-          "estimate": 4.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-17",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-30"
-        },
-        {
-          "id": 372656,
-          "name": "Android用户侧下单页支持运费规则修改",
-          "consumed": 8.0,
-          "estimate": 8.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-17",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-30"
-        },
-        {
-          "id": 374921,
-          "name": "[android]【GC20】管理端“待提货”工程单，新增功能“提货异常终止",
-          "consumed": 15.0,
-          "estimate": 15.0,
-          "type": "a_dev6_mobile",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-23",
-          "finished_by": "陈灿茂",
-          "finished_date": "2026-12-31"
-        }
-      ],
-      "active_tasks": [
-        {
-          "id": 372657,
-          "name": "Android用户侧下小单页支持运费规则修改",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-17",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 372658,
-          "name": "Android用户侧待付款页支持运费规则修改",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-17",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 372827,
-          "name": "Android用户侧下单页",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 4.0,
-          "consumed": 0.0,
-          "left": 4.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-17",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 374923,
-          "name": "[android]【GC22】管理端-工程单详情页，若提交“提货异常终止”，则展示其备注与附件等信息",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 15.0,
-          "consumed": 0.0,
-          "left": 15.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-23",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 374924,
-          "name": "[android] 【GC27】工程单详情，基本信息，增加字段“批价流程”-“关联工程单批价流程简化”，有数据则显示字段，没有则隐藏！",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-23",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 375774,
-          "name": "【Android】入住流程绑定账户添加核算账户",
-          "status": "wait",
-          "pri": 3,
-          "type": "mobile_dev",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-25",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 378550,
-          "name": "【Android-用户侧】卡券中心",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 8.0,
-          "consumed": 0.0,
-          "left": 8.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-30",
-          "deadline": "2027-01-07"
-        },
-        {
-          "id": 377812,
-          "name": "【Android】供应链金融 零售小单下单页",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 15.0,
-          "consumed": 0.0,
-          "left": 15.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-28",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 377814,
-          "name": "【Android】用户侧 - 供应链金融 零售小单详情页",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 15.0,
-          "consumed": 0.0,
-          "left": 15.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-28",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 377816,
-          "name": "【android】用户侧- 供应链金融 订单列表",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 15.0,
-          "consumed": 0.0,
-          "left": 15.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-28",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 377817,
-          "name": "【android】用户侧- 供应链金融 合并支付",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 15.0,
-          "consumed": 0.0,
-          "left": 15.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-28",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 377823,
-          "name": "【Android】用户侧 - 零售大单下单页- 普通、活动商品",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 15.0,
-          "consumed": 0.0,
-          "left": 15.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-28",
-          "deadline": "2027-01-25"
-        },
-        {
-          "id": 377825,
-          "name": "【Android】用户侧 零售大单详情页- 普通 、活动商品",
-          "status": "wait",
-          "pri": 3,
-          "type": "a_dev6_mobile",
-          "estimate": 15.0,
-          "consumed": 0.0,
-          "left": 15.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.93.0（0125/feature_27.11.v2）【2027】",
-          "opened_date": "2026-12-28",
-          "deadline": "2027-01-25"
-        }
-      ],
-      "resolved_bugs": [
-        {
-          "id": 354499,
-          "title": "【QA-安卓-用户侧-商用预约发货日期配置】所有的订单，在更改日期时，去修改可修改截止时间和修改天数范围。会提示修改失败",
-          "severity": 3,
-          "pri": 3,
-          "status": "resolved",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 354477,
-          "title": "【QA-安卓-用户侧-商用预约发货日期配置】分批提货的自提零售单，自提时间显示多了一天",
-          "severity": 3,
-          "pri": 3,
-          "status": "resolved",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 354458,
-          "title": "【QA-安卓-用户侧-商用预约发货日期配置】工程发货单自提，会弹回到列表页",
-          "severity": 3,
-          "pri": 3,
-          "status": "resolved",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 354410,
-          "title": "【QA-安卓-用户侧-商用预约发货日期配置】配送的零售预约发货日期前N天不允许修改，没有拿到实时数据",
-          "severity": 3,
-          "pri": 3,
-          "status": "resolved",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 354367,
-          "title": "【QA-安卓-用户侧-运费规则】勾选启用最低计费方量，顶部有展示低于多少方计费为多少后，下方表格应该不展示这个区间运费",
-          "severity": 3,
-          "pri": 3,
-          "status": "resolved",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 354427,
-          "title": "【QA-安卓-用户侧-合并支付运费明细】合并支付的订单运费明细，缺少字段跟原型不一致",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "罗有文"
-        },
-        {
-          "id": 354277,
-          "title": "【QA-安卓-用户侧-商用预约发货日期配置】自提的修改时间显示的可修改日期，和设置的日期不一样",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 354248,
-          "title": "【QA-安卓-用户侧-商用预约发货日期配置】自提的显示时间没有显示当天的时间",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 354241,
-          "title": "【QA-安卓-用户侧-商用预约发货日期配置】修改预约发货日期有显示要去掉的样式",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "马腾"
-        },
-        {
-          "id": 354109,
-          "title": "【QA-安卓-管理侧-家用工程】账号未授权，会展示“提货异常终止”按钮及提货异常终止卡片信息",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 354104,
-          "title": "【QA-安卓-用户侧-我的订单】点击工程返利的再来一单，结果提示参数异常",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "罗有文"
-        },
-        {
-          "id": 353891,
-          "title": "【QA-安卓-管理侧-家用工程】提货异常终止弹框，填写备注，上传附件后，点击确定，报404",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "江小芳"
-        },
-        {
-          "id": 353189,
-          "title": "【QA-安卓--管理侧-工程审批】项目状态为已签单，审批时修改了合同客户，审批通过时未提示要校验合同客户",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "刘孝亮"
-        },
-        {
-          "id": 352345,
-          "title": "【qa-安卓-用户侧-小单下单】小单下单选择前置仓，结果显示运费字段",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "伍镓烨"
-        },
-        {
-          "id": 352096,
-          "title": "【QA-安卓-用户侧-专款专用】工程小单提货提交订单跳转收银台后提示订单金额错误，请检查订单金额",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "刘孝亮"
-        },
-        {
-          "id": 352086,
-          "title": "【qa-安卓-用户侧-专款专用】工程大单定金单，在列表和详情点击支付定金提示订单已取消，无法继续支付",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "刘孝亮"
-        },
-        {
-          "id": 352044,
-          "title": "【qa-安卓-用户侧-自提小单】自提配送方式的小单提交订单后进入收银台提示订单已取消",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "伍镓烨"
-        },
-        {
-          "id": 351546,
-          "title": "【qa-安卓-用户侧-合并支付】多个订单合并支付且核算单位数量为6个金额都大于0，结果能合并进入收银台",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "伍镓烨"
-        },
-        {
-          "id": 351425,
-          "title": "【QA-安卓-用户侧-专款专用】分批发货小单订单，为我发货界面，没有显示商品的单价",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "陈嘉劲"
-        },
-        {
-          "id": 351187,
-          "title": "【qa-安卓-用户侧-待付款合并支付】合并支付订单，结果核算单位超过5个仍进入收银台",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "伍镓烨"
-        },
-        {
-          "id": 351182,
-          "title": "【QA-安卓-管理侧-专款专用】工程一层订单定金金额为0时，提交后仍会跳转收银台",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "刘孝亮"
-        },
-        {
-          "id": 351119,
-          "title": "【qa-安卓-用户侧-下单页】返利订单下单页，各核算单位应付金额未显示余额",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "伍镓烨"
-        }
-      ],
-      "active_bugs": [
-        {
-          "id": 354577,
-          "title": "【QA-安卓-管理侧-家用工程】工程单已关联特批方案，且“关联工程单批价流程简化”开启，价格审批页，不显示批价流程字段",
-          "severity": 3,
-          "pri": 3,
-          "status": "active",
-          "platform": "网批2.0"
-        }
-      ]
-    },
-    {
       "name": "梁嘉健",
       "role": "后端",
       "type_counts": {
@@ -25978,6 +26155,42 @@
           "opened_date": "2026-11-16",
           "finished_by": "梁嘉健",
           "finished_date": "2026-12-09"
+        },
+        {
+          "id": 367914,
+          "name": "【后端】安徽商用销售公司模式绘制审批流程图（新工程-工程批价、新工程-二次批价、新工程-提货延期、返利充值、注销账号、服务商创建分销商、常用地址、商家任务合并、冻结账号、解冻账号）",
+          "consumed": 7.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "finished_by": "梁嘉健",
+          "finished_date": "2026-12-15"
+        },
+        {
+          "id": 367886,
+          "name": "【后端】河南商用销售公司模式绘制审批流程图（新工程-工程批价、新工程-二次批价、新工程-提货延期、返利充值）",
+          "consumed": 7.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "finished_by": "梁嘉健",
+          "finished_date": "2026-12-15"
+        },
+        {
+          "id": 367884,
+          "name": "【后端】天津商用销售公司模式绘制审批流程图（新工程-工程批价、新工程-二次批价、新工程-提货延期、返利充值、注销账号、服务商创建分销商、常用地址、商家任务合并、冻结账号、解冻账号）",
+          "consumed": 7.0,
+          "estimate": 8.0,
+          "type": "a_dev4_control",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-07",
+          "finished_by": "梁嘉健",
+          "finished_date": "2026-12-15"
         },
         {
           "id": 362938,
@@ -26108,42 +26321,6 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.91.0（1220/feature_26.12.v2）【2026】",
           "opened_date": "2026-11-25",
-          "finished_by": "梁嘉健",
-          "finished_date": "2026-12-15"
-        },
-        {
-          "id": 367914,
-          "name": "【后端】安徽商用销售公司模式绘制审批流程图（新工程-工程批价、新工程-二次批价、新工程-提货延期、返利充值、注销账号、服务商创建分销商、常用地址、商家任务合并、冻结账号、解冻账号）",
-          "consumed": 7.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "finished_by": "梁嘉健",
-          "finished_date": "2026-12-15"
-        },
-        {
-          "id": 367886,
-          "name": "【后端】河南商用销售公司模式绘制审批流程图（新工程-工程批价、新工程-二次批价、新工程-提货延期、返利充值）",
-          "consumed": 7.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
-          "finished_by": "梁嘉健",
-          "finished_date": "2026-12-15"
-        },
-        {
-          "id": 367884,
-          "name": "【后端】天津商用销售公司模式绘制审批流程图（新工程-工程批价、新工程-二次批价、新工程-提货延期、返利充值、注销账号、服务商创建分销商、常用地址、商家任务合并、冻结账号、解冻账号）",
-          "consumed": 7.0,
-          "estimate": 8.0,
-          "type": "a_dev4_control",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-07",
           "finished_by": "梁嘉健",
           "finished_date": "2026-12-15"
         },
@@ -26697,6 +26874,18 @@
           "finished_date": "2026-12-01"
         },
         {
+          "id": 364159,
+          "name": "【产品】调研与设计",
+          "consumed": 20.0,
+          "estimate": 25.0,
+          "type": "ab2_request_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
+          "opened_date": "2026-12-01",
+          "finished_by": "钟日健",
+          "finished_date": "2026-12-14"
+        },
+        {
           "id": 364153,
           "name": "【产品】调研与设计",
           "consumed": 25.0,
@@ -26717,18 +26906,6 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.90.0（1215/feature_26.12.v1）【2026】",
           "opened_date": "2026-12-14",
-          "finished_by": "钟日健",
-          "finished_date": "2026-12-14"
-        },
-        {
-          "id": 364159,
-          "name": "【产品】调研与设计",
-          "consumed": 20.0,
-          "estimate": 25.0,
-          "type": "ab2_request_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-01",
           "finished_by": "钟日健",
           "finished_date": "2026-12-14"
         }
@@ -26842,18 +27019,6 @@
           "finished_date": "2026-12-04"
         },
         {
-          "id": 362617,
-          "name": "【产品】机电公司需求调研",
-          "consumed": 4.0,
-          "estimate": 8.0,
-          "type": "ab1_needs_research",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
-          "opened_date": "2026-11-27",
-          "finished_by": "王也",
-          "finished_date": "2026-12-04"
-        },
-        {
           "id": 366629,
           "name": "【产品】权限稽查数据盘点梳理",
           "consumed": 5.0,
@@ -26886,6 +27051,18 @@
           "platform": "网批2.0",
           "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
           "opened_date": "2026-12-04",
+          "finished_by": "王也",
+          "finished_date": "2026-12-04"
+        },
+        {
+          "id": 362617,
+          "name": "【产品】机电公司需求调研",
+          "consumed": 4.0,
+          "estimate": 8.0,
+          "type": "ab1_needs_research",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.89.0（1201/feature_26.11.v3）【2026】",
+          "opened_date": "2026-11-27",
           "finished_by": "王也",
           "finished_date": "2026-12-04"
         },
@@ -26936,18 +27113,6 @@
           "opened_date": "2026-12-11",
           "finished_by": "王也",
           "finished_date": "2026-12-16"
-        },
-        {
-          "id": 374938,
-          "name": "【产品】需求计划规则优化迭代需求调研需求设计",
-          "consumed": 75.0,
-          "estimate": 75.0,
-          "type": "ab2_request_des",
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.94.0（0218/feature_27.02.v1）【2027】",
-          "opened_date": "2026-12-23",
-          "finished_by": "王也",
-          "finished_date": "2026-12-23"
         },
         {
           "id": 374976,
@@ -27010,6 +27175,18 @@
           "finished_date": "2026-12-23"
         },
         {
+          "id": 374938,
+          "name": "【产品】需求计划规则优化迭代需求调研需求设计",
+          "consumed": 75.0,
+          "estimate": 75.0,
+          "type": "ab2_request_des",
+          "platform": "网批2.0",
+          "execution": "网批模式_V2.94.0（0218/feature_27.02.v1）【2027】",
+          "opened_date": "2026-12-23",
+          "finished_by": "王也",
+          "finished_date": "2026-12-23"
+        },
+        {
           "id": 375401,
           "name": "限时特价方案-调价-删除场景逻辑优化 需求设计",
           "consumed": 1.0,
@@ -27034,6 +27211,15 @@
           "openedBy": "李成斌"
         },
         {
+          "id": 352620,
+          "title": "【QA-安全-登录】图像验证码干扰强度偏低，存在被 OCR 自动识别的风险",
+          "severity": 3,
+          "pri": 3,
+          "status": "closed",
+          "platform": "网批2.0",
+          "openedBy": "邹娟"
+        },
+        {
           "id": 349678,
           "title": "【QA-PC-管理侧-资料审核】审核通过一个节点后驳回重新提交没有保存第一次的业务线设置",
           "severity": 3,
@@ -27045,15 +27231,6 @@
         {
           "id": 349583,
           "title": "【QA-PC-管理侧-多层级定价方案】批复价为0时仍能导入成功/提交成功",
-          "severity": 3,
-          "pri": 3,
-          "status": "closed",
-          "platform": "网批2.0",
-          "openedBy": "邹娟"
-        },
-        {
-          "id": 352620,
-          "title": "【QA-安全-登录】图像验证码干扰强度偏低，存在被 OCR 自动识别的风险",
           "severity": 3,
           "pri": 3,
           "status": "closed",
@@ -28077,111 +28254,6 @@
           "openedBy": "龙泽英"
         }
       ],
-      "active_bugs": []
-    },
-    {
-      "name": "张敏琪",
-      "role": "其他",
-      "type_counts": {
-        "产品": 0,
-        "后端": 0,
-        "前端": 0,
-        "移动端": 0,
-        "测试": 0,
-        "其他": 5
-      },
-      "type_backend_hrs": 0.0,
-      "type_frontend_hrs": 0.0,
-      "type_mobile_hrs": 0.0,
-      "type_product_hrs": 0.0,
-      "type_test_hrs": 0.0,
-      "done_count": 0,
-      "done_estimate": 0.0,
-      "done_consumed": 0.0,
-      "month_done_hours": 0.0,
-      "active_count": 5,
-      "active_estimate": 180.0,
-      "active_consumed": 0.0,
-      "active_left": 180.0,
-      "total_tasks": 5,
-      "total_estimate": 180.0,
-      "completion_rate": 0.0,
-      "efficiency": 0.0,
-      "overdue": 5,
-      "done_tasks": [],
-      "active_tasks": [
-        {
-          "id": 379317,
-          "name": "【商用1.0】河北商用网批系统培训",
-          "status": "wait",
-          "pri": 3,
-          "type": "x_extension",
-          "estimate": 29.0,
-          "consumed": 0.0,
-          "left": 29.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-31",
-          "deadline": "2026-12-24"
-        },
-        {
-          "id": 379314,
-          "name": "张敏琪日常问题处理",
-          "status": "wait",
-          "pri": 3,
-          "type": "x_extension",
-          "estimate": 69.0,
-          "consumed": 0.0,
-          "left": 69.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-31",
-          "deadline": "2026-12-25"
-        },
-        {
-          "id": 379315,
-          "name": "新上线地区系统基础配置及协助测试工作",
-          "status": "wait",
-          "pri": 3,
-          "type": "x_extension",
-          "estimate": 3.0,
-          "consumed": 0.0,
-          "left": 3.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-31",
-          "deadline": "2026-12-25"
-        },
-        {
-          "id": 379316,
-          "name": "张敏琪操作手册及培训材料更新",
-          "status": "wait",
-          "pri": 3,
-          "type": "x_extension",
-          "estimate": 50.0,
-          "consumed": 0.0,
-          "left": 50.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-31",
-          "deadline": "2026-12-25"
-        },
-        {
-          "id": 379318,
-          "name": "【商用1.0】北京商用网批系统培训",
-          "status": "wait",
-          "pri": 3,
-          "type": "x_extension",
-          "estimate": 29.0,
-          "consumed": 0.0,
-          "left": 29.0,
-          "platform": "网批2.0",
-          "execution": "网批模式_V2.92.0（0107/feature_27.11.v1）【2027】",
-          "opened_date": "2026-12-31",
-          "deadline": "2026-12-28"
-        }
-      ],
-      "resolved_bugs": [],
       "active_bugs": []
     },
     {
